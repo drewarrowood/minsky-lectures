@@ -1,0 +1,36 @@
+1909.03368	Hewitt & Liang 2019 control tasks
+2102.12452	Belinkov 2021 probing classifiers
+2006.00995	Elazar et al 2021 amnesic probing
+1610.01644	Alain & Bengio 2016 linear probes
+2004.12265	Vig et al 2020 causal mediation
+2202.05262	Meng et al 2022 ROME
+2106.02997	Geiger et al 2021 causal abstractions
+2404.15255	Heimersheim & Nanda 2024 activation patching
+2309.16042	Zhang & Nanda 2023 best practices patching
+2311.17030	Makelov et al 2023 subspace illusion
+2211.00593	Wang et al 2022 IOI
+2304.14997	Conmy et al 2023 ACDC
+2209.10652	Elhage et al 2022 toy models superposition
+2309.08600	Cunningham et al 2023 SAEs
+2501.17727	Heap et al 2025 SAEs random transformers
+2501.16615	Paulo & Belrose 2025 SAE seeds
+2602.14111	Korznikov et al 2026 SAE sanity checks
+2507.08802	Sutter et al 2025 nonlinear representation dilemma
+2210.13382	Li et al 2023 Othello-GPT
+2309.00941	Nanda et al 2023 emergent linear representations
+2311.03658	Park et al 2023 linear representation hypothesis
+2301.04213	Hase et al 2023 localization editing
+2307.15771	McGrath et al 2023 hydra effect
+2402.15390	Rushing & Nanda 2024 self-repair
+2104.07143	Bolukbasi et al 2021 interpretability illusion BERT
+2305.01610	Gurnee et al 2023 neurons haystack
+2403.19647	Marks et al 2024 sparse feature circuits
+2406.11944	Dunefsky et al 2024 transcoders
+2502.16681	Kantamneni et al 2025 are SAEs useful
+2402.17762	Sun et al 2024 massive activations
+2309.17453	Xiao et al 2023 attention sinks
+2303.08112	Belrose et al 2023 tuned lens
+2012.14913	Geva et al 2021 FFN key-value memories
+1810.03292	Adebayo et al 2018 saliency sanity
+1703.01365	Sundararajan et al 2017 integrated gradients
+2209.11895	Olsson et al 2022 induction heads

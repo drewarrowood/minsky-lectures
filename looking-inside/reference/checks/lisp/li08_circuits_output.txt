@@ -1,0 +1,19 @@
+A. the four cases proved in Induction.lean (by decide), run through the circuit
+  (3 1 4 1 5 9 2 6 3): induct = 1; circuit argmax 1, top-two margin 2.000
+  (7 8 7 9 7): induct = 9; circuit argmax 9, top-two margin 1.523
+  (1 2 3 4): induct = NIL; circuit argmax 3, top-two margin 0.841
+  (5 6 0 0 5): induct = 6; circuit argmax 6, top-two margin 2.000
+  (for (1 2 3 4) the rule says none; the circuit still emits an answer, and not a hesitant one: it has no way to say none)
+B. agreement with `induct` (sequences where the rule gives an answer); 2000 random sequences, 500 repeated-half sequences
+  intact                       random 1095/1095   repeated 500/500
+  prev-head-a-zeroed           random 1083/1095   repeated 469/500
+  induction-ia-zeroed          random 1095/1095   repeated 500/500
+  both-prev-heads-zeroed       random  276/1095   repeated 113/500
+  both-induction-heads-zeroed  random  104/1095   repeated  54/500
+  chance would be about 1 in 10; with both induction heads zeroed the logits are all 0 and argmax returns token 0 every time
+C. what a one-at-a-time ablation census sees: the logit for the right answer, mean over repeated-half sequences
+  intact 1.890; A zeroed 1.156; B zeroed 1.156; both zeroed 0.421
+  Read B and C together: zeroing one layer-1 head costs some answers (its induction head, now keyless, falls back
+  on recency and casts a wrong vote that ties the right one); zeroing both costs most of them. Zeroing one
+  INDUCTION head costs nothing at all, because the other head carries the same vote. The single-component census
+  scores IA as irrelevant; only the pair ablation shows the two are one function done twice.

@@ -1,0 +1,9 @@
+A. probe weights (bias h1 h2 h3) = (0.504 0.476 -0.001 -0.011)
+  probe reads the label on held-out items: 200 of 200
+  outputs changed by zeroing h1: 0 of 200
+  outputs changed by projecting out the probe direction (amnesic): 0 of 200
+  outputs changed by adding 10 x the probe direction: 6 of 200 (the probe direction is not exactly h1, so it leaks a little into what is read)
+B. output = [a*b > 0] on the corners (+-1, +-1): best linear threshold of (a, b) gets 3 of 4 (grid search; Lean proves 4 is impossible)
+C. d=10, n=40: random labels in-sample 27/40, held-out (LOO) 15/40 | real label (sign of x1) in-sample 40/40, LOO 36/40; selectivity 21
+C. d=40, n=40: random labels in-sample 40/40, held-out (LOO) 18/40 | real label (sign of x1) in-sample 40/40, LOO 20/40; selectivity 2
+C. d=80, n=40: random labels in-sample 40/40, held-out (LOO) 20/40 | real label (sign of x1) in-sample 40/40, LOO 26/40; selectivity 6

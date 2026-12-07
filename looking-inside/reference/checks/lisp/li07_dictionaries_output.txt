@@ -1,0 +1,24 @@
+Ground truth: 8 features in 4 dimensions; largest |cos| between true features 0.889
+width 8:
+  seed 1: FVU 0.003, mean active atoms 1.71
+  seed 2: FVU 0.004, mean active atoms 1.55
+  recovery of true features, seed 1:  mean best |cos| 0.934, 6 of 8 above 0.9
+  recovery of true features, seed 2:  mean best |cos| 0.955, 8 of 8 above 0.9
+  recovery by a RANDOM dictionary:    mean best |cos| 0.814, 4 of 8 above 0.9
+  agreement seed 1 -> seed 2:         mean best |cos| 0.938, 6 of 8 above 0.9
+  agreement random -> seed 2:         mean best |cos| 0.817, 3 of 8 above 0.9
+width 16:
+  seed 1: FVU 0.003, mean active atoms 2.39
+  seed 2: FVU 0.003, mean active atoms 2.01
+  recovery of true features, seed 1:  mean best |cos| 0.952, 7 of 8 above 0.9
+  recovery of true features, seed 2:  mean best |cos| 0.937, 6 of 8 above 0.9
+  recovery by a RANDOM dictionary:    mean best |cos| 0.874, 4 of 8 above 0.9
+  agreement seed 1 -> seed 2:         mean best |cos| 0.902, 9 of 16 above 0.9
+  agreement random -> seed 2:         mean best |cos| 0.874, 5 of 16 above 0.9
+B. how good is a random dictionary by chance? mean over 200 random unit 'true' vectors of the best |cos| with W random unit atoms
+  d=   4 atoms=    8: mean best |cos| 0.814; fraction above 0.9: 0.275
+  d=   4 atoms=   16: mean best |cos| 0.881; fraction above 0.9: 0.450
+  d=  64 atoms=  128: mean best |cos| 0.352; fraction above 0.9: 0.000
+  d=  64 atoms= 1024: mean best |cos| 0.415; fraction above 0.9: 0.000
+  d= 512 atoms= 1024: mean best |cos| 0.151; fraction above 0.9: 0.000
+  d= 512 atoms= 8192: mean best |cos| 0.174; fraction above 0.9: 0.000

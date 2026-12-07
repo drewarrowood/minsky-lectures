@@ -1,0 +1,31 @@
+A. Elhage et al. toy: n=5 features, m=2 dimensions, importance 0.7^i, 20000 steps of SGD (batch 64, lr 0.1)
+  S=0.00: column lengths 1.00 1.00 0.01 0.01 0.01; represented 2 of 5; max |cos| among them 0.001; angles of represented columns (deg) -137 -47
+  S=0.50: column lengths 1.00 1.02 0.90 0.02 0.02; represented 3 of 5; max |cos| among them 1.000; angles of represented columns (deg) 139 49 -131
+  S=0.80: column lengths 1.01 1.00 1.05 0.23 0.16; represented 3 of 5; max |cos| among them 1.000; angles of represented columns (deg) 163 -17 -107
+  S=0.90: column lengths 1.00 1.01 1.00 1.00 0.01; represented 4 of 5; max |cos| among them 1.000; angles of represented columns (deg) 117 27 -153 -63
+  S=0.95: column lengths 1.00 1.00 1.00 1.00 0.00; represented 4 of 5; max |cos| among them 1.000; angles of represented columns (deg) 109 19 -161 -71
+  S=0.98: column lengths 1.00 1.01 1.07 1.03 0.20; represented 4 of 5; max |cos| among them 0.998; angles of represented columns (deg) 110 16 -160 -74
+A2. same, uniform importance I=1 (their pentagon case: density 1-S = 0.05), three seeds
+  seed 11: column lengths 1.13 1.13 1.14 1.14 1.13; angles (deg) -120 -48 24 96 168
+  seed 12: column lengths 1.15 1.14 1.14 1.14 1.14; angles (deg) -133 -61 11 83 156
+  seed 13: column lengths 1.13 1.13 1.13 1.15 1.14; angles (deg) -135 -64 8 81 153
+C. phase sweep, importance 0.7^i: features represented (column length > 0.5), three seeds per sparsity
+  S=0.00: represented 2, 2, 2 of 5
+  S=0.30: represented 2, 2, 2 of 5
+  S=0.50: represented 3, 4, 3 of 5
+  S=0.70: represented 4, 4, 4 of 5
+  S=0.80: represented 3, 4, 4 of 5
+  S=0.90: represented 3, 4, 4 of 5
+  S=0.95: represented 3, 4, 4 of 5
+  S=0.98: represented 3, 4, 5 of 5
+  S=0.99: represented 3, 4, 5 of 5
+D. interference in a trained pentagon (uniform importance, S=0.95, seed 11): reconstruct one feature alone, then two together
+  trained bias: -0.26 -0.25 -0.26 -0.25 -0.25
+  feature 1 alone           W^T W x = 1.28 0.40 -1.04 -1.04 0.40   output = 1.02 0.15 0.00 0.00 0.15
+  features 1,2 (adjacent)   W^T W x = 1.68 1.67 -2.09 -0.64 -0.64   output = 1.42 1.42 0.00 0.00 0.00
+  features 1,3 (two apart)  W^T W x = 0.24 -0.65 0.26 -0.65 0.80   output = 0.00 0.00 0.00 0.00 0.56
+B. largest |cos| among N random unit vectors in d dimensions (Welch bound: no set of N unit vectors does better)
+  d= 16 N=   64: random max |cos| 0.801; Welch lower bound 0.218
+  d= 16 N=  256: random max |cos| 0.834; Welch lower bound 0.243
+  d= 64 N=  256: random max |cos| 0.553; Welch lower bound 0.108
+  d= 64 N= 1024: random max |cos| 0.554; Welch lower bound 0.121

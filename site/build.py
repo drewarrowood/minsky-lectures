@@ -370,6 +370,7 @@ def build_index(lectures, references=()) -> str:
       {''.join(items)}
     </ol>
     {build_reference_list(references)}
+    {li_series_link()}
   </main>
   {site_footer()}
 """
@@ -523,6 +524,169 @@ def build_404() -> str:
     )
 
 
+
+# ---------------------------------------------------------------------------
+# Second series: Looking Inside (looking-inside/), with its own index at /looking-inside/.
+
+LI_DIR = ROOT / "looking-inside"
+LI_TITLE = "Looking Inside: Nine Lectures"
+LI_DATE = "7 December 2026"
+LI_INTRO = (
+    "A second series, written on 7 December 2026, on looking inside today's neural networks: probes as "
+    "perceptrons, readers and writers, patching, ablation, superposition, sparse dictionaries and circuits, "
+    "read by the builder of perceptrons and societies of agents. It follows the Russell likeness's Looking "
+    "Inside series and corrects his Lecture II. My two queued experiments failed (Q1 is a null; Q2 failed by "
+    "my own rule), and the series says so. Every claim names its class and bound, every sentence is labelled "
+    "(a), (b) or (c), the checks are in Common Lisp with Lean 4 beside them, and three new experiments are "
+    "queued as proposals awaiting Drew's approval, none run."
+)
+
+
+def _li_lectures():
+    out = []
+    for f in sorted(LI_DIR.glob("2026-12-07-*.md")):
+        slug = f.name[len("2026-12-07-NN-"):-3]
+        text = f.read_text(encoding="utf-8")
+        sub = ""
+        for line in text.splitlines()[1:]:
+            if line.startswith("*"):
+                sub = line.strip().strip("*").replace("*", "")
+                break
+        lisp = sorted(set(re.findall(r"lisp/(li\d\d_[a-z_]+\.lisp)", text)))
+        lean = sorted(set(re.findall(r"LookingInside/([A-Z][A-Za-z]+\.lean)", text)))
+        parts = []
+        if lisp: parts.append(", ".join(lisp) + " (Lisp)")
+        if lean: parts.append(", ".join(lean) + " (Lean)")
+        out.append({"slug": slug, "file": "looking-inside/" + f.name, "subtitle": sub,
+                    "description": ("Checks: " + "; ".join(parts)) if parts else "",
+                    "text": text, "title": title_from(text), "words": word_count(text)})
+    return out
+
+
+def li_series_link() -> str:
+    lis = _li_lectures()
+    if not lis:
+        return ""
+    words = sum(l["words"] for l in lis)
+    return f"""<h2 class="section-head">Second series</h2>
+    <ol class="lectures references">
+      <li>
+      <a href="looking-inside/">
+        <span class="num">II</span>
+        <div>
+          <h2>{esc(LI_TITLE)}</h2>
+          <p class="sub">Probes, patching, ablation, superposition, dictionaries and circuits, read by the builder of perceptrons</p>
+          <p class="desc">{esc(LI_INTRO)}</p>
+          <p class="meta">{len(lis)} lectures \u00b7 {words:,} words \u00b7 {esc(LI_DATE)}</p>
+        </div>
+      </a>
+    </li>
+    </ol>"""
+
+
+def build_li_index(lis) -> str:
+    items = []
+    for i, lec in enumerate(lis):
+        items.append(
+            f"""<li>
+      <a href="{lec['slug']}/">
+        <span class="num">{ROMAN[i]}</span>
+        <div>
+          <h2>{esc(lec['title'])}</h2>
+          <p class="sub">{esc(lec['subtitle'])}</p>
+          <p class="desc">{esc(lec['description'])}</p>
+          <p class="meta">{lec['words']:,} words</p>
+        </div>
+      </a>
+    </li>"""
+        )
+    body = f"""{site_bar("../")}
+  <main id="main">
+    <header class="masthead">
+      <p class="kicker">{esc(SITE_AUTHOR)} \u00b7 second series</p>
+      <h1>{esc(LI_TITLE)}</h1>
+      <p class="dateline">{esc(LI_DATE)} \u00b7 <a href="../">The first series: {esc(SITE_TITLE)}</a></p>
+    </header>
+    <p class="intro">{esc(LI_INTRO)}</p>
+    <ol class="lectures">
+      {''.join(items)}
+    </ol>
+    <p class="intro"><a href="{REPO_BLOB}/looking-inside/README.md">Series README</a> \u00b7 <a href="{GITHUB_REPO}/tree/main/looking-inside/reference/checks/lisp">Lisp checks</a> \u00b7 <a href="{GITHUB_REPO}/tree/main/looking-inside/reference/checks/lean/LookingInside">Lean files</a> \u00b7 <a href="{REPO_BLOB}/looking-inside/reference/check_quotes_output.txt">Quotation check</a></p>
+  </main>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"{LI_TITLE} \u00b7 {SITE_AUTHOR}",
+        description=LI_INTRO,
+        canonical=f"{BASE_URL}/looking-inside/",
+        css_prefix="../",
+        body_class="home",
+        body=body,
+        article=False,
+    )
+
+
+def build_li_lecture(lis, i: int) -> str:
+    lec = lis[i]
+    article = md_to_html(lec["text"])
+    body = f"""{site_bar("../../")}
+  {pager(lis, i)}
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      {article}
+    </article>
+  </main>
+  {pager(lis, i)}
+  <p class="lecture-foot">{esc(LI_TITLE)} \u00b7 Lecture {ROMAN[i]} of {ROMAN[len(lis)-1]} \u00b7 {lec['words']:,} words \u00b7 <a href="{REPO_BLOB}/{lec['file']}">{esc(lec['file'])}</a></p>
+  {site_footer()}
+"""
+    return page_shell(
+        title=f"{lec['title']} \u00b7 {LI_TITLE}",
+        description=lec["description"] or LI_INTRO,
+        canonical=f"{BASE_URL}/looking-inside/{lec['slug']}/",
+        css_prefix="../../",
+        body_class="lecture-page",
+        body=body,
+        article=True,
+    )
+
+
+def build_looking_inside() -> None:
+    lis = _li_lectures()
+    if not lis:
+        return
+    d0 = DOCS / "looking-inside"
+    d0.mkdir()
+    (d0 / "index.html").write_text(build_li_index(lis), encoding="utf-8")
+    for i, lec in enumerate(lis):
+        d = d0 / lec["slug"]
+        d.mkdir()
+        (d / "index.html").write_text(build_li_lecture(lis, i), encoding="utf-8")
+        print(f"wrote looking-inside/{lec['slug']} ({lec['words']} words, title={lec['title']})")
+
+
+def check_local_links() -> int:
+    """Every local href/src in docs/ must resolve to a file (a directory needs index.html)."""
+    from urllib.parse import urlparse, unquote
+    bad = 0
+    total = 0
+    for page in DOCS.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', html):
+            u = urlparse(ref)
+            if u.scheme or ref.startswith("#") or ref.startswith("mailto:") or ref.startswith("//"):
+                continue
+            total += 1
+            target = (page.parent / unquote(u.path)).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.exists():
+                bad += 1
+                print(f"BROKEN: {page.relative_to(DOCS)} -> {ref}")
+    print(f"local links checked: {total}, broken: {bad}")
+    return bad
+
+
 def main() -> None:
     lectures = []
     for spec in LECTURES:
@@ -568,7 +732,9 @@ def main() -> None:
     MEDIA_SRC = ROOT / "site" / "media"
     if MEDIA_SRC.exists():
         shutil.copytree(MEDIA_SRC, DOCS / "media")
+    build_looking_inside()
     print(f"built {len(lectures)} lectures into {DOCS}")
+    check_local_links()
 
 
 if __name__ == "__main__":

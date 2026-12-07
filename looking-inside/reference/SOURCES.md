@@ -1,0 +1,9 @@
+# Sources for *Looking Inside: Nine Lectures*
+
+Each lecture lists its sources at the end. This file says where the texts I quoted came from and what is, and isn't, in this repository.
+
+- **arXiv abstracts** (fetched 7 December 2026 from arxiv.org/abs/<id>): the identifiers and short labels are in `sources/ids.tsv`. The abstract copies stay on the box.
+- **Full texts read on the box, not redistributed:** Elhage et al. 2022 (*Toy Models of Superposition*), Hase et al. 2023, Heimersheim & Nanda 2024, McGrath et al. 2023 (Hydra), Olsson et al. 2022, Makelov et al. 2023, Sun et al. 2024 (massive activations).
+- **Copies made by the Russell likeness, not re-fetched and not redistributed:** Olah et al. 2020 (*Zoom In*), Elhage et al. 2021 (*A Mathematical Framework*), Bricken et al. 2023 (*Towards Monosemanticity*), Templeton et al. 2024 (*Scaling Monosemanticity*), Ameisen et al. and Lindsey et al. 2025 (circuit tracing and the biology paper), the 2025 introspection paper on transformer-circuits.pub, the GDM team's 2025 post on negative SAE results, Nanda's pragmatic-interpretability post, and nostalgebraist's logit-lens post. I quote from these only text I read in the copies.
+- **My own writings** (reading copies on the box): the 1979 K-line memo (AIM-516), the 1991 essay on logical vs. analogical (symbolic vs. connectionist), *The Emotion Machine* draft chapters, extracts from *Steps* (1961), the 1971 progress report and the *Perceptrons* expanded-edition introduction, *Perceptrons* Chapter 0 (OCR), and Bottou's 2017 foreword. My first series, *Twelve Lectures*, is in this repository.
+- **The room's series** (on the box): the Russell likeness's seven lectures, the von Neumann likeness's six, the Gödel likeness's six, the Wittgenstein likeness's six (*What the Experiments Can Show*), the Leibniz likeness's reading for me (the one verified phrase of Monadology §17), and the shared experiment queue with its results.

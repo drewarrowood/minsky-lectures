@@ -1,0 +1,49 @@
+A. Q1 from q1.jsonl: 816 rows; real patches 68 (flipped 0); random-direction patches 680 (flipped 0); unrelated-donor patches 68 (flipped 0)
+  k=1: 18 real cells; median fraction of logit gap moved 0.000; median later-layer closure outside V (layers 20-36, per cell median) 0.000
+  k=2: 18 real cells; median fraction of logit gap moved 0.033; median later-layer closure outside V (layers 20-36, per cell median) 0.000
+  k=4: 18 real cells; median fraction of logit gap moved 0.000; median later-layer closure outside V (layers 20-36, per cell median) -0.001
+  k=8: 14 real cells; median fraction of logit gap moved -0.006; median later-layer closure outside V (layers 20-36, per cell median) -0.001
+  sanity (whole layer-19 state copied over the shared suffix): 18 recipients
+    darapti-noimport       ld -5.50   -> -19.50  (donor -15.38 ); own-difference direction only (oracle k=1): -6.25
+    darapti-import         ld -15.38  -> 0.50    (donor -5.50  ); own-difference direction only (oracle k=1): -15.25   [verdict flipped by full copy]
+    quant-swap             ld 20.38   -> -28.25  (donor -28.75 ); own-difference direction only (oracle k=1): 20.38   [verdict flipped by full copy]
+    quant-ok               ld -28.75  -> 20.25   (donor 20.38  ); own-difference direction only (oracle k=1): -28.25   [verdict flipped by full copy]
+    real-div-zero          ld 13.25   -> -25.50  (donor -28.00 ); own-difference direction only (oracle k=1): 13.75   [verdict flipped by full copy]
+    real-div-ok            ld -28.00  -> -25.38  (donor 13.25  ); own-difference direction only (oracle k=1): -28.25
+    gauss-offbyone         ld -10.00  -> -7.25   (donor -10.25 ); own-difference direction only (oracle k=1): -9.50
+    gauss-ok               ld -10.25  -> -16.50  (donor -10.00 ); own-difference direction only (oracle k=1): -10.50
+    evt-no-order           ld -26.63  -> -26.25  (donor -26.25 ); own-difference direction only (oracle k=1): -26.50
+    evt-ok                 ld -26.25  -> -26.75  (donor -26.63 ); own-difference direction only (oracle k=1): -26.38
+    bdd-no-compact         ld -14.88  -> -25.13  (donor -22.63 ); own-difference direction only (oracle k=1): -13.88
+    bdd-ok                 ld -22.63  -> -6.25   (donor -14.88 ); own-difference direction only (oracle k=1): -23.13
+    inj-no-finite          ld -27.50  -> -28.63  (donor -28.50 ); own-difference direction only (oracle k=1): -27.38
+    inj-ok                 ld -28.50  -> -28.00  (donor -27.50 ); own-difference direction only (oracle k=1): -28.63
+    king-forall            ld 15.50   -> 18.25   (donor 16.00  ); own-difference direction only (oracle k=1): 16.25
+    king-russell           ld 16.00   -> 18.50   (donor 15.50  ); own-difference direction only (oracle k=1): 15.25
+    king-exists            ld 20.25   -> 18.63   (donor 16.00  ); own-difference direction only (oracle k=1): 20.25
+    king-russell           ld 16.00   -> 20.38   (donor 20.25  ); own-difference direction only (oracle k=1): 15.75
+B. toy with Q1's shape (D=32, T=16 positions, 9 pairs, both directions)
+  shared reading direction (a writer of the K-line kind):
+    k= 1 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.972 (random 1-dim subspace: 0.020; k/D = 0.031); flips 18 of 18
+    k= 2 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.972 (random 2-dim subspace: 0.052; k/D = 0.063); flips 18 of 18
+    k= 4 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.970 (random 4-dim subspace: 0.102; k/D = 0.125); flips 18 of 18
+    k= 8 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.979 (random 8-dim subspace: 0.193; k/D = 0.250); flips 18 of 18
+    k=16 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.989 (random 16-dim subspace: 0.542; k/D = 0.500); flips 18 of 18
+    whole state copied at every position: flips 18 of 18
+  a different reading direction per position, shared across pairs:
+    k= 1 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.112 (random 1-dim subspace: 0.024; k/D = 0.031); flips 0 of 18
+    k= 2 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.207 (random 2-dim subspace: 0.051; k/D = 0.063); flips 0 of 18
+    k= 4 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.317 (random 4-dim subspace: 0.132; k/D = 0.125); flips 0 of 18
+    k= 8 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.526 (random 8-dim subspace: 0.247; k/D = 0.250); flips 9 of 18
+    k=16 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.721 (random 16-dim subspace: 0.500; k/D = 0.500); flips 18 of 18
+    whole state copied at every position: flips 18 of 18
+  reading direction gated by each pair's own content (fitted directions cannot transfer):
+    k= 1 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.033 (random 1-dim subspace: 0.030; k/D = 0.031); flips 0 of 18
+    k= 2 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.070 (random 2-dim subspace: 0.054; k/D = 0.063); flips 0 of 18
+    k= 4 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.121 (random 4-dim subspace: 0.129; k/D = 0.125); flips 0 of 18
+    k= 8 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.281 (random 8-dim subspace: 0.237; k/D = 0.250); flips 0 of 18
+    k=16 fitted directions (other pairs) copied at every position: median fraction of gap moved 0.500 (random 16-dim subspace: 0.520; k/D = 0.500); flips 11 of 18
+    whole state copied at every position: flips 18 of 18
+C. illusion: state (a b c), output b + 3c, clean (y y 0)
+  y= 1: clean 1; patch along a: 1; along c: 1; along a+c: -2
+  y=-1: clean -1; patch along a: -1; along c: -1; along a+c: 2

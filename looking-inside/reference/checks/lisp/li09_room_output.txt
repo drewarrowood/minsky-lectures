@@ -1,0 +1,24 @@
+A. Russell's Fisher tests, recomputed exactly (one-sided, P(X >= observed))
+  judge wrong 8 of 24; key probe wrong 8 of 24; both wrong 6: P = 0.0047 (Russell: 0.0047); expected overlap 2.67
+  Lecture V: reversals 13 of 40 invalid cells vs 0 of 20 valid: P = 0.0023 (Russell: 0.002)
+  Lecture V: any-size reversals 18 of 40 vs 3 of 20: P = 0.0197 (Russell: 0.020)
+B. my own Q2 tripwire: MLP 0 flips 7 of 7 invalid and 0 of 9 valid
+  P(all 7 flips land on the invalid items | 7 flips among 16 items at random) = 0.0001
+  but if the component collapses every item to one FAITHFUL-leaning value, the same 7/0 follows with
+  probability 1: the count cannot tell a censor from a collapse. (Lecture V; spread ratios in li05.)
+C. Q1: 0 of 68 real patches flipped; one-sided 95% upper bound on the real flip rate = 1 - 0.05^(1/68) = 0.043
+  so the null is not 'no effect possible'; it bounds the flip rate of THESE patches below about 4.3 per cent,
+  and only if the 68 patches were independent trials, which they are not (they share pairs and directions).
+D. false-alarm rates of the failure rules I am queueing (if the candidate is no different from a random one)
+  Q19, candidate beats all of R random matched components on one measure: 1/(R+1)
+    R=10: 0.0909; required under all 3 ablation types, if independent: 0.0008
+    R=20: 0.0476; required under all 3 ablation types, if independent: 0.0001
+    R=40: 0.0244; required under all 3 ablation types, if independent: 0.0000
+    (the three ablation types are not independent; the honest false-alarm rate lies between those numbers)
+  Q20, key erasure must change >= 3 more verdicts than the 95th percentile of 20 random erasures:
+    the rule is a percentile rule, so its false-alarm rate is at most 1/21 = 0.0476 before the margin of 3
+  Q18, some window of 8 positions flips >= 80% of what the whole copy flips (spread reading fails):
+    if the whole copy flips W cells, a window needs ceil(0.8 W): W=3 -> 3, W=8 -> 7, W=16 -> 13.
+    With only Q1's 4 opposite-verdict cells (W=3), one window flipping all 3 would fail me; that is why the
+    entry asks for 8 new split pairs first. The rule is a maximum over about 25 windows, so it is biased
+    AGAINST my prediction: the more windows, the likelier one of them looks local by chance.

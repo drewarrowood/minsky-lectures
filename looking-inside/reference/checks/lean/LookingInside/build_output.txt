@@ -1,0 +1,52 @@
+=== ProbesAndDepth.lean
+'Minsky.LookingInside.probe_parity_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.unit_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.bounded_fanin_no_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.nine_points_fanin_two_depth_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== ReadersWriters.lean
+/workspace/minsky-looking-inside/reference/checks/lean/LookingInside/ReadersWriters.lean:32:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Minsky.LookingInside.kernel_change_no_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.decodable_not_used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.used_not_linearly_decodable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== Patching.lean
+'Minsky.LookingInside.patch_in_kernel_no_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.illusion_feature_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.illusion_dormant_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.illusion_sum_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== Ablation.lean
+'Minsky.LookingInside.mean_ablation_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.censor_mean_ablation_moves_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.censor_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.censor_sixteen_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.carrier_zero_ablation_moves_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.constant_shift_preserves_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== Superposition.lean
+'Minsky.LookingInside.orthogonal_family_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.five_in_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== Dictionaries.lean
+'Minsky.LookingInside.relabel_rescale_same_reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.two_dictionaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.not_rescaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+=== Induction.lean
+'Minsky.LookingInside.induct_ex1' does not depend on any axioms
+'Minsky.LookingInside.induct_ex2' does not depend on any axioms
+'Minsky.LookingInside.induct_ex3' does not depend on any axioms
+'Minsky.LookingInside.induct_ex4' does not depend on any axioms
+'Minsky.LookingInside.census_blind' does not depend on any axioms
+'Minsky.LookingInside.pair_ablation_sees' does not depend on any axioms
+exit 0
+=== Room.lean
+'Minsky.LookingInside.judge_probe_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.reversal_fisher' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.tripwire_random_placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.LookingInside.false_alarm_r20' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+sorry in proofs: 0

@@ -1,0 +1,33 @@
+A. Rosenblatt's error-correction rule on n-bit parity, three feature sets
+  n=2  raw bits (order 1): no convergence in 1000, accuracy 0.500 | masks of order n: converged 8 | Gamba units: converged 5, weights (0 1 -2)
+  n=3  raw bits (order 1): no convergence in 1000, accuracy 0.500 | masks of order n: converged 33 | Gamba units: converged 3, weights (0 1 -1 1)
+  n=4  raw bits (order 1): no convergence in 1000, accuracy 0.500 | masks of order n: converged 112 | Gamba units: converged 5, weights (0 1 -3 3 -2)
+  n=5  raw bits (order 1): no convergence in 1000, accuracy 0.500 | masks of order n: converged 479 | Gamba units: converged 4, weights (0 2 -3 3 -2 2)
+  n=6  raw bits (order 1): no convergence in 1000, accuracy 0.500 | masks of order n: converged 1865 | Gamba units: converged 5, weights (0 1 -4 4 -3 3 -2)
+B. receptive fields, n = 64 inputs; random nets of width 64 (max support over units) and the k-ary tree
+  fan-in 2 depth 1: random net max support  2, tree  2, bound k^d = 2  -> no probe on this layer reads 64-bit parity
+  fan-in 2 depth 2: random net max support  4, tree  4, bound k^d = 4  -> no probe on this layer reads 64-bit parity
+  fan-in 2 depth 3: random net max support  8, tree  8, bound k^d = 8  -> no probe on this layer reads 64-bit parity
+  fan-in 2 depth 4: random net max support 16, tree 16, bound k^d = 16  -> no probe on this layer reads 64-bit parity
+  fan-in 2 depth 5: random net max support 25, tree 32, bound k^d = 32  -> no probe on this layer reads 64-bit parity
+  fan-in 2 depth 6: random net max support 37, tree 64, bound k^d = 64
+  fan-in 3 depth 1: random net max support  3, tree  3, bound k^d = 3  -> no probe on this layer reads 64-bit parity
+  fan-in 3 depth 2: random net max support  9, tree  9, bound k^d = 9  -> no probe on this layer reads 64-bit parity
+  fan-in 3 depth 3: random net max support 25, tree 27, bound k^d = 27  -> no probe on this layer reads 64-bit parity
+  fan-in 3 depth 4: random net max support 47, tree 64, bound k^d = 81
+  fan-in 3 depth 5: random net max support 59, tree 64, bound k^d = 243
+  fan-in 3 depth 6: random net max support 63, tree 64, bound k^d = 729
+  fan-in 4 depth 1: random net max support  4, tree  4, bound k^d = 4  -> no probe on this layer reads 64-bit parity
+  fan-in 4 depth 2: random net max support 16, tree 16, bound k^d = 16  -> no probe on this layer reads 64-bit parity
+  fan-in 4 depth 3: random net max support 44, tree 64, bound k^d = 64
+  fan-in 4 depth 4: random net max support 61, tree 64, bound k^d = 256
+  fan-in 4 depth 5: random net max support 64, tree 64, bound k^d = 1024
+  fan-in 4 depth 6: random net max support 63, tree 64, bound k^d = 4096
+  depth needed for 64-bit parity with fan-in 2: 6 (2^6 = 64); attention reads every earlier position, so the bound does not apply to it
+C. Q2 single ablations, from q2.jsonl (10032 single-component rows)
+  MLP 0: invalid items 7, flipped 7, mean change -25.16; valid items 9, flipped 0, mean change 21.86
+     valid items after ablation: ld from -3.72 to -0.96 (negative = still FAITHFUL); clean valid ld from -28.75 to -10.25
+     invalid items after ablation: ld from -4.04 to -1.71; clean invalid ld from 13.25 to 31.63
+  MLP 6: invalid items 7, flipped 7, mean change -27.59; valid items 9, flipped 0, mean change 18.97
+     valid items after ablation: ld from -9.00 to -1.00 (negative = still FAITHFUL); clean valid ld from -28.75 to -10.25
+     invalid items after ablation: ld from -7.75 to -1.88; clean invalid ld from 13.25 to 31.63

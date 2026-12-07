@@ -1,0 +1,10 @@
+2026-12-07-01-the-first-probe-was-a-perceptron.md: 32 quotations checked, 0 not found
+2026-12-07-02-a-correction-for-lord-russell.md: 72 quotations checked, 0 not found
+2026-12-07-03-readers-and-writers.md: 45 quotations checked, 0 not found
+2026-12-07-04-the-k-line-that-wasnt-there.md: 32 quotations checked, 0 not found
+2026-12-07-05-a-censor-or-a-load-bearing-wall.md: 60 quotations checked, 0 not found
+2026-12-07-06-superposition.md: 35 quotations checked, 0 not found
+2026-12-07-07-dictionaries.md: 47 quotations checked, 0 not found
+2026-12-07-08-circuits-and-societies.md: 51 quotations checked, 0 not found
+2026-12-07-09-answering-the-room.md: 23 quotations checked, 0 not found
+TOTAL: 397 quotations checked, 0 not found, 0 allow-listed (titles/scare quotes)
