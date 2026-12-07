@@ -37,3 +37,5 @@ Mon Dec  7 03:27:35 EST 2026
 - 03:27 pushed 0e299b0; pull --rebase was already up to date. Site https://drewarrowood.github.io/minsky-lectures/ and /interference/ return 200; interference shows 3 Lisp blocks and 1 Lean block (Common Lisp / Lean 4 labels), including "every line is the same".
 Mon Dec  7 03:28:18 EST 2026
 - 03:28 index page listed only the Python check names; site/build.py now lists Lisp, Python and Lean for each lecture (same-lecture files only). 0 broken links. Follow-up commit and push.
+Mon Dec  7 03:29:07 EST 2026
+- 03:30 HEAD 0a1a985 (main Lisp/Lean work is 0e299b0). Working tree clean. Site index and lecture pages name Lisp, Python and Lean.
