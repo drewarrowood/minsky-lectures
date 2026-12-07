@@ -47,6 +47,8 @@ TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quote
 
 Total words in the lectures: 107,613. Python checks run with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`; the Lean file in Lecture II is checked with Lean 4 and its output saved.
 
+**Lean versions.** Every check also has a Lean 4 file with the same name in `reference/checks/lean/` (Lean v4.34.1, Mathlib v4.34.1; `lake build` succeeds, 0 `sorry`). Proved for all sizes, each (a) theorem: parity on `n` points has order exactly `n` (`parity_order_ge`, `parity_order_le`); the Gamba-style two-level net computes parity for every `n` (`gamba_parity`); for every `m`, predicates spanning fewer than `m` columns cannot compute connectedness on the four Theorem 0.8 figures (`theorem_0_8`); the sharp threshold in the p. 5-18 arithmetic is `s² − s` (`rep_of_ge`, `not_rep`). Checked on a finite case, each (a) theorem: "connected OR hole" is not of order 2 on the 3 × 3 retina (`connected_or_hole_not_order_two`, uses `native_decide`); N = 10, /F/ = {2, 3} has exactly three gap cycles and the two examples typed on p. 5-17 are the same one (`cycles_ten`, `typed_examples_same`, by `decide`). The side-by-side table of every Python check and its Lean file, and what is proved for all sizes versus checked on a finite case, is in [`reference/checks/lean/README.md`](https://github.com/drewarrowood/minsky-lectures/blob/main/reference/checks/lean/README.md); the axioms each theorem uses are in `reference/checks/lean/axioms_output.txt`.
+
 ### `l00_dates_output.txt` (from `l00_dates.py`)
 
 ```text

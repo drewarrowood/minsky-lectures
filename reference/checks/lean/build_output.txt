@@ -1,0 +1,96 @@
+ℹ [1024/1043] Built l00_dates (2.2s)
+info: l00_dates.lean:58:0: [("born, New York City", 0),
+ ("Harvard B.A.", 22),
+ ("SNARC built", 23),
+ ("thesis recommended", 26),
+ ("Princeton Ph.D.", 26),
+ ("Dartmouth proposal", 28),
+ ("Dartmouth summer", 28),
+ ("confocal patent filed", 30),
+ ("Steps received", 33),
+ ("confocal patent granted", 34),
+ ("Frames memo", 46),
+ ("K-lines memo", 51),
+ ("Emotion Machine", 78),
+ ("died, Boston", 88)]
+ℹ [1032/1055] Built l03_steps (2.5s)
+info: l03_steps.lean:44:0: (9, 0, 2)
+ℹ [1579/1600] Built l04_confocal (10s)
+info: l04_confocal.lean:50:0: (0.718460, 0.024876)
+✔ [1580/1600] Built l02_partition (11s)
+ℹ [1582/1609] Built l01_snarc (12s)
+info: l01_snarc.lean:85:0: [(2, [3.200000, 6.000000, 5.800000, 4.975000]), (5, [15.075000, 18.800000, 30.725000, 32.800000])]
+ℹ [1590/1609] Built l08_frames (2.3s)
+info: l08_frames.lean:30:0: (true, true, [])
+✔ [1592/1609] Built l06_euler (7.5s)
+ℹ [1596/1609] Built l02_cycles (13s)
+info: l02_cycles.lean:106:0: 7
+ℹ [1597/1609] Built l09_klines (3.6s)
+info: l09_klines.lean:37:0: [("top", "flat"), ("rigid", "yes")]
+ℹ [1598/1609] Built l11_neat_scruffy (2.8s)
+info: l11_neat_scruffy.lean:28:0: (4, 6, 10, 11)
+✔ [1599/1609] Built l12_self_model (2.4s)
+ℹ [1600/1609] Built l07_rosenblatt (10s)
+info: l07_rosenblatt.lean:59:0: (L07.Outcome.cycle 3, L07.Outcome.converged 8)
+ℹ [1601/1609] Built l10_critics (8.8s)
+info: l10_critics.lean:44:0: (3, 6)
+ℹ [1602/1609] Built l05_machines (23s)
+info: l05_machines.lean:61:0: [11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1]
+✔ [1603/1609] Built l05_spheres (13s)
+✔ [1604/1609] Built MinskyPerceptrons.DiameterLimited (73s)
+✔ [1605/1609] Built MinskyPerceptrons (9.9s)
+✔ [1607/1609] Built l06_theorems (9.0s)
+ℹ [1608/1609] Built Axioms (8.0s)
+info: Axioms.lean:26:0: 'Minsky.not_computes_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:27:0: 'Minsky.parity_order_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:28:0: 'Minsky.parity_order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:29:0: 'Minsky.parity_order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:30:0: 'Minsky.parity_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:31:0: 'Minsky.gamba_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:32:0: 'Minsky.Plane.four_figures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:33:0: 'Minsky.Plane.fig_connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:34:0: 'Minsky.Plane.theorem_0_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:35:0: 'Minsky.Grid3.connected_or_hole_not_order_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Minsky.Grid3.balanced._native.native_decide.ax_1_1,
+ Minsky.Grid3.labels._native.native_decide.ax_1_1,
+ Minsky.Grid3.pos_weight._native.native_decide.ax_1_1]
+info: Axioms.lean:36:0: 'L00.itinerary_sorted' does not depend on any axioms
+info: Axioms.lean:37:0: 'L00.age_at_death' does not depend on any axioms
+info: Axioms.lean:38:0: 'L01.reward_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:39:0: 'L01.reward_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:40:0: 'L02.rep_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:41:0: 'L02.not_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:42:0: 'L02.cycles_ten' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:43:0: 'L02.three_distinct' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:44:0: 'L02.typed_examples_same' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:45:0: 'L02p.minsky_5_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:46:0: 'L03.islands_factor' does not depend on any axioms
+info: Axioms.lean:47:0: 'L03.worst_cases' does not depend on any axioms
+info: Axioms.lean:48:0: 'L03.mesa_flat' does not depend on any axioms
+info: Axioms.lean:49:0: 'L04.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:50:0: 'L04.rel_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:51:0: 'L05.wiki_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:52:0: 'L05.de_mol_collatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ L05.de_mol_collatz._native.native_decide.ax_1_1]
+info: Axioms.lean:53:0: 'L05.borsuk_ulam_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:54:0: 'L06.l06_connected_or_hole_not_order_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Minsky.Grid3.balanced._native.native_decide.ax_1_1,
+ Minsky.Grid3.labels._native.native_decide.ax_1_1,
+ Minsky.Grid3.pos_weight._native.native_decide.ax_1_1]
+info: Axioms.lean:55:0: 'L07.xor_not_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:56:0: 'L07.rule_on_xor' depends on axioms: [propext]
+info: Axioms.lean:57:0: 'L08.most_fails' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:58:0: 'L08.all_holds' depends on axioms: [propext, Quot.sound]
+info: Axioms.lean:59:0: 'L09.accumulate_box_chair_table' does not depend on any axioms
+info: Axioms.lean:60:0: 'L09.accumulate_antitone' depends on axioms: [propext]
+info: Axioms.lean:61:0: 'L10.must_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Axioms.lean:62:0: 'L11.differences' depends on axioms: [propext]
+info: Axioms.lean:63:0: 'L12.contrary_wins' does not depend on any axioms
+info: Axioms.lean:64:0: 'L12.no_universal_predictor' depends on axioms: [propext]
+Build completed successfully (1609 jobs).

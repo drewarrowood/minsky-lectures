@@ -160,6 +160,7 @@ TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quote
 </tbody>
 </table>
 <p>Total words in the lectures: 107,613. Python checks run with <code>OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1</code>; the Lean file in Lecture II is checked with Lean 4 and its output saved.</p>
+<p><strong>Lean versions.</strong> Every check also has a Lean 4 file with the same name in <code>reference/checks/lean/</code> (Lean v4.34.1, Mathlib v4.34.1; <code>lake build</code> succeeds, 0 <code>sorry</code>). Proved for all sizes, each (a) theorem: parity on <code>n</code> points has order exactly <code>n</code> (<code>parity_order_ge</code>, <code>parity_order_le</code>); the Gamba-style two-level net computes parity for every <code>n</code> (<code>gamba_parity</code>); for every <code>m</code>, predicates spanning fewer than <code>m</code> columns cannot compute connectedness on the four Theorem 0.8 figures (<code>theorem_0_8</code>); the sharp threshold in the p. 5-18 arithmetic is <code>s² − s</code> (<code>rep_of_ge</code>, <code>not_rep</code>). Checked on a finite case, each (a) theorem: &ldquo;connected OR hole&rdquo; is not of order 2 on the 3 × 3 retina (<code>connected_or_hole_not_order_two</code>, uses <code>native_decide</code>); N = 10, /F/ = {2, 3} has exactly three gap cycles and the two examples typed on p. 5-17 are the same one (<code>cycles_ten</code>, <code>typed_examples_same</code>, by <code>decide</code>). The side-by-side table of every Python check and its Lean file, and what is proved for all sizes versus checked on a finite case, is in <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/checks/lean/README.md"><code>reference/checks/lean/README.md</code></a>; the axioms each theorem uses are in <code>reference/checks/lean/axioms_output.txt</code>.</p>
 <h3><code>l00_dates_output.txt</code> (from <code>l00_dates.py</code>)</h3>
 <div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>FOUND   born NYC Aug 9 1927  [S01-acm-turing-award-minsky.md]
 FOUND   died Boston Jan 24 2016  [S01-acm-turing-award-minsky.md]
@@ -1069,7 +1070,7 @@ D. fib(3000) same answer: True; interpreted / executed time: 108.9x; interpreted
     <a class="home" href="../">Contents</a>
     <span class="next disabled"></span>
   </nav>
-  <p class="lecture-foot">Reference · 5,501 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/sources-and-checks.md">reference/sources-and-checks.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/lean">Lean check files</a></p>
+  <p class="lecture-foot">Reference · 5,674 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/sources-and-checks.md">reference/sources-and-checks.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/checks/lean">Lean check files</a></p>
   <footer class="site-footer">
     <p>Marvin Minsky (a working likeness) · 6–7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/minsky-lectures">Source on GitHub</a></p>
   </footer>

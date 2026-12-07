@@ -1,0 +1,52 @@
+'Minsky.not_computes_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.parity_order_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.parity_order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.parity_order_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.parity_masks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.gamba_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.Plane.four_figures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.Plane.fig_connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.Plane.theorem_0_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Minsky.Grid3.connected_or_hole_not_order_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Minsky.Grid3.balanced._native.native_decide.ax_1_1,
+ Minsky.Grid3.labels._native.native_decide.ax_1_1,
+ Minsky.Grid3.pos_weight._native.native_decide.ax_1_1]
+'L00.itinerary_sorted' does not depend on any axioms
+'L00.age_at_death' does not depend on any axioms
+'L01.reward_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L01.reward_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L02.rep_of_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L02.not_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L02.cycles_ten' depends on axioms: [propext, Quot.sound]
+'L02.three_distinct' depends on axioms: [propext, Quot.sound]
+'L02.typed_examples_same' depends on axioms: [propext, Quot.sound]
+'L02p.minsky_5_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L03.islands_factor' does not depend on any axioms
+'L03.worst_cases' does not depend on any axioms
+'L03.mesa_flat' does not depend on any axioms
+'L04.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L04.rel_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L05.wiki_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L05.de_mol_collatz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ L05.de_mol_collatz._native.native_decide.ax_1_1]
+'L05.borsuk_ulam_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L06.l06_connected_or_hole_not_order_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Minsky.Grid3.balanced._native.native_decide.ax_1_1,
+ Minsky.Grid3.labels._native.native_decide.ax_1_1,
+ Minsky.Grid3.pos_weight._native.native_decide.ax_1_1]
+'L07.xor_not_order_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L07.rule_on_xor' depends on axioms: [propext]
+'L08.most_fails' depends on axioms: [propext, Quot.sound]
+'L08.all_holds' depends on axioms: [propext, Quot.sound]
+'L09.accumulate_box_chair_table' does not depend on any axioms
+'L09.accumulate_antitone' depends on axioms: [propext]
+'L10.must_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'L11.differences' depends on axioms: [propext]
+'L12.contrary_wins' does not depend on any axioms
+'L12.no_universal_predictor' depends on axioms: [propext]

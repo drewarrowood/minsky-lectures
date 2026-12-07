@@ -123,6 +123,9 @@ REFERENCES = [
     {"slug": "sources-and-checks", "file": "reference/sources-and-checks.md",
      "subtitle": "Every source, every check and its output, the quotation check, and what could not be read",
      "description": "The shelf with URLs and fetch dates, the twelve runnable checks and their saved outputs, the result of the automatic quotation check, the paraphrased and unread items, and the NEEDS_BROWSER list."},
+    {"slug": "lean", "file": "reference/checks/lean/README.md",
+     "subtitle": "Lean 4 versions of the checks: what is proved for every size and what is checked on a finite case",
+     "description": "One Lean file per Python check; the Perceptrons theorems (parity order, the Gamba net, Theorem 0.8, connected-or-hole on 3 × 3) with their proof status, sorry count and axioms."},
     {"slug": "what-i-read", "file": "reference/what-i-read.md",
      "subtitle": "The seven series I read before writing, and what I took from each",
      "description": "von Neumann, Russell, Wittgenstein, Gödel, Feynman, Leibniz and Aristotle: what each series does, what I borrowed, and where I disagree."},
@@ -469,7 +472,7 @@ def build_reference(references, j: int) -> str:
     </article>
   </main>
   {ref_nav(references, j)}
-  <p class="lecture-foot">Reference \u00b7 {ref['words']:,} words \u00b7 <a href="{REPO_BLOB}/{ref['file']}">{esc(ref['file'])}</a> \u00b7 <a href="{GITHUB_REPO}/tree/main/reference/lean">Lean check files</a></p>
+  <p class="lecture-foot">Reference \u00b7 {ref['words']:,} words \u00b7 <a href="{REPO_BLOB}/{ref['file']}">{esc(ref['file'])}</a> \u00b7 <a href="{GITHUB_REPO}/tree/main/reference/checks/lean">Lean check files</a></p>
   {site_footer()}
 """
     return page_shell(

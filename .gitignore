@@ -8,3 +8,5 @@ reference/sources/csail-2016-go.txt
 __pycache__/
 *.pyc
 site/__pycache__/
+# Lean build output (rebuild with `lake exe cache get && lake build`)
+reference/checks/lean/.lake/

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lean 4 versions of the checks · Twelve Lectures: Neurons, Machines, Frames and Minds</title>
+  <meta name="description" content="One Lean file per Python check; the Perceptrons theorems (parity order, the Gamba net, Theorem 0.8, connected-or-hole on 3 × 3) with their proof status, sorry count and axioms.">
+  <meta name="author" content="Marvin Minsky (a working likeness)">
+  <link rel="canonical" href="https://drewarrowood.github.io/minsky-lectures/lean/">
+  <meta property="og:title" content="Lean 4 versions of the checks · Twelve Lectures: Neurons, Machines, Frames and Minds">
+  <meta property="og:description" content="One Lean file per Python check; the Perceptrons theorems (parity order, the Gamba net, Theorem 0.8, connected-or-hole on 3 × 3) with their proof status, sorry count and axioms.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/minsky-lectures/lean/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Twelve Lectures: Neurons, Machines, Frames and Minds</a>
+    <span>Marvin Minsky (a working likeness)</span>
+  </header>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reference">
+      <h1>Lean 4 versions of the checks</h1>
+<p>Every Python check in <code>reference/checks/</code> has a Lean 4 file here with the same name
+(<code>lNN_name.py</code> → <code>lNN_name.lean</code>). The Perceptrons theorems are proved in
+<code>MinskyPerceptrons/</code>; the lecture files import them.</p>
+<p>Every claim in this README is labelled <strong>(a) theorem</strong>. A claim is either <strong>proved for all
+sizes</strong>, or <strong>checked on a stated finite case</strong> (by <code>decide</code>, which the Lean kernel checks,
+or by <code>native_decide</code>, which trusts compiled code too). A result that is only computed and
+printed is labelled <strong><code>#eval</code> (computed, not proved)</strong>. Nothing here is proved with <code>sorry</code>.</p>
+<ul>
+<li>Lean <code>v4.34.1</code> (<code>lean-toolchain</code>), Mathlib <code>v4.34.1</code> (commit <code>d13f23b723b8</code>, <code>lake-manifest.json</code>).</li>
+<li>Build: <code>lake exe cache get &amp;&amp; lake build</code> in this folder. The build log is <code>build_output.txt</code>.</li>
+<li><code>Axioms.lean</code> prints the axioms of every named theorem; output in <code>axioms_output.txt</code>.
+  No theorem depends on <code>sorryAx</code>. The <code>native_decide</code> theorems show an extra axiom whose
+  name ends in <code>native_decide.ax_1_1</code>.</li>
+<li><code>grep -rn sorry --include=*.lean</code> finds the word only in comments: 0 <code>sorry</code> in proofs.</li>
+<li><code>native_decide</code> is used in 4 places: <code>labels</code>, <code>balanced</code>, <code>pos_weight</code>
+  (<code>MinskyPerceptrons/ConnectedOrHole.lean</code>) and <code>de_mol_collatz</code> (<code>l05_machines.lean</code>).</li>
+</ul>
+<h2>The Perceptrons theorems (<code>MinskyPerceptrons/</code>)</h2>
+<p>Definitions (<code>Basic.lean</code>): a figure is a set <code>X</code> of points of a finite retina; a predicate
+<em>depends only on</em> a set <code>T</code> if figures that agree on <code>T</code> get the same value; a perceptron of
+order <code>k</code> is <code>θ &lt; ∑ wᵢ·[φᵢ(X)]</code> with real weights and every <code>φᵢ</code> depending only on at most
+<code>k</code> points. No other restriction is placed on the predicates.</p>
+<table>
+<thead>
+<tr>
+<th>Python (<code>l06_theorems.py</code>, <code>l06_euler.py</code>, <code>l07_rosenblatt.py</code>)</th>
+<th>Lean theorem</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. least order for parity is <code>n</code>, LP for n = 1…7</td>
+<td><code>parity_order_ge</code>: computing parity on <code>n</code> points needs order <code>≥ n</code>; <code>parity_order_le</code>, <code>parity_order_eq</code>: order <code>n</code> is enough, so the order is exactly <code>n</code></td>
+<td>(a) proved for every <code>n</code></td>
+</tr>
+<tr>
+<td>B. n = 6: the group-averaged polynomial has 6 sign changes</td>
+<td>not formalized; the Lean proof of the lower bound uses another route (below)</td>
+<td>Python only</td>
+</tr>
+<tr>
+<td>(no Python part)</td>
+<td><code>parity_masks</code>: <code>X</code> has odd size iff <code>∑_{S⊆X} −(−2)^{|S|} &gt; 0</code></td>
+<td>(a) proved for every <code>n</code></td>
+</tr>
+<tr>
+<td>D. Gamba-style two-level net, exhaustive for n = 1…12</td>
+<td><code>gamba_parity</code>: <code>n</code> order-1 units <code>[|X| ≥ k]</code> with weights <code>(−1)^{k+1}</code> and threshold 1/2 compute parity</td>
+<td>(a) proved for every <code>n</code></td>
+</tr>
+<tr>
+<td>C. Theorem 0.8 figures on a 9 × 40 grid; windows 9 and 20 wide; LP infeasible</td>
+<td><code>four_figures</code>, <code>fig_connected_iff</code>, <code>theorem_0_8</code>: for every <code>m</code>, no perceptron whose predicates each look at cells fewer than <code>m</code> columns apart computes 4-connectedness on the four figures <code>fig m a b</code> (7 × (m+5) cells)</td>
+<td>(a) proved for every <code>m</code></td>
+</tr>
+<tr>
+<td><code>l06_euler.py</code>: &ldquo;connected OR hole&rdquo; needs order 3, not 2, on the 3 × 3 retina</td>
+<td><code>connected_or_hole_not_order_two</code>: no perceptron of order ≤ 2 computes it on 3 × 3</td>
+<td>(a) finite case, 3 × 3, with <code>native_decide</code></td>
+</tr>
+<tr>
+<td><code>l07_rosenblatt.py</code> B: XOR is not order 1</td>
+<td><code>xor_not_order_one</code> (from <code>parity_order_ge</code>)</td>
+<td>(a) proved</td>
+</tr>
+</tbody>
+</table>
+<p>How the parity proof goes (<code>Parity.lean</code>). If a function of figures ignores some point <code>p</code>,
+pair each figure with the one that differs only at <code>p</code>: the two have opposite parity and the
+same value, so <code>∑_X (−1)^{|X|} f(X) = 0</code> (<code>signed_sum_eq_zero</code>). In a perceptron of order
+<code>&lt; n</code> every predicate ignores some point, so the signed sum of <code>vote − θ</code> is 0. If the
+perceptron computed parity, every signed term would be <code>≤ 0</code> and the term for a one-point
+figure <code>&lt; 0</code>. Contradiction. This is a direct degree argument, not the symmetrization route.</p>
+<p>How Theorem 0.8 goes (<code>DiameterLimited.lean</code>). The four figures are four horizontal strands
+whose left ends are joined in pattern <code>a</code> and right ends in pattern <code>b</code>. A predicate that looks
+at fewer than <code>m</code> columns misses the left end or the right end, so it gives
+<code>φ(X₀₀) + φ(X₁₁) = φ(X₀₁) + φ(X₁₀)</code>; summing with the weights, no threshold separates the
+connected <code>X₀₁, X₁₀</code> from the disconnected <code>X₀₀, X₁₁</code>. Connectedness of each figure is proved
+for every <code>m</code> by explicit paths (connected) or a closed cut set (disconnected).</p>
+<p>How the 3 × 3 result goes (<code>ConnectedOrHole.lean</code>). <code>not_computes_of_balanced</code> (proved in
+general in <code>Basic.lean</code>) says: if weighted &ldquo;yes&rdquo; figures and weighted &ldquo;no&rdquo; figures show every
+pattern on every set of ≤ k points with the same total weight, no perceptron of order ≤ k
+separates them. The weights (21 yes, 26 no figures, integers) come from
+<code>scripts/cert_connected_or_hole.py</code> (an LP, then an exact rational null-space solve); Lean
+checks the balance and the 47 labels with <code>native_decide</code>. The labels use search certificates
+whose soundness is proved (<code>ConnCert.sound</code>, <code>DisconnCert.sound</code>, <code>HoleCert.sound</code>,
+<code>NoHoleCert.sound</code>). Lean does not prove that order 3 is enough; that is the Python LP only.</p>
+<h2>One file per Python check</h2>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Lean file</th>
+<th>Built around</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l00_dates.py</code> (dates found in sources)</td>
+<td><code>l00_dates.lean</code></td>
+<td><code>itinerary_sorted</code>, <code>age_at_death</code> (= 88)</td>
+<td>(a) by <code>decide</code>; Lean checks the order and arithmetic of the dates, not the sources</td>
+</tr>
+<tr>
+<td><code>l01_snarc.py</code> (toy learning machine)</td>
+<td><code>l01_snarc.lean</code></td>
+<td><code>reward_up</code>, <code>reward_le_one</code>: the reward rule only raises a control and never past 1; <code>#eval table</code></td>
+<td>(a) proved for all values; the simulation is <code>#eval</code> (computed, not proved), with its own random generator, so its numbers differ from the Python&rsquo;s</td>
+</tr>
+<tr>
+<td><code>l02_cycles.py</code> D, E</td>
+<td><code>l02_cycles.lean</code></td>
+<td><code>rep_of_ge</code>, <code>not_rep</code>: the sharp threshold is <code>s² − s</code> for every <code>s ≥ 2</code>; <code>cycles_ten</code>, <code>three_distinct</code>, <code>typed_examples_same</code>: N = 10, /F/ = {2,3} has exactly 3 gap cycles, and the two typed on p. 5-17 are one cycle</td>
+<td>(a) proved for every <code>s</code>; the N = 10 cases by <code>decide</code> after a general enumeration lemma (<code>mem_comps</code>)</td>
+</tr>
+<tr>
+<td><code>l02_partition.lean</code> (already Lean)</td>
+<td><code>l02_partition.lean</code></td>
+<td><code>minsky_5_18</code>: every <code>N ≥ s² − 1</code> is <code>p·s + q·(s+1)</code></td>
+<td>(a) proved for every <code>s</code>; copy of <code>../l02_partition.lean</code> with narrower imports</td>
+</tr>
+<tr>
+<td><code>l03_steps.py</code></td>
+<td><code>l03_steps.lean</code></td>
+<td><code>islands_factor</code>, <code>worst_cases</code>, <code>mesa_flat</code></td>
+<td>(a) by <code>decide</code></td>
+</tr>
+<tr>
+<td><code>l04_confocal.py</code> claim 1</td>
+<td><code>l04_confocal.lean</code></td>
+<td><code>table</code>: relative signal <code>1, 3/5, 3/11, 3/35, …</code> at z = 0, 0.5, 1, 2, …; <code>rel_antitone</code>: it falls with defocus; <code>#eval slabFraction</code> = 0.718 and 0.025</td>
+<td>(a) exact values and the monotonicity are proved; the slab sum is <code>#eval</code></td>
+</tr>
+<tr>
+<td><code>l05_machines.py</code> A, B</td>
+<td><code>l05_machines.lean</code></td>
+<td><code>wiki_example</code> (halts after 5 steps with <code>Hcccccca</code>); <code>de_mol_collatz</code> (n = 1…40)</td>
+<td>(a) <code>decide</code> and <code>native_decide</code> respectively; parts C, D stay in Python</td>
+</tr>
+<tr>
+<td><code>l05_spheres.py</code></td>
+<td><code>l05_spheres.lean</code></td>
+<td><code>borsuk_ulam_circle</code>: a continuous function around a circle is equal at some pair of opposite points</td>
+<td>(a) proved (dimension 1 only); the 2-sphere cases stay numerical in Python</td>
+</tr>
+<tr>
+<td><code>l06_euler.py</code></td>
+<td><code>l06_euler.lean</code></td>
+<td><code>connected_or_hole_not_order_two</code></td>
+<td>(a) finite case, <code>native_decide</code></td>
+</tr>
+<tr>
+<td><code>l06_theorems.py</code></td>
+<td><code>l06_theorems.lean</code></td>
+<td><code>parity_order_ge</code>, <code>parity_order_le</code>, <code>gamba_parity</code>, <code>theorem_0_8</code> restated for <code>Fin n</code></td>
+<td>(a) proved for all sizes</td>
+</tr>
+<tr>
+<td><code>l07_rosenblatt.py</code> B</td>
+<td><code>l07_rosenblatt.lean</code></td>
+<td><code>xor_not_order_one</code>; <code>rule_on_xor</code>: the error-correction rule cycles at epoch 3 on raw XOR and converges at epoch 8 with <code>x₁x₂</code> added</td>
+<td>(a) proved; <code>rule_on_xor</code> by <code>decide</code></td>
+</tr>
+<tr>
+<td><code>l08_frames.py</code> B</td>
+<td><code>l08_frames.lean</code></td>
+<td><code>most_fails</code> (the hand example), <code>all_holds</code></td>
+<td>(a) <code>decide</code>; proved for all lists</td>
+</tr>
+<tr>
+<td><code>l09_klines.py</code> B</td>
+<td><code>l09_klines.lean</code></td>
+<td><code>accumulate_box_chair_table</code> (keeps <code>top = flat</code>, <code>rigid = yes</code>), <code>accumulate_antitone</code></td>
+<td>(a) <code>decide</code>; proved</td>
+</tr>
+<tr>
+<td><code>l10_critics.py</code> A</td>
+<td><code>l10_critics.lean</code></td>
+<td><code>must_repeat</code>: a map on <code>N</code> states repeats within <code>N</code> steps; <code>#eval brent</code></td>
+<td>(a) proved for every finite set; Brent&rsquo;s algorithm is <code>#eval</code></td>
+</tr>
+<tr>
+<td><code>l11_neat_scruffy.py</code> A</td>
+<td><code>l11_neat_scruffy.lean</code></td>
+<td><code>differences</code>: S(1)/S(2) differ on 4 of 16 inputs, S(2)/S(3) on 6, S(1)/S(3) on 10, exactly-1/S(1) on 11</td>
+<td>(a) <code>decide</code></td>
+</tr>
+<tr>
+<td><code>l12_self_model.py</code> C</td>
+<td><code>l12_self_model.lean</code></td>
+<td><code>contrary_wins</code>, <code>no_universal_predictor</code></td>
+<td>(a) proved for every type</td>
+</tr>
+</tbody>
+</table>
+<p>Parts of the Python checks not listed above (random simulations, LPs over random draws,
+numerical optimization, eigenvalues, back-propagation) are not in Lean.</p>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Reference · 1,308 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/checks/lean/README.md">reference/checks/lean/README.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/checks/lean">Lean check files</a></p>
+  <footer class="site-footer">
+    <p>Marvin Minsky (a working likeness) · 6–7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/minsky-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

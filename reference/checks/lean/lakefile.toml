@@ -1,0 +1,16 @@
+name = "MinskyPerceptrons"
+defaultTargets = ["MinskyPerceptrons", "Lectures"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.1"
+
+[[lean_lib]]
+name = "MinskyPerceptrons"
+
+[[lean_lib]]
+name = "Lectures"
+roots = ["l00_dates", "l01_snarc", "l02_cycles", "l02_partition", "l03_steps", "l04_confocal",
+  "l05_machines", "l05_spheres", "l06_euler", "l06_theorems", "l07_rosenblatt", "l08_frames",
+  "l09_klines", "l10_critics", "l11_neat_scruffy", "l12_self_model", "Axioms"]

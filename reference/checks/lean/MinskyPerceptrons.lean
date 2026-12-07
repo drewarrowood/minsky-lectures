@@ -1,0 +1,5 @@
+import MinskyPerceptrons.Basic
+import MinskyPerceptrons.Parity
+import MinskyPerceptrons.Gamba
+import MinskyPerceptrons.DiameterLimited
+import MinskyPerceptrons.ConnectedOrHole
