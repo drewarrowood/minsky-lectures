@@ -1,4 +1,4 @@
-ℹ [1024/1043] Built l00_dates (2.2s)
+ℹ [1008/1055] Replayed l00_dates
 info: l00_dates.lean:58:0: [("born, New York City", 0),
  ("Harvard B.A.", 22),
  ("SNARC built", 23),
@@ -13,34 +13,30 @@ info: l00_dates.lean:58:0: [("born, New York City", 0),
  ("K-lines memo", 51),
  ("Emotion Machine", 78),
  ("died, Boston", 88)]
-ℹ [1032/1055] Built l03_steps (2.5s)
-info: l03_steps.lean:44:0: (9, 0, 2)
-ℹ [1579/1600] Built l04_confocal (10s)
-info: l04_confocal.lean:50:0: (0.718460, 0.024876)
-✔ [1580/1600] Built l02_partition (11s)
-ℹ [1582/1609] Built l01_snarc (12s)
+ℹ [1009/1055] Replayed l01_snarc
 info: l01_snarc.lean:85:0: [(2, [3.200000, 6.000000, 5.800000, 4.975000]), (5, [15.075000, 18.800000, 30.725000, 32.800000])]
-ℹ [1590/1609] Built l08_frames (2.3s)
-info: l08_frames.lean:30:0: (true, true, [])
-✔ [1592/1609] Built l06_euler (7.5s)
-ℹ [1596/1609] Built l02_cycles (13s)
+ℹ [1010/1055] Replayed l02_cycles
 info: l02_cycles.lean:106:0: 7
-ℹ [1597/1609] Built l09_klines (3.6s)
-info: l09_klines.lean:37:0: [("top", "flat"), ("rigid", "yes")]
-ℹ [1598/1609] Built l11_neat_scruffy (2.8s)
-info: l11_neat_scruffy.lean:28:0: (4, 6, 10, 11)
-✔ [1599/1609] Built l12_self_model (2.4s)
-ℹ [1600/1609] Built l07_rosenblatt (10s)
-info: l07_rosenblatt.lean:59:0: (L07.Outcome.cycle 3, L07.Outcome.converged 8)
-ℹ [1601/1609] Built l10_critics (8.8s)
-info: l10_critics.lean:44:0: (3, 6)
-ℹ [1602/1609] Built l05_machines (23s)
+ℹ [1012/1055] Replayed l03_steps
+info: l03_steps.lean:44:0: (9, 0, 2)
+ℹ [1017/1055] Replayed l05_machines
 info: l05_machines.lean:61:0: [11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1]
-✔ [1603/1609] Built l05_spheres (13s)
-✔ [1604/1609] Built MinskyPerceptrons.DiameterLimited (73s)
-✔ [1605/1609] Built MinskyPerceptrons (9.9s)
-✔ [1607/1609] Built l06_theorems (9.0s)
-ℹ [1608/1609] Built Axioms (8.0s)
+ℹ [1043/1120] Replayed l04_confocal
+info: l04_confocal.lean:50:0: (0.718460, 0.024876)
+ℹ [1594/1609] Replayed l07_rosenblatt
+info: l07_rosenblatt.lean:59:0: (L07.Outcome.cycle 3, L07.Outcome.converged 8)
+ℹ [1595/1609] Replayed l08_frames
+info: l08_frames.lean:30:0: (true, true, [])
+ℹ [1596/1609] Replayed l09_klines
+info: l09_klines.lean:37:0: [("top", "flat"), ("rigid", "yes")]
+ℹ [1601/1609] Replayed l10_critics
+info: l10_critics.lean:44:0: (3, 6)
+ℹ [1602/1609] Replayed l11_neat_scruffy
+info: l11_neat_scruffy.lean:28:0: (4, 6, 10, 11)
+✔ [1604/1609] Built MinskyPerceptrons.ConnectedOrHole (13s)
+✔ [1605/1609] Built MinskyPerceptrons (8.7s)
+✔ [1607/1609] Built l06_euler (8.7s)
+ℹ [1608/1609] Built Axioms (10s)
 info: Axioms.lean:26:0: 'Minsky.not_computes_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:27:0: 'Minsky.parity_order_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Axioms.lean:28:0: 'Minsky.parity_order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
