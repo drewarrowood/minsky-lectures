@@ -23,3 +23,4 @@ Drew (via parent, 21:37 ET): "Pull whatever sources you want." Save fetched sour
 - 00:12 full quote check 1316/0; reference/sources-and-checks.md written.
 - 00:13 README.md syllabus written.
 - 00:14 site built into docs/ (18 pages, 156 internal links, 0 broken).
+- 00:14 .gitignore (dissertation PDF, phd-ocr, third-party PDFs); git init; local commit c837209. NOT pushed. All steps done.
