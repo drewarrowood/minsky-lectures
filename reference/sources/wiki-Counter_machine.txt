@@ -1,0 +1,1020 @@
+{{Short description|Abstract machine used in a formal logic and theoretical computer science}}
+
+In [[formal logic]] and [[theoretical computer science]], a '''counter machine''' or '''counter automaton''' is an [[abstract machine]] used to [[model of computation|model computation]]. A counter machine comprises a set of one or more unbounded ''registers'', each of which can hold a single non-negative integer, and a list of (usually sequential) arithmetic and control instructions for the machine to follow. It is the most primitive of the four types of [[register machine]]s.
+
+Counter machines are typically used in the process of designing parallel algorithms in relation to the mutual exclusion principle. When used in this manner, a counter machine is used to model the discrete time-steps of a computational system in relation to memory accesses. By modeling computations in relation to the memory accesses for each respective computational step, parallel algorithms may be designed in such a matter to avoid interlocking, the simultaneous writing operation by two (or more) threads to the same [[memory address]].
+
+Counter machines with three counters can compute any [[partial recursive function]] of a single variable.
+Counter machines with two counters are [[Turing complete]]: they can simulate any appropriately-encoded Turing machine. Counter machines with only a single counter can recognize a proper superset of the [[regular language]]s and a subset of the [[deterministic context free language]]s.{{sfn|Hopcroft|Motwani|Ullman|2003|p=352}}
+
+== Basic features ==
+
+For a given counter machine model the instruction set is tiny&mdash;from just one to six or seven instructions. Most models contain a few arithmetic operations and at least one conditional operation (if ''condition'' is true, then jump). Three ''base models'', each using three instructions, are drawn from the following collection. (The abbreviations are arbitrary.)
+* CLR (r): CLeaR register ''r''. (Set ''r'' to zero.)
+* INC (r): INCrement the contents of register ''r''.
+* DEC (r): DECrement the contents of register ''r''.
+* CPY (r<sub>j</sub>, r<sub>k</sub>): CoPY the contents of register ''r<sub>j</sub>'' to register ''r<sub>k</sub>'' leaving the contents of ''r<sub>j</sub>'' intact.
+* JZ (r, z): IF register ''r'' contains Zero THEN Jump to instruction ''z'' ELSE continue in sequence.
+* JE (r<sub>j</sub>, r<sub>k</sub>, z): IF the contents of register ''r<sub>j</sub>'' Equals the contents of register ''r<sub>k</sub>'' THEN Jump to instruction ''z'' ELSE continue in sequence.
+
+In addition, a machine usually has a HALT instruction, which stops the machine (normally after the result has been computed).
+
+Using the instructions mentioned above, various authors have discussed certain counter machines:
+* set 1: { INC (r), DEC (r), JZ (r, z) }, (Minsky (1961, 1967), Lambek (1961))
+* set 2: { CLR (r), INC (r), JE (r<sub>j</sub>, r<sub>k</sub>, z) }, (Ershov (1958), Peter (1958) as interpreted by Shepherdson–Sturgis (1964); Minsky (1967); Schönhage (1980))
+* set 3: { INC (r), CPY (r<sub>j</sub>, r<sub>k</sub>), JE (r<sub>j</sub>, r<sub>k</sub>, z) }, (Elgot–Robinson (1964), Minsky (1967))
+
+The three counter machine base models have the same computational power since the instructions of one model can be derived from those of another. All are equivalent to the computational power of [[Turing machine]]s. Due to their unary processing style, counter machines are typically exponentially slower than comparable Turing machines.
+
+== Alternative names, alternative models ==
+
+{{main|Counter-machine model}}
+
+The '''counter machine''' models go by a number of different names that may help to distinguish them by their peculiarities. In the following the instruction "JZDEC ( r )" is a compound instruction that tests to see if a register r is empty; if so then jump to instruction I<sub>z</sub>, else if not then DECrement the contents of r:
+
+* '''Minsky machine''', because [[Marvin Minsky]] (1961) formalized the model. '''Abacus machine''', the name Lambek (1961) gave to his simplification of the Melzak (1961) model, and what Boolos–Burgess–Jeffrey (1974) call it. '''Lambek machine''', an alternative name Boolos–Burgess–Jeffrey (1974) gave to the abacus machine. Usually uses instruction set (1), but instruction-execution is not default-sequential so the additional parameter 'z' appears to specify the next instruction after INC and as the alternative in JZDEC:
+*: { INC ( r, z ), JZDEC ( r, z<sub>true</sub>, z<sub>false</sub>) }
+* '''Program machine''', '''program computer''', the names Minsky (1967) gave the model because, like a [[computer]] its instructions proceed sequentially unless a conditional jump is successful. Uses (usually) instruction set (1) but may be augmented similar to the Shepherson–Sturgis model. JZDEC is often split apart:
+*: {  INC ( r ), CPY ( r<sub>s</sub>, r<sub>d</sub> ), JZ ( r, z<sub>true</sub> )}
+* '''Successor machine''', because it uses the 'successor operation' of, and closely resembles, the [[Peano axioms]]. Used as a base for the '''successor RAM''' model. Uses instruction set (2) by e.g. Schönhage as a base for his RAM0 and RAM1 models that lead to his [[pointer machine]] SMM model,{{sfn|Schönhage|1973}}{{sfn|Schönhage|1980}} also discussed briefly by Van Emde Boas:{{sfn|van Emde Boas|1989|pp=34-37}}{{sfn|van Emde Boas|1990|pp=32-35}}
+*: { CLR ( r ), INC ( r ), JE ( r<sub>j</sub>, r<sub>k</sub>, z ) }
+* '''Elgot–Robinson model''', used to define their RASP model (1964). This model requires one empty register at the start (e.g. [r0] =0). (They augmented the same model with indirect addressing by use of an additional register to be used as an "index" register.)
+*: { INC (r), CPY ( r<sub>s</sub>, r<sub>d</sub> ), JE ( r<sub>j</sub>, r<sub>k</sub>, z ) }
+*'''Shepherdson–Sturgis machine''', because these authors formally stated their model in an easily accessible exposition (1963). Uses instruction set (1) augmented with additional convenience instructions (JNZ is "Jump if Not Zero, used in place of JZ):
+*: { INC ( r ), DEC ( r ), CLR ( r ), CPY ( r<sub>j</sub>, r<sub>k</sub> ), JNZ ( r, z ), J ( z ) }
+* '''Other counter machines''': Minsky (1967) demonstrates how to build the three base models (program/Minsky/Lambek-abacus, successor, and Elgot–Robinson) from the superset of available instructions described in the lead paragraph of this article. The Melzak (1961) model is quite different from the above because it includes 'add' and 'subtract' rather than 'increment' and 'decrement'. The proofs of Minsky (1961, 1967) that a single register will suffice for Turing equivalence requires the two instructions { MULtiply k, and DIV k } to encode and decode the [[Gödel number]] in the register that represents the computation. Minsky shows that if two or more registers are available then the simpler INC, DEC etc. are adequate (but the [[Gödel number]] is still required to demonstrate [[Turing completeness|Turing equivalence]]; also demonstrated in Elgot–Robinson 1964).
+
+== Formal definition ==
+A counter machine consists of:
+# '''Labeled unbounded integer-valued registers''': a finite (or infinite in some models) set of registers ''r''<sub>0</sub>&nbsp;...&nbsp;''r''<sub>''n''</sub> each of which can hold any single non-negative integer (0, 1, 2, ... - i.e. unbounded). The registers do their own arithmetic; there may or may not be one or more special registers e.g. "accumulator" (See [[Random-access machine]] for more on this).
+# A '''state register''' that stores/identifies the current instruction to be executed. This register is finite and separate from the registers above; thus the counter machine model is an example of the [[Harvard architecture]]
+# '''List of labelled, sequential instructions''': A finite list of instructions ''I''<sub>0</sub>&nbsp;...&nbsp;''I''<sub>''m''</sub>. The program store (instructions of the [[finite-state machine]]) is not in the same physical "space" as the registers. Usually, but not always, like [[computer program]]s the instructions are listed in sequential order; unless a jump is successful, the default sequence continues in numerical order. Each of the instructions in the list is from a (very) small set, but this set does not include indirection. Historically most models drew their instructions from this set:
+:: { Increment (r), Decrement (r), Clear (r); Copy (r<sub>j</sub>,r<sub>k</sub>), conditional Jump if contents of r=0, conditional Jump if r<sub>j</sub>=r<sub>k</sub>, unconditional Jump, HALT }
+
+: Some models have either further atomized some of the above into no-parameter instructions, or combined them into a single instruction such as "Decrement" preceded by conditional jump-if-zero "JZ ( r, z )" . The atomization of instructions or the inclusion of convenience instructions causes no change in conceptual power, as any program in one variant can be straightforwardly translated to the other.
+
+:: ''Alternative instruction-sets are discussed in the supplement [[Register-machine model]]s.''
+
+== Example: COPY the count from register #2 to #3 ==
+This example shows how to create three more useful instructions: ''clear'', ''unconditional jump'', and ''copy''.
+* CLR ( j ): Clear the contents of register ''r<sub>j</sub>'' to zero.
+* J ( z ): Unconditionally jump to instruction ''I<sub>z</sub>''.
+* CPY ( s, d ): Copy the contents of source register ''r<sub>s</sub>'' to destination register ''r<sub>d</sub>''. (See [[One-instruction set computer#Transport triggered architecture]])
+Afterward ''r<sub>s</sub>'' will contain its original count (unlike MOVE which empties the source register, i.e., clears it to zero).
+
+The basic set (1) is used as defined here:
+{|class="wikitable"
+|- style="background-color:#C0C0C0;font-size:9pt;font-weight:bold" 
+! width="54.6" Height="12" | Instruction
+! width="163.2" | Effect on register "j"
+! width="240.6" | Effect on  Instruction Counter Register ICR
+! width="248.4" | Summary
+|- style="font-size:9pt"
+| Height="11.4" valign="bottom" | INC ( j )
+| align="center" valign="bottom" | [j] +1 → j
+| align="center" valign="bottom" | [IC] +1 → IC
+| align="center" valign="bottom" | Increment contents of register j; next instruction
+|- style="font-size:9pt"
+| Height="11.4" valign="bottom" | DEC ( j )
+| align="center" valign="bottom" | [j]  -1 → j
+| align="center" valign="bottom" | [IC] +1 → IC
+| align="center" valign="bottom" | Decrement contents of register j; next instruction
+|- style="font-size:9pt"
+| Height="11.4" valign="bottom" | JZ ( j, z)
+| align="center" valign="bottom" | 
+| align="center" valign="bottom" | IF [j] = 0 THEN I<sub>z</sub> → IC ELSE [IC] +1 → IC
+| align="center" valign="bottom" | If contents of register j=0 then instruction z else next instruction
+|- style="font-size:9pt"
+| Height="11.4" valign="bottom" | HALT
+| align="center" valign="bottom" | 
+| align="center" valign="bottom" | 
+| align="center" valign="bottom" | 
+|}
+
+=== Initial conditions ===
+
+Initially, register #2 contains "2". Registers #0, #1 and #3 are empty (contain "0"). Register #0 remains unchanged throughout calculations because it is used for the unconditional jump. Register #1 is a scratch pad. The program begins with instruction 1.
+
+=== Final conditions ===
+
+The program HALTs with the contents of register #2 at its original count and the contents of register #3 equal to the original contents of register #2, i.e.,
+: [2] = [3].
+
+=== Program high-level description ===
+
+The program COPY ( #2, #3) has two parts. In the first part the program ''moves'' the contents of source register #2 to both scratch-pad #1 and to destination register #3; thus #1 and #3 will be ''copies'' of one another and of the original count in #2, but #2 is cleared in the process of decrementing it to zero. Unconditional jumps J (z) are done by tests of register #0, which always contains the number 0:
+: [#2] →#3; [#2] →#1; 0 →#2
+
+In the second the part the program ''moves'' (returns, restores) the contents of scratch-pad #1 back to #2, clearing the scratch-pad #1 in the process:
+: [#1] →#2; 0 →#1
+
+=== Program ===
+The program, highlighted in yellow, is shown written left-to-right in the upper right.
+
+A "run" of the program is shown below. Time runs down the page. The instructions are in yellow, the registers in blue. The program is flipped 90 degrees, with the instruction numbers (addresses) along the top, the instruction mnemonics under the addresses, and the instruction parameters under the mnemonics (one per cell):
+{|class="toccolours" style="font-size:88%;width:100%;text-align:center;"
+|- style="font-size:8pt"
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+|   | 
+! style="background:lavender"| 1
+! style="background:lavender"| 2
+! style="background:lavender"| 3
+! style="background:lavender"| 4
+! style="background:lavender"| 5
+! style="background:lavender"| 6
+! style="background:lavender"| 7
+! style="background:lavender"| 8
+! style="background:lavender"| 9
+! style="background:lavender"| 10
+! style="background:lavender;text-align:left" | ← Instruction number (address)
+|- style="font-size:8pt"
+|
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99;font-weight:bold"  | JZ
+|style="background-color:#FFFF99;font-weight:bold"  | DEC
+|style="background-color:#FFFF99;font-weight:bold"  | INC
+|style="background-color:#FFFF99;font-weight:bold"  | INC
+|style="background-color:#FFFF99;font-weight:bold"  | JZ
+|style="background-color:#FFFF99;font-weight:bold"  | JZ
+|style="background-color:#FFFF99;font-weight:bold"  | DEC
+|style="background-color:#FFFF99;font-weight:bold"  | INC
+|style="background-color:#FFFF99;font-weight:bold"  | JZ
+|style="background-color:#FFFF99;font-weight:bold"  | H
+! style="background:lavender;text-align:left" | ← Instruction
+|- style="font-size:8pt"
+| 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 2
+|style="background-color:#FFFF99;font-weight:bold"  | 2
+|style="background-color:#FFFF99;font-weight:bold"  | 3
+|style="background-color:#FFFF99;font-weight:bold"  | 1
+|style="background-color:#FFFF99;font-weight:bold"  | 0
+|style="background-color:#FFFF99;font-weight:bold"  | 1
+|style="background-color:#FFFF99;font-weight:bold"  | 1
+|style="background-color:#FFFF99;font-weight:bold"  | 2
+|style="background-color:#FFFF99;font-weight:bold"  | 0
+|style="background-color:#FFFF99;font-weight:bold"  | 
+! style="background:lavender;text-align:left" | ← Register number
+|- style="font-size:8pt"
+| 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 6
+|style="background-color:#FFFF99;font-weight:bold"  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 1
+|style="background-color:#FFFF99;font-weight:bold"  | 10
+|style="background-color:#FFFF99;font-weight:bold"  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 
+|style="background-color:#FFFF99;font-weight:bold"  | 6
+|style="background-color:#FFFF99;font-weight:bold"  | 
+! style="background:lavender;text-align:left" | ← Jump-to instruction number
+|- style="font-size:8pt"
+! style="background:lavender"| step
+|
+! style="background:lavender"| IC
+! style="background:lavender"| Inst #
+! style="background:lavender"| reg #
+! style="background:lavender"| J-addr
+| 
+! style="background:lavender"| reg0
+! style="background:lavender"| reg1
+! style="background:lavender"| reg2
+! style="background:lavender"| reg3
+! style="background:lavender"| reg4
+| 
+! style="background:lavender"| IC
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|- style="font-size:8pt"
+! style="background:lavender;font-style:Italic"| start
+| 
+| 
+| 
+| 
+| 
+| 
+|style="background-color:#CCFFFF;font-weight:bold" | 0
+|style="background-color:#CCFFFF;font-weight:bold" | 0
+|style="background-color:#00FFFF;font-weight:bold" | 2
+|style="background-color:#00FFFF;font-weight:bold" | 0
+|style="background-color:#CCFFFF;font-weight:bold" | 0
+| 
+| 1
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|style="font-style:Italic" | move [#2] to #1 and #3:
+|- style="font-size:8pt"
+! style="background:lavender"| 1
+|  | 
+|  | 1
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 6
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 1→2
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Jump fails: register #2 contains 2
+|- style="font-size:8pt"
+! style="background:lavender"| 2
+|  | 
+|  | 2
+|style="background-color:#FFFF99"  | DEC
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 2→1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 2→3
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | DEC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Decrement register #2 from 2 to 1
+|- style="font-size:8pt"
+! style="background:lavender"| 3
+|  | 
+|  | 3
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 3
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;font-weight:bold"  | 0→1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 3→4
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Increment register #3 from 0 to 1
+|- style="font-size:8pt"
+! style="background:lavender"| 4
+|  | 
+|  | 4
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 0→1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 4→5
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Increment register #1 from 0 to 1
+|- style="font-size:8pt"
+! style="background:lavender"| 5
+|  | 
+|  | 5
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 0
+|style="background-color:#FFFF99"  | 1
+|  | 
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 5→1
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | U-Jump: register #0 is empty
+|- style="font-size:8pt"
+! style="background:lavender"| 6
+|  | 
+|  | 1
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 6
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;font-weight:bold"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 1→2
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Jump fails: register #2 contains 1
+|- style="font-size:8pt"
+! style="background:lavender"| 7
+|  | 
+|  | 2
+|style="background-color:#FFFF99"  | DEC
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;font-weight:bold"  | 1→0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 2→3
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | DEC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Decrement register #2 from 1 to 0
+|- style="font-size:8pt"
+! style="background:lavender"| 8
+|  | 
+|  | 3
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 3
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 1→2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 3→4
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Increment register #3 from 1 to 2
+|- style="font-size:8pt"
+! style="background:lavender"| 9
+|  | 
+|  | 4
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 1→2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 4→5
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Increment register #1 from 1 to 2
+|- style="font-size:8pt"
+! style="background:lavender"| 10
+|  | 
+|  | 5
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 0
+|style="background-color:#FFFF99"  | 1
+|  | 
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 5→1
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | U-Jump: register #0 is empty
+|- style="font-size:8pt"
+! style="background:lavender"| 11
+|  | 
+|  | 1
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 6
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 1→6
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FF99CC"  | Jump !: register #2 is empty
+|- style="font-size:8pt"
+| Height="9.6" | 
+| 
+| 
+|style="background-color:#FFFF99" | 
+|style="background-color:#FFFF99" | 
+|style="background-color:#FFFF99" | 
+| 
+|style="background-color:#CCFFFF;color:#969696" | 
+|style="background-color:#CCFFFF;color:#969696" | 
+|style="background-color:#CCFFFF;font-weight:bold" | 
+|style="background-color:#CCFFFF;color:#969696" | 
+|style="background-color:#CCFFFF;color:#969696" | 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|style="font-style:Italic" | move [1] to 2:
+|- style="font-size:8pt"
+! style="background:lavender"| 12
+|  | 
+|  | 6
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 10
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 6→7
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Jump fails: register #1 contains 2
+|- style="font-size:8pt"
+! style="background:lavender"| 13
+|  | 
+|  | 7
+|style="background-color:#FFFF99"  | DEC
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 2→1
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 7→8
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | DEC
+|  | 
+|  | 
+|  | 
+|  | Decrement register #1 from 2 to 1
+|- style="font-size:8pt"
+! style="background:lavender"| 14
+|  | 
+|  | 8
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;font-weight:bold"  | 0→1
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 8→9
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | Increment register #2 from 0 to 1
+|- style="font-size:8pt"
+! style="background:lavender"| 15
+|  | 
+|  | 9
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 0
+|style="background-color:#FFFF99"  | 6
+|  | 
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 9→6
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | U-Jump: register #0 is empty
+|- style="font-size:8pt"
+! style="background:lavender"| 16
+|  | 
+|  | 6
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 10
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 6→7
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|  | Jump fails: register #1 contains 1
+|- style="font-size:8pt"
+! style="background:lavender"| 17
+|  | 
+|  | 7
+|style="background-color:#FFFF99"  | DEC
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 1→0
+|style="background-color:#CCFFFF;color:#969696"  | 1
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 7→8
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | DEC
+|  | 
+|  | 
+|  | 
+|  | Decrement register #1 from 1 to 0
+|- style="font-size:8pt"
+! style="background:lavender"| 18
+|  | 
+|  | 8
+|style="background-color:#FFFF99"  | INC
+|style="background-color:#FFFF99"  | 2
+|style="background-color:#FFFF99"  | 0
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 1→2
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 8→9
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | INC
+|  | 
+|  | 
+|  | Increment register #2 from 1 to 2
+|- style="font-size:8pt"
+! style="background:lavender"| 19
+|  | 
+|  | 9
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 0
+|style="background-color:#FFFF99"  | 6
+|  | 
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 9→6
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | U-Jump: register #0 is empty
+|- style="font-size:8pt"
+! style="background:lavender"| 20
+|  | 
+|  | 6
+|style="background-color:#FFFF99"  | JZ
+|style="background-color:#FFFF99"  | 1
+|style="background-color:#FFFF99"  | 10
+|  | 
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|style="background-color:#CCFFFF;font-weight:bold"  | 0
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 2
+|style="background-color:#CCFFFF;color:#969696"  | 0
+|  | 
+|  | 6→10
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FFFF99"  | JZ
+|  | 
+|  | 
+|  | 
+|  | 
+|style="background-color:#FF99CC"  | Jump !: register #1 is empty
+|- style="font-size:8pt"
+! style="background:lavender"| 21
+| 
+| 10
+|style="background-color:#FFFF99" | H
+|style="background-color:#FFFF99" | 0
+|style="background-color:#FFFF99" | 0
+| 
+|style="background-color:#CCFFFF;font-weight:bold" | 0
+|style="background-color:#CCFFFF;font-weight:bold" | 0
+|style="background-color:#00FFFF;font-weight:bold" | 2
+|style="background-color:#00FFFF;font-weight:bold" | 2
+|style="background-color:#CCFFFF" | 0
+| 
+| 10→10
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|style="background-color:#FFFF99" | H
+| HALT
+|}
+
+==The partial recursive functions: building "convenience instructions" using recursion==
+The example above demonstrates how the first basic instructions { INC, DEC, JZ } can create three more instructions—unconditional jump J, CLR, CPY. In a sense CPY used both CLR and J plus the base set. If register #3 had had contents initially, the ''sum'' of contents of #2 and #3 would have ended up in #3. So to be fully accurate CPY program should have preceded its moves with CLR (1) and CLR (3).
+
+However, we do see that ADD would have been possible, easily. And in fact the following is summary of how the [[primitive recursive function]]s such as ADD, MULtiply and EXPonent can come about.{{refn|See {{harvtxt|Boolos|Burgess|Jeffrey|2007|pp=45–51}}}}<!-- Comment for future editors: This page numbers are from the 4th edition. Check whether the pagination has changed. -->
+
+* Beginning instruction set: { DEC, INC, JZ, H }
+* Define unconditional "Jump J (z)" in terms of JZ ( r0, z ) given that r0 contains 0.
+: { J, DEC, INC, JZ, H }
+* Define "CLeaR ( r ) in terms of the above:
+: { CLR, J, DEC, INC, JZ, H }
+* Define "CoPY ( r<sub>j</sub>, r<sub>k</sub> )" while preserving contents of r<sub>j</sub> in terms of the above:
+: { CPY, CLR, J, DEC, INC, JZ, H }
+:: ''The above is the instruction set of Shepherdson–Sturgis (1963).''
+
+* Define "ADD ( r<sub>j</sub>, r<sub>k</sub>, r<sub>i</sub> )",  (perhaps preserving the contents of r<sub>j</sub>, and r<sub>k</sub> ), by use of the above:
+: { ADD, CPY, CLR, J, DEC, INC, JZ, H }
+* Define " MULtiply ( r<sub>j</sub>, r<sub>k</sub>, r<sub>i</sub> )" (MUL) (perhaps preserving the contents of r<sub>j</sub>, r<sub>k</sub>), in terms of the above:
+: { MUL, ADD, CPY, CLR, J, DEC, INC, JZ, H }
+* Define "EXPonential ( r<sub>j</sub>, r<sub>k</sub>, r<sub>i</sub> )" (EXP) (perhaps preserving the contents of r<sub>j</sub>, r<sub>k</sub> ) in terms of the above,
+: { EXP, MUL, ADD, CPY, CLR, J, DEC, INC, JZ, H }
+
+In general, we can build ''any'' partial- or total- [[primitive recursive function]] that we wish, by using the same methods. Indeed, Minsky (1967), Shepherdson–Sturgis (1963) and Boolos–Burgess–Jeffrey (1974) give demonstrations of how to form the five [[primitive recursive function]] "operators" (1-5 below) from the base set (1).
+
+But what about full [[Turing machine equivalents|Turing equivalence]]? We need to add the sixth operator—the [[μ operator]]—to obtain the full equivalence, capable of creating the total- and partial- [[recursion (computer science)|recursive function]]s:
+# Zero function (or [[constant function]])
+# Successor function
+# [[Identity function]]
+# Composition function
+# [[Primitive recursion]] (induction)
+# [[μ operator]] (unbounded search operator)
+
+The authors show that this is done easily within any of the available base sets (1, 2, or 3) (an example can be found at [[μ operator]]). This means that any mu recursive function can be implemented as a counter machine,{{sfn|Boolos|Burgess|Jeffrey|2007}} despite the finite instruction set and program size of the counter machine design. However, the required construction may be counter-intuitive, even for functions that are relatively easy to define in more complex register machines such as the [[random-access machine]]. This is because the μ operator can iterate an unbounded number of times, but any given counter machine cannot address an unbounded number of distinct registers due to the finite size of its instruction list.
+
+For instance, the above hierarchy of primitive recursive operators can be further extended past exponentiation into higher-ordered arrow operations in [[Knuth's up-arrow notation]]. For any fixed <math>k</math>, the function <math>Q(x, y) = x \uparrow^k y</math> is primitive recursive, and can be implemented as a counter machine in a straightforward way. But the function <math>R(n, x, y) = x \uparrow^n y</math> is not primitive recursive. One may be tempted to implement the up-arrow operator <math>R</math> using a construction similar to the successor, addition, multiplication, and exponentiation instructions above, by implementing a [[call stack]] so that the function can be applied recursively on smaller values of <math>n</math>. This idea is similar to how one may implement the function in practice in many programming languages. However, the counter machine cannot use an unbounded number of registers in its computation, which would be necessary to implement a call stack that can grow arbitrarily large. The up-arrow operation can still be implemented as a counter machine since it is mu recursive, however the function would be implemented by encoding an unbounded amount of information inside a finite number of registers, such as by using [[Gödel numbering]].
+
+== Problems with the counter machine model ==
+: ''The problems are discussed in detail in the article [[Random-access machine]]. The problems fall into two major classes and a third "inconvenience" class:''
+
+(1) '''Unbounded ''capacities'' of registers versus bounded capacities of state-machine instructions:''' How will the machine create constants larger than the capacity of its finite-state machine?
+
+(2) '''Unbounded ''numbers'' of registers versus bounded numbers of state-machine instructions:''' How will the machine access registers with address-numbers beyond the reach/capability of its finite-state machine?
+
+(3) '''The fully reduced models are cumbersome:'''
+
+Shepherdson and Sturgis (1963) are unapologetic about their 6-instruction set. They have made their choice based on "ease of programming... rather than economy" (p.&nbsp;219 footnote 1).
+
+Shepherdson and Sturgis' instructions ( [r] indicates "contents of register r"):
+** INCREMENT ( r ) ; [r] +1 → r
+** DECREMENT ( r ) ; [r] -1 → r
+** CLEAR ( r ) ; 0 → r
+** COPY ( r<sub>s</sub> to r<sub>d</sub> ) ; [r<sub>s</sub>] → r<sub>d</sub>
+** JUMP-UNCONDITIONAL to instruction I<sub>z</sub>
+** JUMP IF [r] =0 to instruction I<sub>z</sub>
+
+Minsky (1967) expanded his 2-instruction set { INC (z), JZDEC (r, I<sub>z</sub>) } to { CLR (r), INC (r), JZDEC (r, I<sub>z</sub>), J (I<sub>z</sub>) } before his proof that a "Universal Program Machine" can be built with only two registers (p.&nbsp;255ff).
+
+==Two-counter machines are Turing equivalent (with a caveat)==
+
+For every [[Turing machine]], there is a 2CM that simulates it, given that the 2CM's input and output are properly encoded. This is proved in Minsky's book (''Computation'', 1967, p.&nbsp;255-258), and an alternative proof is sketched below in three steps. First, a Turing machine can be simulated by a finite-state machine (FSM) equipped with two stacks. Then, two stacks can be simulated by four counters. Finally, four counters can be simulated by two counters.
+The two counters machine use the set of instruction { INC ( r, z ), JZDEC ( r, z<sub>true</sub>, z<sub>false</sub>) }.
+
+===Step 1: A Turing machine can be simulated by two stacks.===
+A Turing machine consists of an FSM and an infinite tape, initially filled with zeros, upon which the machine can write ones and zeros. At any time, the read/write head of the machine points to one cell on the tape. This tape can be conceptually cut in half at that point. Each half of the tape can be treated as a [[Stack (data structure)|stack]], where the top is the cell nearest the read/write head, and the bottom is some distance away from the head, with all zeros on the tape beyond the bottom. Accordingly, a Turing machine can be simulated by an FSM plus two stacks. Moving the head left or right is equivalent to popping a bit from one stack and pushing it onto the other. Writing is equivalent to changing the bit before pushing it.
+
+===Step 2: A stack can be simulated by two counters.===
+A stack containing zeros and ones can be simulated by two counters when the bits on the stack are thought of as representing a [[binary number]] (the topmost bit on the stack being the least significant bit). Pushing a zero onto the stack is equivalent to doubling the number. Pushing a one is equivalent to doubling and adding 1. Popping is equivalent to dividing by 2, where the [[remainder]] is the bit that was popped. Two counters can simulate this stack, in which one of the counters holds a number whose binary representation represents the bits on the stack, and the other counter is used as a scratchpad. To double the number in the first counter, the FSM can initialize the second counter to zero, then repeatedly decrement the first counter once and increment the second counter twice. This continues until the first counter reaches zero. At that point, the second counter will hold the doubled number. Halving is performed by decrementing one counter twice and increment the other once, and repeating until the first counter reaches zero. The remainder can be determined by whether it reached zero after an even or an [[odd number]] of steps, where the parity of the number of steps is encoded in the state of the FSM.
+
+===Step 3: Four counters can be simulated by two counters.===
+As before, one of the counters is used as scratchpad. The other holds an [[integer]] whose [[prime number|prime]] [[factorization]] is 2<sup>''a''</sup>3<sup>''b''</sup>5<sup>''c''</sup>7<sup>''d''</sup>. The exponents ''a'', ''b'', ''c'', and ''d'' can be thought of as four virtual counters that are being packed (via [[Gödel number]]ing) into a single real counter. If the real counter is set to zero then incremented once, that is equivalent to setting all the virtual counters to zero. If the real counter is doubled, that is equivalent to incrementing ''a'', and if it's halved, that's equivalent to decrementing ''a''. By a similar procedure, it can be multiplied or divided by 3, which is equivalent to incrementing or decrementing ''b''. Similarly, ''c'' and ''d'' can be incremented or decremented. To check if a virtual counter such as ''c'' is equal to zero, just divide the real counter by 5, see what the remainder is, then multiply by 5 and add back the remainder. That leaves the real counter unchanged. The remainder will have been nonzero if and only if ''c'' was zero.
+
+As a result, an FSM with two counters can simulate four counters, which are in turn simulating two stacks, which are simulating a Turing machine. Therefore, an FSM plus two counters is at least as powerful as a Turing machine. A Turing machine can easily simulate an FSM with two counters, therefore the two machines have equivalent power.
+
+=== The caveat: *If* its counters are initialised to ''N'' and 0, then a 2CM cannot calculate 2<sup>''N''</sup> ===
+
+This result, together with a list of other functions of ''N'' that are not calculable by a two-counter machine &mdash; ''when initialised with ''N'' in one counter and 0 in the other'' &mdash; such as ''N''<sup>2</sup>, sqrt(''N''), log<sub>2</sub>(''N''), etc., appears in a paper by Schroeppel (1972). The result is not surprising, because the two-counter machine model was proved (by Minsky) to be universal only when the argument ''N'' is appropriately encoded (by Gödelization) to simulate a Turing machine whose initial tape contains ''N'' encoded in unary; moreover, the output of the two-counter machine will be similarly encoded. This phenomenon is typical of very small bases of computation whose universality is proved only by simulation (e.g., many [[Turing tarpit]]s, the smallest-known [[universal Turing machine]]s, etc.).
+
+The proof is preceded by some interesting theorems:
+
+* "Theorem: A three-counter machine can simulate a Turing machine" (p.&nbsp;2, also cf Minsky 1967:170-174)
+* "Theorem: A 3CM [three-counter machine] can compute any partial recursive function of one variable. It starts with the argument [i.e. ''N''] in a counter, and (if it halts) leaves the answer [i.e. F(''N'')] in a counter." (p.&nbsp;3)
+* "Theorem: A counter machine can be simulated by a 2CM [two-counter machine], provided an obscure coding is accepted for the input and output" [p.&nbsp;3; the "obscure coding" is: 2<sup>W</sup>3<sup>X</sup>5<sup>Y</sup>7<sup>Z</sup> where the simulated counters are W, X, Y, Z]
+* "Theorem: Any counter machine can be simulated by a 2CM, provided an obscure coding is accepted for the input and output." (p.&nbsp;3)
+** "Corollary: the [[halting problem]] for 2CMs is unsolvable.
+** "Corollary: A 2CM can compute any partial recursive function of one argument, provided the input is coded as 2<sup>N</sup> and the output (if the machine halts) is coded as 2<sup>answer</sup>." (p.&nbsp;3)
+* "Theorem: There is no two counter machine that calculates 2<sup>''N''</sup> [if one counter is initialised to ''N'']." (p.&nbsp;11)
+
+With regard to the second theorem that "A 3CM can compute any partial recursive function" the author challenges the reader with a "Hard Problem: Multiply two numbers using only three counters" (p.&nbsp;2). The main proof involves the notion that two-counter machines cannot compute arithmetic sequences with non-linear growth rates (p.&nbsp;15) i.e. "the function 2<sup>X</sup> grows more rapidly than any [[arithmetic progression]]." (p.&nbsp;11).
+
+==A practical example of calculation by counting==
+The [[Friden EC-130]] calculator had no adder logic as such. Its logic was highly serial, doing arithmetic by counting. Internally, decimal digits were radix-1 — for instance, a six was represented by six consecutive pulses within the time slot allocated for that digit. Each time slot carried one digit, least significant first. Carries set a flip-flop which caused one count to be added to the digit in the next time slot.{{Citation needed|date=April 2024}}
+
+Adding was done by an up-counter, while subtracting was done by a down-counter, with a similar scheme for dealing with borrows.{{Citation needed|date=April 2024}}
+
+The time slot scheme defined six registers of 13 decimal digits, each with a [[sign bit]].
+Multiplication and division were done basically by repeated addition and subtraction. The [[square root]] version, the EC-132, effectively subtracted consecutive odd integers, each decrement requiring two consecutive subtractions. After the first, the minuend was incremented by one before the second subtraction.{{Citation needed|date=April 2024}}
+
+==See also==
+* [[Counter-machine model]]
+* [[One-instruction set computer]]
+* [[Pointer machine]]
+* [[Post–Turing machine]]
+* [[Random-access machine]]
+* [[Register machine]]
+* [[Wang B-machine]]
+* [[Vector addition system]]
+
+==References==
+{{reflist|2}}
+
+==Bibliography==
+* {{cite book
+|last1=Boolos|first1=George|author-link1=George Boolos|last2=Burgess|first2=John P.|author-link2=John P. Burgess|last3=Jeffrey|first3=Richard|author-link3=Richard Jeffrey|year=2007|orig-year=1974|title=Computability and Logic|edition=5th|publisher=[[Cambridge University Press]]|location=Cambridge, England|doi=10.1017/CBO9780511804076|isbn=9780521877527|url=https://www.cambridge.org/9780521877527}} The original Boolos–Jeffrey text has been extensively revised by Burgess: more advanced than an introductory textbook. "Abacus machine" model is extensively developed in Chapter 5 ''Abacus Computability''; it is one of three models extensively treated and compared—the Turing machine (still in Boolos' original 4-tuple form) and recursion the other two.
+
+* {{cite book |last1=Burks|first1=Arthur|author-link1=Arthur Burks |last2=Goldstine|first2=Herman|author-link2=Herman Goldstine |last3=Von Neumann|first3=John|author-link3=John von Neumann |year=1946|title=Preliminary discussion of the logical design of an electronic computing instrument}}, reprinted in {{cite book|editor-first1=Gordon|editor-last1=Bell|editor-link1=Gordon Bell |editor-first2=Allen |editor-last2=Newell|year=1971|orig-year=1946|title=Computer Structures: Readings and Examples|publisher=McGraw-Hill Book Company|location=New York|isbn=0-07-004357-4}}
+* {{cite journal | last1 = Cook | first1 = Stephen A. | author-link1 = Stephen A. Cook | last2 = Reckhow | first2 = Robert A. | year = 1973 | title = Time-bounded random access machines | journal = Journal of Computer and System Sciences | volume = 7 | issue = 4 | pages = 354–375 | doi = 10.1016/S0022-0000(73)80029-7 | url = https://www.cs.utoronto.ca/~sacook/homepage/rams.pdf}}
+* {{cite book|last=Davis|first=Martin|author-link=Martin Davis (mathematician) |year=1958|title=Computability & Unsolvability|publisher=McGraw-Hill Book Company, Inc.|location=New York}}
+* {{cite journal|last1=Elgot|first1=Calvin|last2=Robinson|first2=Abraham|author-link2=Abraham Robinson|year=1964|title=Random-Access Stored-Program Machines, an Approach to Programming Languages|journal=Journal of the Association for Computing Machinery|volume=11|issue=4|pages=365–399|doi=10.1145/321239.321240 }}
+* {{citation|last1=Fischer |first1=Patrick C.|author-link1=Patrick C. Fischer|last2=Meyer |first2=Albert R.|author-link2=Albert R. Meyer|last3=Rosenberg |first3=Arnold L.|author-link3=Arnold L. Rosenberg|journal=Mathematical Systems Theory|mr=0235932|pages=265–283|title=Counter machines and counter languages|volume=2|year=1968 |issue=3 |doi=10.1007/bf01694011|s2cid=13006433}} Develops [[time hierarchy theorem|time hierarchy]] and [[space hierarchy theorem|space hierarchy]] theorems for counter machines, analogous to the hierarchies for Turing machines.
+* {{cite journal|last=Hartmanis|first=Juris|author-link=Juris Hartmanis|year=1971|title=Computational Complexity of Random Access Stored Program Machines|journal=Mathematical Systems Theory|volume=5|issue=3|pages=232–245|doi=10.1007/BF01694180 }}
+* {{cite book |last1=Hopcroft |first1=John |author-link1=John Hopcroft |last2=Ullman |first2=Jeffrey |author-link2=Jeffrey Ullman |title=Introduction to Automata Theory, Languages and Computation |edition=1st |publisher=Addison-Wesley |location=Reading Mass |year=1979 |isbn=0-201-02988-X |url-access=registration |url=https://archive.org/details/introductiontoau00hopc}} A difficult book centered around the issues of machine-interpretation of "languages", NP-Completeness, etc.
+* {{cite book |last1=Hopcroft |first1=John |author-link1=John Hopcroft |last2=Motwani |first2=Rajeev |author-link2=Rajeev Motwani |last3=Ullman |first3=Jeffrey |author-link3=Jeffrey Ullman |title=[[Introduction to Automata Theory, Languages, and Computation]] |edition=2nd |publisher=Addison-Wesley |location=Reading Mass |year=2003 |orig-year=1979 |isbn=0-201-44124-1 |pages=352}}
+* {{cite book|last=Kleene|first=Stephen|author-link=Stephen Kleene|year=1952|title=Introduction to Metamathematics|publisher=North-Holland Publishing Company|location=Amsterdam, Netherlands|isbn=0-7204-2103-9}} <!-- "|isbn=" gives a template error, don't know why -->
+* {{cite book|last=Knuth|first=Donald|author-link=Donald Knuth|orig-year=1968|title=The Art of Computer Programming|publisher=Addison-Wesley|edition=2nd|location=Reading, Massachusetts|year=1973}} Cf pages 462-463 where he defines "a new kind of abstract machine or 'automaton' which deals with linked structures.
+* {{cite journal|last=Lambek|first=Joachim|author-link=Joachim Lambek|year=1961|title=How to Program an Infinite Abacus|journal=Mathematical Bulletin|volume=4|issue=3|pages=295–302|doi=10.4153/CMB-1961-032-6 }} In his Appendix II, Lambek proposes a "formal definition of 'program'. He references Melzak (1961) and Kleene (1952) ''Introduction to Metamathematics''.
+* {{cite journal|last=Melzak|first=Z. A.|year=1961|title=An informal Arithmetical Approach to Computability and Computation|journal=[[Canadian Mathematical Bulletin]]|volume=4|issue=3|pages=279–293|doi=10.4153/CMB-1961-031-9 }} Melzak offers no references but acknowledges "the benefit of conversations with Drs. R. Hamming, D. McIlroy and V. Vyssots of the Bell telephone Laborators and with Dr. H. Wang of Oxford University.
+* {{cite journal|last=Minsky|first=Marvin|author-link=Marvin Minsky|title=Recursive Unsolvability of Post's Problem of "Tag" and Other Topics in Theory of Turing Machines|journal=[[Annals of Mathematics]]|year=1961|volume=74|pages=437–455|doi=10.2307/1970290|issue=3|jstor=1970290}}
+* {{cite book |last=Minsky|first=Marvin|author-link=Marvin Minsky|year=1967|title = Computation: Finite and Infinite Machines |url= https://archive.org/details/computationfinit0000mins |url-access=registration |edition=1st |publisher=Prentice-Hall, Inc.|location=Englewood Cliffs, N. J.}} In particular see chapter 11: ''Models Similar to Digital Computers'' and chapter 14: ''Very Simple Bases for Computability''. In the former chapter he defines "Program machines" and in the later chapter he discusses "Universal Program machines with Two Registers" and "...with one register", etc.
+* {{cite journal |last1=Shepherdson |first1=J.C. |author-link1=John Shepherdson |last2=Sturgis |first2=H.E. |year=1963 |title=Computability of Recursive Functions |journal=Journal of the Association for Computing Machinery  |volume=10 |issue=2 |pages=217–255 |doi=10.1145/321160.321170 |doi-access=free}} A valuable reference paper. In their Appendix A the authors cite 4 others with reference to "Minimality of Instructions Used in 4.1: Comparison with Similar Systems.
+** {{cite journal|last=Kaphengst|first=Heinz|year=1959|title=Eine Abstrakte programmgesteuerte Rechenmaschine|journal=Zeitschrift für mathematische Logik und Grundlagen der Mathematik|volume=5|issue=14–24 |pages=366–379|doi=10.1002/malq.19590051413 }}
+** {{Cite journal|last=Ershov|first=A. P.|author-link=Andrey Yershov|year=1958|title=On operator algorithms|language=ru|journal=Doklady Akademii Nauk SSSR|volume=122|issue=6|pages=967–970|url=https://www.mathnet.ru/eng/dan23521}} English translation, Automat. Express 1 (1959), 20-23.
+** {{Cite journal|last=Péter|first=Rózsa|author-link=Rózsa Péter|year=1958|title=Graphschemata und rekursive Funktionen|language=de|journal=[[Dialectica]]|volume=12|issue=3–4|pages=373–393|doi=10.1111/j.1746-8361.1958.tb01470.x|doi-access=free}}
+** {{cite journal|last=Hermes|first=Hans|year=1954|title=Die Universalität programmgesteuerter Rechenmaschinen|journal=Math.-Phys. Semesterberichte|volume=4|pages=42–53|location=Göttingen}}
+*{{cite report | last = Schönhage | first = Arnold | author-link = Arnold Schönhage | title = Real-time Simulation of Multidimensional Turing Machines by Storage Modification Machines | type = Technical Memorandum | number = 37 | publisher = MIT Project MAC | date = December 1973 | hdl = 1721.1/148866 | location = Cambridge, MA}}
+* {{cite journal|last=Schönhage|first=Arnold|author-link=Arnold Schönhage|year=1980|title=Storage Modification Machines|journal=SIAM J. Comput.|volume=9|issue=3|pages=366–379|publisher=Society for Industrial and Applied Mathematics|doi=10.1137/0209036 }} Wherein Schönhage shows the equivalence of his SMM with the "successor RAM" (Random Access Machine), etc.
+* {{cite web|last=Schroeppel|first=Rich|author-link=Rich Schroeppel|year=1972|title=A Two counter Machine Cannot Calculate 2<sup>N</sup>|url=https://stedolan.net/research/mov.pdf|publisher=Massachusetts Institute of Technology, A. I. Laboratory, Artificial Intelligence Memo #257}} The author references Minsky 1967 and notes that "[[Frances Yao]] independently proved the non-computability using a similar method in April 1971.
+* {{cite report | last = van Emde Boas | first = Peter | author-link = Peter van Emde Boas | title = Machine Models and Simulations | type = Technical Report | number = CT-1989-02 | series = Computation and Complexity Theory (CT) | publisher = Institute for Logic, Language and Computation, University of Amsterdam | date = 1989 | url = https://eprints.illc.uva.nl/id/eprint/1008 | format = PDF | access-date = 2025-07-27}}
+* {{cite book | last = van Emde Boas | first = Peter | author-link = Peter van Emde Boas | chapter = Machine Models and Simulations | pages = 3–66 | editor-last = Van Leeuwen | editor-first = Jan | editor-link = Jan van Leeuwen (computer scientist) | title = Handbook of Theoretical Computer Science. Volume A: Algorithms and Complexity | edition = 1st | publisher = The MIT Press/Elsevier | year = 1990 | isbn = 9780444880710 }} Van Emde Boas' treatment of SMMs appears on pp.&nbsp;32–35. This treatment clarifies Schōnhage 1980—it closely follows but expands slightly the Schōnhage treatment. Both references may be needed for effective understanding.
+* {{cite journal|last=Wang|first=Hao|author-link=Hao Wang (academic)|year=1957|title=A Variant to Turing's Theory of Computing Machines|journal= Journal of the ACM|volume=4|pages=63–92|doi=10.1145/320856.320867}} Presented at the meeting of the Association, June 23–25, 1954.
+
+==Further reading==
+* {{cite book |last=Wolfram |first=Stephen |author-link=Stephen Wolfram |title=A New Kind of Science |url=https://www.wolframscience.com/nks/ |publisher=Wolfram Media, Inc. |date=2002 |pages=[https://www.wolframscience.com/nks/p97--register-machines/ 97–102] |isbn=1-57955-008-8}}
+
+==External links==
+* {{MathWorld|title=Register machine|urlname=RegisterMachine}}
+* [http://www.igblan.free-online.co.uk/igblan/ca/minsky.html Igblan - Minsky Register Machines]
+
+[[Category:Register machines]]

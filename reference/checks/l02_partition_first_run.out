@@ -1,0 +1,5 @@
+# First run of l02_partition.lean, 2026-12-06 ~22:40 ET (copied from the terminal; superseded by l02_partition.out)
+/workspace/minsky-lectures/reference/checks/l02_partition.lean:16:62: error: No goals to be solved
+/workspace/minsky-lectures/reference/checks/l02_partition.lean:27:66: error: failed to synthesize
+  Decidable ¬∃ p q, p ≤ 19 ∧ q ≤ 19 ∧ 19 = p * 5 + q * 6
+'minsky_5_18' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

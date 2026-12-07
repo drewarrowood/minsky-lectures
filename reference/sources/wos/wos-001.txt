@@ -1,0 +1,13 @@
+URL: https://www.webofstories.com/play/marvin.minsky/1
+Fetched: 2026-12-06 21:44 ET
+Title: Marvin Minsky - Scientist - The amazing videophone from the '60s - Web of Stories
+
+When the camera of the future gets a couple of good pictures of your face, then it'll just keep putting them in there instead of bothering with reality, because it will track you around. In fact one of Nicholas Negroponte’s students in the... it must have been in the early 1960s, believe it or not, made something called the Zero Bandwidth Videophone. This was a telephone that... because they didn’t send pictures over telephones yet, although Bell labs had made... made a couple of videophones, but they were very slow and low resolution, so the Zero Bandwidth Videophone was very cute; you took about 50 pictures of a friend of yours and stored them in the telephone, and then these hackers had written a program which could guess what your expression was from the frequencies in your vowels, or something.
+
+[Q] Yea, and put up the appropriate…
+
+Right, so if you were… if you were scowling it had a fairly good chance of putting up your scowling face, or if you were smiling… it was just, you know, just a little better than chance, but it was very funny, and…
+
+[Q] When was that?
+
+It was before… before the ARPANET and things like that, which would let you actually send pictures.

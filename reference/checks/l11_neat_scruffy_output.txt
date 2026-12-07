@@ -1,0 +1,20 @@
+A. S(1) vs S(2): shared terms (Jaccard) 0.00; terms 4 vs 6; truth tables differ on 4/16 inputs; as S(n) the index differs by 1
+A. S(2) vs S(3): shared terms (Jaccard) 0.00; terms 6 vs 4; truth tables differ on 6/16 inputs; as S(n) the index differs by 1
+A. S(1) vs S(3): shared terms (Jaccard) 0.00; terms 4 vs 4; truth tables differ on 10/16 inputs; as S(n) the index differs by 2
+A. note: each form is 'at least n true' (n=1,2,3); 'exactly n true' would be a different function, e.g. exactly-1 differs from S(1) on 11 inputs
+B. N=512 units, dictionary of 1000 random items; k items must be held and read out at once (300 trials each)
+B. k= 1: shared code (20% noise) all-k correct 1.00; partitioned (512 units each, 20% noise) all-k correct 1.00
+B. k= 2: shared code (20% noise) all-k correct 1.00; partitioned (256 units each, 20% noise) all-k correct 1.00
+B. k= 4: shared code (20% noise) all-k correct 1.00; partitioned (128 units each, 20% noise) all-k correct 1.00
+B. k= 8: shared code (20% noise) all-k correct 0.65; partitioned (64 units each, 20% noise) all-k correct 0.73
+B. k=16: shared code (20% noise) all-k correct 0.00; partitioned (32 units each, 20% noise) all-k correct 0.00
+B. k=32: shared code (20% noise) all-k correct 0.00; partitioned (16 units each, 20% noise) all-k correct 0.00
+B. k=64: shared code (20% noise) all-k correct 0.00; partitioned (8 units each, 20% noise) all-k correct 0.00
+C. max depth   4: 2-bit counter 0.615; 4-bit counter 1.000; 8-bit counter 1.000; stack 1.000
+C. max depth   8: 2-bit counter 0.520; 4-bit counter 1.000; 8-bit counter 1.000; stack 1.000
+C. max depth  16: 2-bit counter 0.504; 4-bit counter 0.940; 8-bit counter 1.000; stack 1.000
+C. max depth  64: 2-bit counter 0.500; 4-bit counter 0.672; 8-bit counter 1.000; stack 1.000
+C. two bracket types, depth 16, half the strings with one closer's type swapped: unbounded counter 0.500; stack 1.000
+D. 8-input net, 16 hidden units, trained on 'at least 2 on': accuracy 1.000 on all 256 inputs
+D. linear probe on the hidden layer recovers the count: R^2 = 0.937; rounded probe exact on 0.852 of inputs
+D. first-layer weights per hidden unit: mean |std/mean| = 4.32 (0 would mean every input weighted equally, i.e. S(n) visible on the surface)

@@ -1,0 +1,10 @@
+# Copyrighted dissertation PDF and its page scans/OCR: kept on the box only
+reference/sources/minsky-phd-1954.pdf
+reference/sources/phd-ocr/
+# Other PDFs fetched as study copies (third-party papers): kept on the box only
+reference/sources/*.pdf
+reference/sources/csail-2012-hinton.txt
+reference/sources/csail-2016-go.txt
+__pycache__/
+*.pyc
+site/__pycache__/

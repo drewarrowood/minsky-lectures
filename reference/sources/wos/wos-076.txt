@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/76
+Fetched: 2026-12-06 21:46 ET
+Title: Marvin Minsky - Scientist - Will machines ever understand Aesop's fables? - Web of Stories
+
+To this day, you can find computers that can do many specialized things like making airplane reservations or calculating the rate at which two chemicals will react or solve various kinds of physics problems and other scientific things or economic ones, but there are no programs that could read a simple story, like an Aesop’s fable and say something about what’s the moral of this tale or what kind of person would be pleased to hear that story and who would be annoyed or just generally, there’s no computer program that knows anything much about people or the practical objects in... in the real world.

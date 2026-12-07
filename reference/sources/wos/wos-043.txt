@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/43
+Fetched: 2026-12-06 21:45 ET
+Title: Marvin Minsky - Scientist - Switching from teaching math to artificial intelligence - Web of Stories
+
+Well, at first… yes, at first the course I had been teaching diff… teaching calculus and differential equations – this was the first two years of graduate mathematics – and then what I did is I replaced the one of the math courses by an Introduction To Artificial Intelligence, and gradually I was teaching that instead of… and none... none of the math. And then I moved to the EE department because that made more sense.

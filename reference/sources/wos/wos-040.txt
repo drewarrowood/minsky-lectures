@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/40
+Fetched: 2026-12-06 21:45 ET
+Title: Marvin Minsky - Scientist - The hacker community - Web of Stories
+
+Most of them originally came from something called the Tech Model Railroad Club, which simulated a model railroad and… these were weird people… like they had an annual contest to see who could… who could in the shortest time ride every New York subway, which takes something like 36 hours or three days, I don’t know; but people would log these things very carefully and would study the schedules and plan their whole trip; and so these people were nuts. And so they were the first ones to use computers because they were automating their railroad; they didn’t have real computers, they made things that worked with relays. And somehow… they still can maintain that activity, but the really smart ones moved into my lab, and that’s where the LISP Language and other things like that started to develop, so all that started in 1958 or '59.

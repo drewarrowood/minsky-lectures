@@ -1,0 +1,201 @@
+{{Short description|Artificial intelligence data structure}}
+'''Frames''' are an [[artificial intelligence]] [[data structure]] used to divide [[knowledge]] into substructures by representing "stereotyped situations".
+
+They were proposed by [[Marvin Minsky]] in his 1974 article "A Framework for Representing Knowledge".<ref>{{Cite journal |last=Minsky |first=Marvin |date=1974 |title=A Framework for Representing Knowledge |url=https://dspace.mit.edu/handle/1721.1/6089 |journal=Massachusetts Institute of Technology Technical Report}}</ref> Frames are the primary data structure used in artificial intelligence frame languages; they are stored as [[Ontology (information science)|ontologies]] of [[Set theory|sets]].
+
+Frames are also an extensive part of [[knowledge representation and reasoning]] schemes. They were originally derived from [[semantic network]]s and are therefore part of structure-based [[Knowledge representation and reasoning|knowledge representations]].
+
+According to ''[[Artificial Intelligence: A Modern Approach]]'', by [[Stuart J. Russell]] and [[Peter Norvig]], structural representations assemble "facts about particular object and event types and [arrange] the types into a large [[taxonomy|taxonomic]] hierarchy analogous to a [[biological taxonomy]]".
+
+== Example ==
+{{Unreferenced section|date=July 2025}}
+Here is an example of a few frames:
+
+{| class="wikitable"
+|-
+! Slot !! Value !! Type
+|-
+| ALEX  || _ || (This Frame)
+|-
+| NAME || Alex || (key value)
+|-
+| ISA || Boy || (parent frame)
+|-
+| SEX || Male || (inheritance value)
+|-
+| AGE || IF-NEEDED: Subtract(current,BIRTHDATE); || (procedural attachment)
+|-
+| HOME || 100 Main St. || (instance value)
+|-
+| BIRTHDATE || 8/4/2000 || (instance value)
+|-
+| FAVORITE_FOOD || Spaghetti || (instance value)
+|-
+| CLIMBS || Trees || (instance value)
+|-
+| BODY_TYPE || Wiry || (instance value)
+|-
+| NUM_LEGS || 1 || (exception)
+|}
+
+{| class="wikitable"
+|-
+! Slot !! Value !! Type
+|-
+| BOY  || _ || (This Frame)
+|-
+| ISA || Person || (parent frame)
+|-
+| SEX || Male || (instance value)
+|-
+| AGE || Under 12 yrs. || (procedural attachment - sets constraint)
+|-
+| HOME || A Place || (frame)
+|-
+| NUM_LEGS || Default = 2 || (default, inherited from Person frame)
+|}
+
+{| class="wikitable"
+|-
+! Slot !! Value !! Type
+|-
+| MONKEY  || _ || (This Frame)
+|-
+| ISA || Primate || (parent frame)
+|-
+| SEX || OneOf(Male,Female) || (procedural attachment)
+|-
+| AGE || an integer || (procedural attachment - sets constraint)
+|-
+| HABITAT || Default = Jungle || (default)
+|-
+| FAVORITE_FOOD || Default = Bananas || (default)
+|-
+| CLIMBS || Trees || _ 
+|-
+| BODY_TYPE || Default = Wiry || (default)
+|-
+| NUM_LEGS || Default = 2 || (default)
+|}
+
+==Frame languages==
+A frame language is a technology used for [[knowledge representation]] in [[artificial intelligence]]. They are similar to [[class hierarchies]] in [[object-oriented languages]] although their fundamental design goals are different.
+
+Frames are focused on explicit and intuitive representation of knowledge whereas objects focus on [[Encapsulation (object-oriented programming)|encapsulation]] and [[information hiding]]. Frames originated in AI research and objects primarily in [[software engineering]].
+
+However, in practice, the techniques and capabilities of frame and [[Object-oriented programming|object-oriented languages]] overlap significantly.
+
+===Example===
+A simple example of concepts modeled in a frame language is the [[FOAF (ontology)|Friend of A Friend (FOAF) ontology]] defined as part of the [[Semantic Web]] as a foundation for social networking and calendar systems.
+
+The primary frame in this simple example is a ''Person''.
+
+Example slots are the person's ''email'', ''home page, phone,'' etc.
+
+The interests of each person can be represented by additional frames describing the space of business and entertainment domains.
+
+The slot ''knows'' links each person with other persons.
+
+Default values for a person's interests can be [[Inference|inferred]] by the web of people they are friends of.<ref>{{cite web|title=FOAF|url=http://semanticweb.org/wiki/FOAF|website=semanticweb.org|access-date=7 June 2014|archive-url=https://web.archive.org/web/20130210123012/http://semanticweb.org/wiki/FOAF|archive-date=10 February 2013|url-status=dead}}</ref>
+
+===Implementations===
+The earliest frame-based languages were custom developed for specific research projects and were not packaged as tools to be re-used by other researchers.
+
+Just as with [[expert system]] [[inference engine]]s, researchers soon realized the benefits of extracting part of the core infrastructure and developing general-purpose frame languages that were not coupled to specific applications.
+
+One of the first general-purpose frame languages was KRL.<ref>{{cite journal|last=Bobrow|first=D.G.|author2=Terry Winograd|title=An Overview of KRL: A Knowledge Representation Language|journal=Cognitive Science|year=1977|volume=1|pages=3–46|doi=10.1207/s15516709cog0101_2|doi-access=free}}</ref> One of the most influential early frame languages was [[KL-ONE]].<ref>{{cite journal|last=Brachman|first=Ron|title=A Structural Paradigm for Representing Knowledge|journal=Bolt, Beranek, and Neumann Technical Report|year=1978|issue=3605}}{{cbignore|bot=medic}}</ref> KL-ONE spawned several subsequent Frame languages.
+
+One of the most widely used successors to KL-ONE was the [[LOOM (ontology)|Loom language]] developed by Robert MacGregor at the [[Information Sciences Institute]].<ref>{{cite journal|last=MacGregor|first=Robert|title=Using a description classifier to enhance knowledge representation|journal=IEEE Expert|date=June 1991|volume=6|issue=3|doi=10.1109/64.87683|pages=41–46|s2cid=29575443 }}</ref>
+
+In the 1980s, Artificial Intelligence generated a great deal of interest in the business world fueled by [[expert system]]s. This led to the development of many commercial products for the development of knowledge-based systems. These early products were usually developed in [[Lisp (programming language)|Lisp]] and integrated constructs such as IF-THEN rules for [[logical reasoning]] with Frame hierarchies for representing data.
+
+One of the most well known of these early Lisp knowledge-base tools was the [[Knowledge Engineering Environment]] (KEE) from [[IntelliCorp (software)|Intellicorp]]. KEE provided a full Frame language with multiple inheritance, slots, triggers, default values, and a rule engine that supported backward and forward chaining. As with most early commercial versions of AI software KEE was originally deployed in [[Lisp (programming language)|Lisp]] on [[Lisp machine]] platforms but was eventually ported to [[Personal computer|PCs]] and [[Workstation|Unix workstations]].<ref>{{cite journal|last=Mettrey|first=William|title=An Assessment of Tools for Building Large Knowledge-Based Systems|journal=AI Magazine|year=1987|volume=8|issue=4|url=http://www.aaai.org/ojs/index.php/aimagazine/article/viewArticle/625|access-date=2013-12-09|archive-url=https://web.archive.org/web/20131110022104/http://www.aaai.org/ojs/index.php/aimagazine/article/viewArticle/625|archive-date=2013-11-10|url-status=dead}}</ref>
+
+The research agenda of the [[Semantic Web]] spawned a renewed interest in automatic classification and frame languages.  An example is the [[Web Ontology Language]] (OWL) standard for describing information on the Internet. OWL is a standard to provide a semantic layer on top of the Internet. The goal is that rather than searching the web using keywords as most search engines (e.g. Google) do today, the web can be organized by concepts organized in an ontology, like a directory structure.
+
+The name of the OWL language itself provides a good example of the value of a Semantic Web. If one were to search for "OWL" using the Internet today most of the pages retrieved would be on the bird [[Owl]] rather than the standard [[Web Ontology Language|OWL]]. With a Semantic Web it would be possible to specify the concept "Web Ontology Language" and the user would not need to worry about the various possible acronyms or synonyms as part of the search. Likewise, the user would not need to worry about homonyms crowding the search results with irrelevant data such as information about birds of prey as in this simple example.
+
+In addition to OWL, various standards and technologies that are relevant to the Semantic Web and were influenced by Frame languages include [[Ontology Inference Layer|OIL]] and [[DARPA Agent Markup Language|DAML]].  The [[Protégé (software)|Protege]] Open Source software tool from Stanford University provides an ontology editing capability that is built on OWL and has the full capabilities of a classifier. However it ceased to explicitly support frames as of version 3.5 (which is maintained for those preferring frame orientation), with the current version being 5.6.8 as of 2025. The justification for moving from explicit frames being that OWL DL is more expressive and "industry standard".<ref>{{cite web|last=Horridge|first=Mathew|title=Protégé OWL Tutorial A step-by-step guide to modeling in OWL using the popular Protégé OWL tools.|url=http://130.88.198.11/tutorials/protegeowltutorial/|work=Manchester University|access-date=9 December 2013|archive-url=https://web.archive.org/web/20131213081905/http://130.88.198.11/tutorials/protegeowltutorial/|archive-date=13 December 2013|url-status=dead}}</ref>
+
+===Comparison of frames and objects===
+Frame languages have a significant overlap with [[Object-oriented programming|object-oriented]] languages. The terminologies and goals of the two communities were different but as they moved from the academic world and labs to the commercial world developers tended to not care about philosophical issues and focused primarily on specific capabilities, taking the best from either camp regardless of where the idea began. What both paradigms have in common is a desire to reduce the distance between concepts in the real world and their implementation in software. As such both [[paradigm]]s arrived at the idea of representing the primary software objects in [[Taxonomy|taxonomies]] starting with very general types and progressing to more specific types.
+
+The following table illustrates the [[correlation]] between standard terminology from the object-oriented and frame language communities:
+
+{| class="wikitable"
+|-
+! Frame terminology !! OO terminology
+|-
+| Frame || [[Class (programming)|Object class]]
+|-
+| Slot || Object property or [[Attribute (computing)|attribute]]
+|-
+| Trigger || Accessor and [[Mutator method]]s
+|-
+| Method (e.g. loom, KEE) || [[Method (computer programming)|Method]]
+|}
+
+The primary difference between the two paradigms was in the degree that [[Encapsulation (computer programming)|encapsulation]] was considered a major requirement. For the object-oriented paradigm encapsulation was one of, if not the most, critical requirement. The desire to reduce the potential interactions between software components and hence manage large complex systems was a key driver of object-oriented technology. For the frame language camp this requirement was less critical than the desire to provide a vast array of possible tools to represent rules, constraints, and programming logic. In the object-oriented world everything is controlled by methods and the visibility of methods. So for example, accessing the data value of an object property must be done via an accessor method. This method controls things such as validating the data type and constraints on the value being retrieved or set on the property. In Frame languages these same types of constraints could be handled in multiple ways. Triggers could be defined to fire before or after a value was set or retrieved. Rules could be defined that managed the same types of constraints. The slots themselves could be augmented with additional information (called "facets" in some languages) again with the same type of constraint information.
+
+The other main differentiator between frame and OO languages was [[multiple inheritance]] (allowing a frame or class to have two or more superclasses). For frame languages multiple inheritance was a requirement.  This follows from the desire to model the world the way humans do, human conceptualizations of the world seldom fall into rigidly defined non-overlapping [[Taxonomy|taxonomies]]. For many OO languages, especially in the later years of OO, single inheritance was either strongly desired or required. Multiple inheritance was seen as a possible step in the analysis phase to model a domain but something that should be eliminated in the design and implementation phases in the name of maintaining encapsulation and [[modularity]].<ref>{{cite web|title=The Unified Modeling Language|url=http://www.essentialstrategies.com/publications/modeling/uml.htm|work=essentialstrategies.com|publisher=Essential Strategies Inc.|access-date=10 December 2013|year=1999|quote=In your author's experience, nearly all examples that appear to require multiple inheritance or multiple type hierarchies can be solved by attacking the model from a different direction.}}</ref>
+
+Although the early frame languages such as [[KRL (programming language)|KRL]] did not include [[message passing]], driven by the demands of developers, most of the later frame languages (e.g. Loom, KEE) included the ability to define messages on Frames.<ref>{{cite journal|last=Mettrey|first=William|title=An Assessment of Tools for Building Large Knowledge-Based Systems|journal=AI Magazine|year=1987|volume=8|issue=4|url=http://www.aaai.org/ojs/index.php/aimagazine/article/viewArticle/625|access-date=2013-12-09|archive-url=https://web.archive.org/web/20131110022104/http://www.aaai.org/ojs/index.php/aimagazine/article/viewArticle/625|archive-date=2013-11-10|url-status=dead}}</ref>
+
+On the object-oriented side, standards have also emerged that provide essentially the equivalent functionality that frame languages provided, albeit in a different format and all standardized on object libraries. For example, the [[Object Management Group]] has standardized specifications for capabilities such as associating test data and constraints with objects (analogous to common uses for facets in Frames and to constraints in Frame languages such as Loom) and for integrating rule engines.<ref>{{cite web|last=Macgregor|first=Robert|title=Retrospective on Loom|url=http://www.isi.edu/isd/LOOM/papers/macgregor/Loom_Retrospective.html|work=isi.edu|publisher=Information Sciences Institute|access-date=10 December 2013|date=August 13, 1999|url-status=dead|archive-url=https://web.archive.org/web/20131025063241/http://www.isi.edu/isd/LOOM/papers/macgregor/Loom_Retrospective.html|archive-date=25 October 2013}}</ref><ref>{{cite web|title=OMG Formal Specifications|url=http://www.omg.org/spec/|work=omg.org|publisher=Object Management Group|access-date=10 December 2013}}</ref>
+
+==History==
+Early work on Frames was inspired by psychological research going back to the 1930s that indicated people use stored stereotypical knowledge to interpret and act in new cognitive situations.<ref>{{cite book|last=Bartlett|first=F. C.|s2cid=7992164|author-link=Frederic Bartlett|title=Remembering: A Study in Experimental and Social Psychology|year=1932|publisher=Cambridge University Press|location=Cambridge, England|doi=10.1086/399084}}</ref>  The term Frame was first used by [[Marvin Minsky]] as a paradigm to understand visual reasoning and natural language processing.<ref>{{cite book|last=Minsky|first=Marvin|title=The Psychology of Computer Vision|year=1975|publisher=McGraw Hill|location=New York|pages=211–277|editor=Pat Winston|chapter=A Framework for Representing Knowledge|chapter-url=https://dspace.mit.edu/bitstream/handle/1721.1/6089/AIM-306.pdf?%20sequence=2}}</ref> In these and many other types of problems the potential solution space for even the smallest problem is huge. For example, extracting the phonemes from a raw audio stream or [[edge detection|detecting the edges]] of an object. Things that seem trivial to humans are actually quite complex. In fact, how difficult they really were was probably not fully understood until AI researchers began to investigate the complexity of getting computers to solve them.
+
+The initial notion of Frames or Scripts as they were also called is that they would establish the context for a problem and in so doing automatically reduce the possible search space significantly. The idea was also adopted by Schank and Abelson who used it to illustrate how an AI system could process common human interactions such as ordering a meal at a restaurant.<ref>{{cite book|last=Schank|first=Roger|title=Scripts, Plans, Goals, and Understanding|year=1977|publisher=Lawrence Erlbaum|location=Hillsdale, New Jersey|author2=R. P. Abelson|doi=10.4324/9780203781036|isbn=9781134919666|url=https://content.taylorfrancis.com/books/download?dac=C2007-0-06021-9&isbn=9781134919666&format=googlePreviewPdf|archive-date=2020-04-19|access-date=2020-06-15|archive-url=https://web.archive.org/web/20200419213358/https://s3-euw1-ap-pe-ws4-capi2-distribution-p.s3-eu-west-1.amazonaws.com/books/9780203781036/HUBPMP/9780203781036_googleScholarPDF.pdf?response-content-disposition=attachment&%20filename=%229780203781036_googlepreview.pdf%22&response-content-type=application%2Fpdf&x-amz-security-token=IQoJb3JpZ2luX2VjEN3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCWV1LXdlc3QtMSJHMEUCIQDNUxJSvrLMt%2Fda67hLfYw5rydWeEslqd2GtFr5qVF40gIgON628QluHBAwggSsjx7cPYJO2UpIho0NgFpmR9adl8gqvQMI9v%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARACGgwwMTIxNzcyNjQ1MTEiDD2%2F2u3tUYLKRyzCtCqRA%2FbfzDr0lmtjuFGVeFLmTe+tNbfoahHxfw+Jrv4iRVkm5tJt6r7+q7cx+zZgRaMvJoUyHvMovZcgPDAW5EgC5%2FePzXFvl7o1QYccBascX+EyKzz7zdLY%2F+oTX2VY7WkttgHdKgbSo691EgEN0maynKJdpVOzxfT16H95lSfFsKkFpOOGBZiKPQlUkmDNEjs6UGWZt0Tk0jyqSki1gmi2P4EvBg%2F0GncMgXk%2FTJyBeTXvs4KMg%2FbqL1GbJL9AUNW2fsdVmSMllhAKx8rKCc6jW8T2UCwhODov1vG%2FzzJCKXErItt7C7mZeNXobeZqC44yjcL++HrkiR2yBllG+Vkr+BQVCpSqOcCxe9xtX8eIjPhJQqFT1p1RbUL4egZpziA+1zZ%2FAKiV+SAGRludIQyjLKk57E0PNoEzVIZsLAL7s9ikJgpBnFj%2F4YcS0XPgjmd9g%2Fjr4OC4ps0bRyoz98YjQRmk2TpW+MJkXZQhTDoxzxYSjeDqCgHpaQlW2wBz9HzgoKC+kz%2FNBZkzvxX48smFlMqTMOjl8vQFOusBKBlgSI+Zj61IE+kkaYtwSSoYu5fvFaqWlvFi96H9mKk%2FOM3UQoDsYFvi1VjHFT577goJDOn+lIZvuPzxBS0GMTsDLFikscE0JHJY5GOFPpI+wL2hErJGOcQd06O6OxfoA+1+xd2%2F2t5c8yu6AQTILue46bxTt8PLR9yITxfGKSMO9zrk46iD+7E%2FNsvEMn2UY2xTBlc5DsH2fOOXk7qLjRTDk6QbaAMW81BVECEjgO%2FgTGsitFKLC8KQ9uXriyoza814EXsjM5Oi0fM5SG1dYPN9rZM7T1zXCrm42SkjPfAe9vxxIl4+TixoQg%3D%3D&AWSAccessKeyId=ASIAQFVOSJ57YF7XOFIS&Expires=1587936838&Signature=ahyISou7VqLleIOGiaEa6ly0BrM%3D|url-status=dead}}</ref>  These interactions were standardized as Frames with slots that stored relevant information about each Frame. Slots are analogous to object properties in object-oriented modeling and to relations in entity-relation models. Slots often had default values but also required further refinement as part of the execution of each instance of the scenario. I.e., the execution of a task such as ordering at a restaurant was controlled by starting with a basic instance of the Frame and then instantiating and refining various values as appropriate. Essentially the abstract Frame represented an object class and the frame instances an object instance. In this early work, the emphasis was primarily on the static data descriptions of the Frame. Various mechanisms were developed to define the range of a slot, default values, etc. However, even in these early systems there were procedural capabilities. One common technique was to use "triggers" (similar to the database concept of [[Database trigger|triggers]]) attached to slots. A trigger is simply procedural code that have attached to a slot. The trigger could fire either before and/or after a slot value was accessed or modified.
+
+As with object classes, Frames were organized in [[Subsumption relation|subsumption]] hierarchies. For example, a basic frame might be ordering at a restaurant. An instance of that would be Joe goes to Dairy Queen. A specialization (essentially a [[Subclass (computer science)|subclass]]) of the restaurant frame would be a frame for ordering at a fancy restaurant. The fancy restaurant frame would inherit all the default values from the restaurant frame but also would either add more slots or change one or more of the default values (e.g., expected price range) for the specialized frame.<ref>{{cite book|last=Feigenbaum|first=Edward|title=The Handbook of Artificial Intelligence, Volume III|publisher=Addison-Wesley|isbn=978-0201118117|pages=216–222|url=https://archive.org/stream/handbookofartific01barr#page/156/mode/2up|author2=Avron Barr|date=September 1, 1986}}</ref><ref>{{cite journal|last=Bobrow|first=D.G.|author2=Terry Winograd|title=An Overview of KRL: A Knowledge Representation Language|journal=Cognitive Science|year=1977|volume=1|pages=3–46|doi=10.1207/s15516709cog0101_2|doi-access=free}}</ref>
+
+===Languages===
+Much of the early Frame language research (e.g. Schank and Abelson) had been driven by findings from experimental psychology and attempts to design knowledge representation tools that corresponded to the patterns humans were thought to use to function in daily tasks. These researchers were less interested in mathematical formality since they believed such formalisms were not necessarily good models for the way the average human conceptualizes the world. The way humans use language for example is often far from truly logical.
+
+Similarly, in linguistics, [[Charles J. Fillmore]] in the mid-1970s started working on his theory of [[Frame semantics (linguistics)|frame semantics]], which later would lead to computational resources like [[FrameNet]].<ref>{{cite news|last=Lakoff|first=George|title=Charles Fillmore, Discoverer of Frame Semantics, Dies in SF at 84: He Figured Out How Framing Works|url=https://www.huffpost.com/entry/charles-fillmore-discover_b_4807590|access-date=7 March 2014|newspaper=The Huffington Post|date=18 February 2014}}</ref> Frame semantics was motivated by reflections on human language and human cognition.
+
+Researchers such as [[Ron Brachman]] on the other hand wanted to give AI researchers the mathematical formalism and computational power that were associated with Logic. Their aim was to map the Frame classes, slots, constraints, and rules in a Frame language to set theory and logic.  One of the benefits of this approach is that the validation and even creation of the models could be automated using theorem provers and other [[automated reasoning]] capabilities. The drawback was that it could be more difficult to initially specify the model in a language with a formal semantics.
+
+This evolution also illustrates a classic divide in AI research known as the "[[neats vs. scruffies]]". The "neats" were researchers who placed the most value on mathematical precision and formalism which could be achieved via [[First Order Logic]] and [[Set Theory]]. The "scruffies" were more interested in modeling knowledge in representations that were intuitive and psychologically meaningful to humans.<ref>{{cite book|last=Crevier|first=Daniel|title=AI: The Tumultuous Search for Artificial Intelligence|year=1993|publisher=Basic Books|location=New York|isbn=978-0-465-02997-6|page=168}}</ref>
+
+The most notable of the more formal approaches was the [[KL-ONE]] language.<ref>{{cite journal|last=Brachman|first=Ron|title=A Structural Paradigm for Representing Knowledge|journal=Bolt, Beranek, and Neumann Technical Report|year=1978|issue=3605|url=http://www.dtic.mil/docs/citations/ADA056524}}{{dead link|date=June 2022|bot=medic}}{{cbignore|bot=medic}}</ref> KL-ONE later went on to spawn several subsequent Frame languages. The formal semantics of languages such as KL-ONE gave these frame languages a new type of automated reasoning capability known as the [[Deductive classifier|classifier]]. The classifier is an engine that analyzes the various declarations in the frame language: the definition of sets, subsets, relations, etc. The classifier can then automatically deduce various additional relations and can detect when some parts of a model are inconsistent with each other. In this way many of the tasks that would normally be executed by forward or backward chaining in an inference engine can instead be performed by the classifier.<ref>{{cite journal|last=MacGregor|first=Robert|title=Using a description classifier to enhance knowledge representation|journal=IEEE Expert|date=June 1991|volume=6|issue=3|doi=10.1109/64.87683|pages=41–46|s2cid=29575443 }}</ref>
+
+== See also ==
+*[[Frame problem]]
+*[[Deductive classifier]]
+*[[Description logic]]
+*[[First-order logic]]
+*[[Knowledge base]]
+*[[Knowledge-based system]]
+*[[Knowledge graph]]
+*[[Ontology language]]
+*[[Predicate (disambiguation)|Predicate]]
+*[[Semantic network]]
+*[[Situation calculus]]
+
+==References==
+{{reflist}}
+
+== Bibliography ==
+* Russell, Stuart J.; Norvig, Peter (2010), ''Artificial Intelligence: A Modern Approach'' (2nd ed.), Upper Saddle River, New Jersey: Prentice Hall, {{ISBN|0-13-604259-7}}, ch. 1.
+* Marvin Minsky, [http://web.media.mit.edu/~minsky/papers/Frames/frames.html A Framework for Representing Knowledge] {{Webarchive|url=https://web.archive.org/web/20210107162402/http://web.media.mit.edu/~minsky/papers/Frames/frames.html |date=2021-01-07 }}, MIT-AI Laboratory Memo 306, June, 1974.
+* Daniel G. Bobrow, Terry Winograd, [ftp://reports.stanford.edu/pub/cstr/reports/cs/tr/76/581/CS-TR-76-581.pdf An Overview of KRL, A Knowledge Representation Language]{{dead link|date=May 2025|bot=medic}}{{cbignore|bot=medic}}
+* R. Bruce Roberts and Ira P. Goldstein, [https://web.archive.org/web/20170706131617/ftp://publications.ai.mit.edu/ai-publications/pdf/AIM-408.pdf The FRL Primer], 1977
+* R. Bruce Roberts and Ira P. Goldstein, [https://web.archive.org/web/20170706131620/ftp://publications.ai.mit.edu/ai-publications/pdf/AIM-409.pdf The FRL Manual], 1977
+* {{cite journal | last1 = Brachman | first1 = R. | last2 = Schmolze | first2 = J. | year = 1985 | title = An overview of the KL-ONE Knowledge Representation System | journal = Cognitive Science | volume = 9 | issue = 2| pages = 171–216 | doi=10.1016/s0364-0213(85)80014-8| doi-access = free }}
+* {{cite journal | last1 = Fikes | first1 = R. E. | last2 = Kehler | first2 = T. | year = 1985 | title = The role of frame-based representation in knowledge representation and reasoning | journal = Communications of the ACM | volume = 28 | issue = 9| pages = 904–920 | doi=10.1145/4284.4285| s2cid = 9868560 | doi-access = free }}
+* Peter Clark & Bruce Porter:  KM - The Knowledge Machine 2.0: Users Manual,  http://www.cs.utexas.edu/users/mfkb/RKF/km.html.
+* Peter D. Karp, [http://www.ai.sri.com/pub_list/236 The Design Space of Frame Knowledge Representation Systems], Technical Note 520. [[Artificial Intelligence Center]], [[SRI International]], 1992
+
+== External links ==
+* [http://web.media.mit.edu/~minsky/papers/Frames/frames.html Minsky's "A Framework for Representing Knowledge"] {{Webarchive|url=https://web.archive.org/web/20210107162402/http://web.media.mit.edu/~minsky/papers/Frames/frames.html |date=2021-01-07 }}
+* [http://aima.cs.berkeley.edu/ Artificial Intelligence: A Modern Approach Website]
+*[http://www.cs.umbc.edu/771/papers/nebel.html Frame-Based Systems] {{Webarchive|url=https://web.archive.org/web/20090727103753/http://www.cs.umbc.edu/771/papers/nebel.html |date=2009-07-27 }}
+*[http://www.ai.sri.com/~gfp/spec/paper/paper.html The Generic Frame Protocol]
+*[http://protege.stanford.edu/ The Protégé Ontology Editor]
+*[http://www.csee.umbc.edu/courses/771/current/presentations/frames.pdf Intro Presentation to Frame Languages]
+{{Knowledge representation and reasoning}}
+
+[[Category:Knowledge representation]]
+[[Category:History of artificial intelligence]]

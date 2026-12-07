@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/64
+Fetched: 2026-12-06 21:46 ET
+Title: Marvin Minsky - Scientist - Facial recognition machines - Web of Stories
+
+There was quite a lot of effort to build a machine that would recognize a face and in the last few years they’ve become fairly successful at it, I... I believe. But it’s not clear that they’ve learned very much about solving other problems. It would be nice to know how human brains do it and I don’t think there’s enough information yet, but I’ve seen descriptions of research that suggest that we might have special brain centers that have evolved for recognizing features of eyes and a few things like that. But for identifying people, fingerprints or eye... retinal eye patterns are pretty easily automated and pretty reliable, although... we often see convictions reversed because somebody made a mistake on the fingerprint identification.

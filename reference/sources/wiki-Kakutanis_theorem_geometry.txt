@@ -1,0 +1,51 @@
+'''Kakutani's theorem''' is a result in [[geometry]] named after [[Shizuo Kakutani]].  It states that every [[convex body]] in 3-[[dimension]]al space has a circumscribed [[cube]], i.e. a cube all of whose faces touch the body.{{r|k}} The result was further generalized by [[Hidehiko Yamabe|Yamabe]] and Yujobô to higher dimensions,{{r|yy}} and by Floyd to other circumscribed [[parallelepiped]]s.{{r|f}}
+
+==Kakutani's theorem on 2-spheres== 
+
+Given a continuous function <math>f:S^2\to\mathbb{R}</math>, there exist orthonormal basis <math>u,v,w</math> of <math>\mathbb{R}^3</math> such that <math>f(u)=f(v)=f(w)</math>.
+
+The proof relies crucially on the fact that the fundamental group of <math>SO(3)</math> is finite: <math>\mathbb{Z}_2</math>, while the fundamental group of <math>S^1</math> is infinite cyclic: <math>\mathbb{Z}</math>.
+
+This result easily implies the theorem on inscribing convex bodies in cubes.
+
+== References ==
+{{Reflist|refs=
+
+<ref name=k>{{citation
+ | last = Kakutani | first = S. | author-link = Shizuo Kakutani
+ | doi = 10.2307/1968964
+ | issue = 4
+ | journal = [[Annals of Mathematics]] |series=Second Series
+ | pages = 739–741
+ | title = A proof that there exists a circumscribing cube around any bounded closed convex set in '''R'''<sup>3</sup>
+ | volume = 43
+ | year = 1942}}</ref>
+
+<ref name=yy>{{citation
+ | last1 = Yamabe | first1 = H. | author1-link = Hidehiko Yamabe
+ | last2 = Yujobô | first2 = Z.
+ | issue = 1
+ | journal = Osaka Math. J.
+ | pages = 19–22
+ | title = On the continuous function defined on a sphere
+ | url = http://projecteuclid.org/euclid.ojm/1200685929
+ | volume = 2
+ | year = 1950}}</ref>
+
+<ref name=f>{{citation
+ | last = Floyd | first = E. E.
+ | doi = 10.2307/2033116
+ | issue = 6
+ | journal = [[Proceedings of the American Mathematical Society]]
+ | pages = 957–959
+ | title = Real-valued mappings of spheres
+ | volume = 6
+ | year = 1955| doi-access = free
+ }}</ref>
+
+}}
+
+[[Category:Theorems in convex geometry]]
+
+
+{{geometry-stub}}

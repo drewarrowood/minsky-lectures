@@ -1,0 +1,7 @@
+URL: https://www.webofstories.com/play/marvin.minsky/75
+Fetched: 2026-12-06 21:46 ET
+Title: Marvin Minsky - Scientist - 'You can pull something with a string, but not push it' - Web of Stories
+
+Right. OK, well I told this little story of the attempts to make programs that do mathematics, so that’s sort of the strange backwards evolution where, in 1961, the student James Slagle made a program that could do integration, as well as a good college student, and then Daniel Bobrow, another graduate student, made the program that was pretty good at some high school algebra problems and... while all this was going on, there was also a series of attempts to make programs that could prove theorems in Euclidian geometry, so that... that had a nice history going back to around 1958.
+
+So we have these rather advanced subjects, at least as a typical public citizen would see it... doing calculus or algebra is pretty exceptional, but we don’t have a system that understands enough about the real world to... to know that you can pull with a string – my favorite example – but... but you can’t push or... knows that normally people don’t like to get wet, so they... if they’re going out in the rain they’ll probably get an umbrella, but they won’t take an umbrella when they go swimming, because then.. then they want to get wet or they don’t mind it.

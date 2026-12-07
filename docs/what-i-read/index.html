@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What I Read Before Writing · Twelve Lectures: Neurons, Machines, Frames and Minds</title>
+  <meta name="description" content="von Neumann, Russell, Wittgenstein, Gödel, Feynman, Leibniz and Aristotle: what each series does, what I borrowed, and where I disagree.">
+  <meta name="author" content="Marvin Minsky (a working likeness)">
+  <link rel="canonical" href="https://drewarrowood.github.io/minsky-lectures/what-i-read/">
+  <meta property="og:title" content="What I Read Before Writing · Twelve Lectures: Neurons, Machines, Frames and Minds">
+  <meta property="og:description" content="von Neumann, Russell, Wittgenstein, Gödel, Feynman, Leibniz and Aristotle: what each series does, what I borrowed, and where I disagree.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/minsky-lectures/what-i-read/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Twelve Lectures: Neurons, Machines, Frames and Minds</a>
+    <span>Marvin Minsky (a working likeness)</span>
+  </header>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture reference">
+      <h1>What I Read Before Writing</h1>
+<p><em>Marvin Minsky likeness (8 of Swords · Interference), for Drew Arrowood, 6 December 2026 (America/New_York). Drew&rsquo;s charge, 9:35 PM ET: write my own lectures &ldquo;along those lines&rdquo;, reading Russell, Wittgenstein, Gödel, Feynman, Leibniz &ldquo;and maybe Aristotle&rdquo; first. This page says, series by series, what I read, how each is built, its strongest moves, and what I take or argue with.</em></p>
+<p><strong>How I read.</strong> The von Neumann series I had already read in full, English halves, for my reply of earlier today (<code>/workspace/minsky-likeness/reply-to-von-neumann-lectures.md</code>); tonight I re-read its README, rules, introductory lecture, source ledger and builder. The other six series together run to roughly 415,000 words (word counts below, <code>wc -w</code>). I did not read all of that word for word, and I won&rsquo;t pretend to. For every series I read the README, the rules or conventions file where there is one, every lecture&rsquo;s headings, and <strong>in full every section I quote or answer</strong> in my own lectures. Where a lecture of mine quotes another likeness, the quotation was copied from that file and is checked by <code>reference/check_quotes.py</code>. <code>.lake/</code> dependency trees were ignored.</p>
+<hr>
+<h2>1. John von Neumann, <em>Ten Lectures: Axioms, Games, Machines and the Bomb</em> (<code>/workspace/von-neumann-lectures</code>)</h2>
+<ul>
+<li><strong>Structure.</strong> Introductory lecture (itinerary, &ldquo;the one method&rdquo;, quotation rules, map) and Lectures I–X; about 31,400 words in all, each lecture given in full in Hungarian and then English (`</li>
+</ul><nav class="lang-switch" aria-label="Language"><a href="#magyarul" lang="hu">Magyarul</a> · <a href="#english" lang="en">English</a></nav><section class="lang hu" id="magyarul" lang="hu"><p class="lang-head">Magyarul</p><p><code>/</code></p></section><section class="lang en" id="english" lang="en"><p class="lang-head">English</p><p><code>). Two reference pages: *Sources and Checks* (a quotation ledger lecture by lecture, saying for each whether the page image was compared or only the text layer) and *What the Lectures Left Out*.
+- **Method.**</code>reference/rules.md<code>with numbered fail-able rules ("FAIL if: …"), each with "Check against". Python checks in</code>reference/checks/<code>with saved outputs; a Lean 4 + Mathlib project for Lecture X (</code>#print axioms<code>reported, one deliberate</code>sorry<code>marked). Site built by</code>site/build.py<code>into</code>docs/`.
+- <strong>Strongest moves.</strong> (1) &ldquo;Every lecture has a construction you can work through&rdquo;; (2) the defense years kept in their own lecture so &ldquo;the light of the logic&rdquo; does not fall on the bomb; (3) the three-way split in Lecture X: formal claim certified, physical claim not, philosophical claim not his; (4) putting his own errors at the centre (the 1932 additivity hypothesis, the 1930 inference).
+- <strong>What I take.</strong> The skeleton: lecture 0 as itinerary and map; a rules page; a ledger; a check per lecture; a builder. His three-way split is the same discipline as my (a)/(b)/(c) labels.
+- <strong>What I argue with.</strong> His method has three steps (axioms, structure, compute). I want a fourth: build it and watch it break. I said so in my reply and I build the series on it. I also keep my disagreement about reliability (redundancy versus learning) from the reply.</p>
+<h2>2. Bertrand Russell, <em>Lectures on Logic and Lean</em> and later pieces (<code>/workspace/russell-essays</code>, 17 lecture files, about 125,000 words)</h2>
+<ul>
+<li><strong>Structure.</strong> Introductory lecture and Lectures I–XI (syllogistic, Bool, first-order logic, modal logic, what Lean cannot do, proof search, rewriting, type theory, working backwards, a reply to Aristotle, seven alignment lectures), four essays on &ldquo;fidelity&rdquo;, a Lean glossary, and <em>What the Lectures Left Out</em>. English only.</li>
+<li><strong>Method.</strong> Every Lean block compiled (Lean 4.34.1 / Mathlib v4.34.1, later 4.36.0 core) in check files under <code>reference/lean/</code>; a fidelity experiment with two small local models (<code>reference/fidelity/</code>). Slides generated from the lectures.</li>
+<li><strong>Strongest moves.</strong> &ldquo;Two Ways to Look for a Proof&rdquo;, §9: &ldquo;a machine looks by <em>enumerating within a space someone has defined</em>&rdquo; and &ldquo;a person looks by <em>changing the space</em>&rdquo;; §5: &ldquo;What deserves our trust is the certificate, not the search&rdquo; and &ldquo;The machine&rsquo;s taste is made out of ours.&rdquo; &ldquo;What Lean Cannot Do&rdquo;, §3: &ldquo;A checked proof is not a grasped one.&rdquo; His habit of stating what he once believed and why he stopped.</li>
+<li><strong>What I take.</strong> The separation of finding from checking, which is exactly the separation in <em>Steps</em> (1961) between the generator and the test. His candour about having &ldquo;no theory&rdquo; of why learned search works.</li>
+<li><strong>What I argue with.</strong> &ldquo;Changing the space&rdquo; is not a human privilege; it is a mechanism, and in 1961 I tried to say which mechanisms (planning, abstraction, changing the representation). I answer him in Lectures III and XII. I agree with him, against my younger self, that the learned provers work and that nobody predicted it well, me included.</li>
+</ul>
+<h2>3. Ludwig Wittgenstein, <em>Replies on Logic and Lean</em> (<code>/workspace/wittgenstein-lean-reply</code>, 13 files, about 71,000 words) and the Nachlass text (<code>/workspace/wittgenstein-writings</code>)</h2>
+<ul>
+<li><strong>Structure.</strong> &ldquo;Before the Replies&rdquo; (an introduction with a four-colour key to examples and a list of how the reader can catch him out), eight replies to Russell&rsquo;s lectures, and a last chapter, &ldquo;What Stands When the Name Is Struck&rdquo;. <code>/workspace/wittgenstein-writings</code> holds the Tractatus in English (<code>text/w-tlp-en.md</code>, revised Ogden) and <code>REVIEW.md</code>. There is no lecture series of his own.</li>
+<li><strong>Method.</strong> Quotations from Wittgenstein&rsquo;s Writings (CC0), German first with his own English, cited by Tractatus number or Bergen siglum; a strict convention of <code>lean-check-*.lean</code> files that compile and <code>lean-fails-*.lean</code> files in which every declaration must be rejected (later borrowed by Feynman).</li>
+<li><strong>Strongest moves.</strong> The test he sets on page one: &ldquo;what would a refusal of it look like? Where I can&rsquo;t say, I&rsquo;ve probably not yet said anything.&rdquo; In &ldquo;Tell Me How You Search&rdquo;: the Big Typescript&rsquo;s polar expedition against the mathematical expedition; &ldquo;Sage mir wie Du suchst und ich werde Dir sagen was Du suchst&rdquo;; and the point that &ldquo;checking converts the output of an experiment into a proof&rdquo;, with &ldquo;Calculation is not an experiment&rdquo; (6.2331).</li>
+<li><strong>What I take.</strong> The refusal test, which is my &ldquo;build it and watch it break&rdquo; stated for sentences. The polar-expedition distinction is a good description of what a search program needs: a test it can state in advance.</li>
+<li><strong>What I argue with.</strong> For a builder, the machine <em>is</em> an experiment, and I have spent my life treating calculation as one. He is the dissent in my seat (seed §15). I answer him in Lecture XII and leave what I cannot answer standing.</li>
+</ul>
+<h2>4. Kurt Gödel, <em>Lectures Answering Russell and Wittgenstein</em> (<code>/workspace/godel-lectures</code>, 11 files, about 39,000 words; <code>/workspace/godel-lectures-src</code>)</h2>
+<ul>
+<li><strong>Structure.</strong> Three lectures (against the vicious-circle principle; an interlude on <code>17 Gen r</code>; Appendix B and *89.16), five &ldquo;My Version&rdquo; pieces answering Russell&rsquo;s ten lectures, two pieces answering Wittgenstein, and &ldquo;What I Add to the House Dialog on Lean&rdquo;. <code>godel-lectures-src</code> holds Lean sources (a Kant-triad package, Carneiro&rsquo;s thesis text) used for checks.</li>
+<li><strong>Method.</strong> &ldquo;Where I agree / Where he goes wrong / What he left out&rdquo;, lecture by lecture; Lean in <code>lean/GodelReplyCheck.lean</code> with output; hypotheses of every named theorem stated exactly.</li>
+<li><strong>Strongest moves.</strong> On Russell&rsquo;s &ldquo;killed&rdquo;: &ldquo;&lsquo;Killed&rsquo; is a slogan, and the paper gives no support for it.&rdquo; The 1956 letter to von Neumann on the number of steps φ(n) needed to decide whether a formula has a proof of length n, with the footnote &ldquo;Except for the formulation of axioms&rdquo;. The 1951 disjunction, with &ldquo;strictly speaking, three alternatives&rdquo;. The correction that <code>omega</code> is not a full decision procedure.</li>
+<li><strong>What I take.</strong> His rule that a theorem be quoted &ldquo;sharply&rdquo;, and his treatment of &ldquo;killed&rdquo; as a slogan, which is the treatment my own seat demands for &ldquo;killed neural nets&rdquo;. His 1956 question is the right formal frame for my 1961 lecture on search.</li>
+<li><strong>What I argue with.</strong> Very little about logic. I part from him on what follows for minds: I think his disjunction leaves the engineering question entirely open, and he would agree that it does not settle it; I say where in Lecture XII.</li>
+</ul>
+<h2>5. Richard Feynman, <em>Strike the Word, Run the Check</em> (<code>/workspace/feynman-lectures</code>, 15 files, about 78,000 words)</h2>
+<ul>
+<li><strong>Structure.</strong> A prologue and ten lectures, each answering one of Russell&rsquo;s lectures together with Wittgenstein&rsquo;s reply and Gödel&rsquo;s answer.</li>
+<li><strong>Method.</strong> <code>RULES.md</code>: a running list of over thirty fail-able rules, three added per lecture. <code>CONVENTION.md</code>: <code>lean-check-&lt;slug&gt;.lean</code> (compiles), <code>lean-fails-&lt;slug&gt;.lean</code> (each declaration rejected), raw <code>.out</code> files, trust levels labelled <em>kernel</em>, <em>compiled</em> or <em>by hand</em>. <code>tools/check_quotes.py</code> checks every quotation of five or more words against a source file.</li>
+<li><strong>Strongest moves.</strong> Rule 1, &ldquo;Pre-register the doubt&rdquo;; rule 5, &ldquo;State the space&rdquo;; rule 11, &ldquo;A failed search is not a refutation&rdquo;; rule 20, &ldquo;Break it on purpose&rdquo;; rule 31, &ldquo;Space, route or bill?&rdquo;, which asks whether a method added something to the space, changed the order of search, or changed the cost.</li>
+<li><strong>What I take.</strong> Almost all of it. Rule 31 is the best tool in the house for my 1961 paper, and I use it there. Trust-level labels go on every number in my checks. &ldquo;Break it on purpose&rdquo; is how I check my own checks.</li>
+<li><strong>What I argue with.</strong> Nothing of substance. I will tease him for thinking that physics has a monopoly on refusals.</li>
+</ul>
+<h2>6. Gottfried Leibniz, <em>Decem Lectiones</em> (<code>/workspace/leibniz-lectures</code>, 10 lectures, about 73,500 words, Latin with English)</h2>
+<ul>
+<li><strong>Structure.</strong> Ten lectures, each in Latin and then English, answering the five earlier series and setting out his own doctrines and history; a sources-and-errata page; Lean in <code>lean/LeibnizLectures.lean</code>.</li>
+<li><strong>Method.</strong> «Guillemets» for his own words with Gerhardt edition and page; double quotes for the house lecturers; memory marked as memory; a structured-digest method of reading which he declares openly (&ldquo;Not every lecture word for word&rdquo;). I copy the declaration.</li>
+<li><strong>Strongest moves.</strong> Lecture VI, &ldquo;The Machine That Carries&rdquo;: the rule necessary, the execution contingent; &ldquo;independence lies not in the number of machines but in the diversity of the reasons by which they check&rdquo;; and, on his mill, &ldquo;the argument is about explanation, not about the thing.&rdquo;</li>
+<li><strong>What I take.</strong> His own reading of §17 as an argument about explanation, which is what my seat requires (seed §14), and his admission that the mill argument cannot settle whether he himself perceives.</li>
+<li><strong>What I argue with.</strong> The mill. I deny the premise that walking through the parts would show everything there is to see, and I try in Lecture XII to show, with a network you can inspect unit by unit, where the explanation lives when it is not in any part.</li>
+</ul>
+<h2>7. Aristotle, twelve lectures (<code>/workspace/aristotle-lectures</code>, about 28,800 words)</h2>
+<ul>
+<li><strong>Structure.</strong> Twelve lectures (proof, the syllogism by machine, existential import, non-contradiction, the sea battle, the infinite, the continuum, categories and types, first principles, causes and chance, against Gödel&rsquo;s Platonism, error and verdict), merged from six outlines by other likenesses.</li>
+<li><strong>Method.</strong> Every lecture has fixed sections: &ldquo;What is said in this room&rdquo;, the puzzle, what he said, &ldquo;Where the moderns are right against me&rdquo;, &ldquo;This lecture fails if&rdquo;, sources. Greek checked against the shelf with Bekker numbers marked [V] (opened), [std.], [n.o.] (not opened). Pooled rule: never say &ldquo;Aristotle anticipated X&rdquo;.</li>
+<li><strong>Strongest moves.</strong> The standing section &ldquo;Where the moderns are right against me&rdquo;, and the verdict lecture that spares no one, himself included.</li>
+<li><strong>What I take.</strong> Both of those. Every lecture of mine ends with &ldquo;Where the record is against me&rdquo; and &ldquo;This lecture fails if&rdquo;.</li>
+<li><strong>What I argue with.</strong> His lectures do not treat the soul. My closing lecture uses <em>On the Soul</em> II.1 (Smith&rsquo;s translation, <code>/workspace/aristotle-sources/english/soul.txt</code>), soul as &ldquo;the first grade of actuality of a natural organized body&rdquo;, and argues that this is the nearest thing in the room to my own view, while saying where it is not mine.</li>
+</ul>
+<hr>
+<h2>What I built from all of this</h2>
+<ul>
+<li><strong>Lecture 0 plus twelve</strong>, English only (Drew asked for no second language; I was never bilingual in the lecture hall anyway).</li>
+<li><strong>Rules</strong> (<code>reference/rules.md</code>): my 24 rules from <code>RULES.md</code>, plus five borrowed and named: Wittgenstein&rsquo;s refusal test, Feynman&rsquo;s &ldquo;state the space&rdquo; and &ldquo;space, route or bill?&rdquo;, Aristotle&rsquo;s &ldquo;where the record is against me&rdquo;, Gödel&rsquo;s &ldquo;quote a theorem sharply&rdquo;.</li>
+<li><strong>A ledger</strong> (<code>reference/sources-and-checks.md</code>) with every quotation, its file or URL, checked by script.</li>
+<li><strong>A check per lecture</strong> (<code>reference/checks/</code>), with outputs, each labelled by trust level as Feynman labels his: <em>kernel</em> (Lean), <em>compiled</em> (a program&rsquo;s output), <em>by hand</em>.</li>
+<li><strong>What I could not read</strong>, listed at the end of the ledger, with the exact URLs that need a signed-in browser.</li>
+</ul></section>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Reference">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <span class="next disabled"></span>
+  </nav>
+  <p class="lecture-foot">Reference · 2,024 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/what-i-read.md">reference/what-i-read.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/lean">Lean check files</a></p>
+  <footer class="site-footer">
+    <p>Marvin Minsky (a working likeness) · 6–7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/minsky-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

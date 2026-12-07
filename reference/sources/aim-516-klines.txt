@@ -1,0 +1,1159 @@
+                     .
+                         MASSACHUSETTS
+                             . ,!., ,,_
+                                         INSTITUTE OF TECHNOLOGY
+                                 i· .' _, . , _ ,   .   ' "   ~   _ '.   ,   .   :   '   __ " ,   -j
+
+                           ARTIFICIAL lNTELLIGENCE LABORATOlW
+
+A~I.       Memo No. 516                                                                                June, 1979
+
+
+
+                             K-LINES: A THEORY OF MEMORY
+
+
+                                                    Marvin Minsky
+
+
+
+
+ABSTRAct. Most theories of memory suggest that when we learn or
+Jtletriori~e something, some "representation" of that something is cons~ructedt
+stored and later retrieved. This raises questions like:
+
+              How is information represented?
+              How is it stored "1
+              ltow is it retrieved?
+              Then, how is it used?
+
+This paper tries to deal with all these at once. When. you gpt an idea and
+want to "remember" it, you create a "K-line" for it. When later activated,
+the K-line induces a partial mental state resembling the one that created it.
+A "partial mental state" is a subset of those mental ilI;!Jnch~s o}Jcrating at one
+mo#tent. This view leads to many ideas about the development, structure
+and physiology of Memory, and about how to implement· frame-like
+representations in a distributed processor.
+
+
+Ack.noWledgements: This report describes research done at. the Artificial
+Int~nigenc~ Laboratoryof the Massachusetts Institute of Technology, Support
+for . the laboratory's artificial intelligence research is provided in part by the .
+OfficEiofNaval Research under Office of Naval Research contract NOOO14-79-
+C-0260,
+ ~MASSA(,fWSl:ns 1"'5 . I
+       .    . ' .   I~ rm,IE OF. TECmSoWGY ~919
+                       K-LINES: A THEOllY OF MEMORY
+
+                                Marvin Minsky
+
+                                    M. I. T.
+
+
+Most theories of memory suggest that when you learn or tnemorize
+something, it representation of that something is constructed, stor£>d and later
+retrieved. This leads· to questions like:
+
+         How is the information represented?
+         How is it stored?
+         How is it retrieved 1
+         How is it used?
+
+NeW situations are never exactly the same as old. So if the information in
+afiold "memory" is to be useful, it must somehow be generalized or
+abf;trach~d. This leads us also to ask:
+
+         HoW-are
+            .    the abstractions made?.
+         When --before or after storage?
+         How are they later instantiated?
+
+We try to deal with all these at once, by developing tho thesis: the
+func~ion of a memory is to re-create a state of mind. 'Then each memory
+ititlstembody information that can later serve to re-ass~mble the mechanisms
+that were active when it was formed -- to recreate a "memorable" brain
+event. (See Note 1.) Our scheme is basically simple:
+
+     When you "get an idea", or "solve a problem", or have a "memorable
+     experience", you create something we shall cali a K-line for it.
+
+     This K-line get~ conn~~ted to those "mentalagend)s" that were recently
+     active ,.:.- Le., which were involved in the memorable mentaleveni.
+     When the K-line is later "activat~d", it reactivates thos~ mental
+     agenCies; creating a Ijpartlal mental state" resembling the original.
+                                           3
+
+
+
+
+   TOfilaite this concrete, we must explain:
+
+            What are "mental agencies"?
+            lIow do K-lines interact with them?
+            What is a "partial mental state"?
+            How does this relate to "meaning"?
+
+                          DISPOSITIONS vs. PROPOSITIONS
+
+    In t,1s modern era of ';infonnatioil processing psychology'" it may seem
+    quaint to talk of mental states, The concept of! "represeniation of
+    knowledge" seems lucid enough whf:m talking a1Jout memories of sentenceS,
+    rttimbets,. or even faces, for one can imagine how to fornp.11Clte these hi
+    terrds of propOSitions, frames, or semantic Mtworks. But it. is much harder
+    to do this for feelings, insights and understandings, with all the attitUdes,
+    disp¢stfions,and "ways of seeIng things" that go with them. (See Note 2.)
+    tradition.dly, such issues are put aside, with the eXCuse that we should
+    unde:tst~nd simpler things first.   But what if feelings and viewpoints are
+    the simpler things - •. the elements of which the others are cOmPosed?
+  . Then, 'Ia5sert,w~ should deal with dispositions directly, using a "sttucthral"
+    approacl1 thatPGrtrays memory as re .. setting the states of parts of the
+    n~fvous system.
+
+     WewiU view a lllemory as something that predisposes· the' mind to deal
+   . with. a I1~W situatio.ii. in an old, n~tnetnbered, way. This is why 1 put
+  . "disP()~Ulons" ahead of "pr~positions';. First we propose sotne"disposition
+    repre~enilng" structures. Then we try to showlhat these can evolve into
+     thetItorefamiliar kinds of cognitive constructs we knoW as adults, . One
+" ,should, not assume that human memo.ryhas the same:untform, invarlan.t
+     chat~ifct-er throughout' deVelopment, not attribute to titrants abilities that
+    develop only later. Our' first model might serve for an infantile,
+    dispositional memory. Later we try to see how it might evolve into a more
+     adu1t.system.
+
+                     MEN1:ALSTATES and the SOCIEtY o/MiND
+
+       orie'¢6u14say b.utUttle about "me;ntal states". if'one imagined the Mind {o,be
+    .' asirl.gle, unitary thhig.· But if we envision' a mind (or brain) as composed.
+      otm~llypartially autonomous "agents" -- a "Society" of smflllur minds ~-
+   'th~n ··We.tan interpret itmental state" and "partial mental state" in t.erms of
+      ,SUbSEftsof the states of the parts of the mind. To develop this idea, we will
+    jm.aglneflrst that this Mental Soctetywork.s much like any human
+. 'a¢tnbdstrative otganizaiion.                   .
+
+
+
+
+                                                  ,   <~
+                        Marvin ·lV1insky                                   4         _ _.....;K;.:;.-_T:;..:h:.:..;8ory of Memory
+
+
+
+
+                               on the largest scale are gross "Divisions" that specialize in such areas as
+                               sensory processing, language, long-range planning, and so forth.
+
+                               Within each Division are multitudes of subspecialists -- call them
+                               "agents" -- that embody smaller elements of an individual's knowledge,
+                               skills, and methods.
+
+                               No single one of these little agents knows very much by itself, but
+                               each, recognizes certain configurations of a few associates and responds
+                               by· altering its stat~.
+
+                                In the simplest version of this, each agent has just two states, active
+                                and qUiet. A total melltal state is just a selection of which agents are
+                                active. A partial mental state is a partial such specification: it fixes
+                               .thesta.tes of just some of the agents.
+
+                        It is easiest to think of partial states that constrain only agents within a
+                        single Division. Thus one could think of a partial state that sp~!cif1es some
+                        "visual imagery" without saying anything about agents out."id~ the visual
+                        division. In this paper our main concern will be with ev(~n "smaller" partial
+                        states, that constrain only some agents in one DiVision.
+
+                          Notethat.the concept of partial state allows us to speak of entertaining
+                          sevefaipartlal states at once -- to the extent they ate compatible -- that is,
+                          they do not assign different states to the saine individual aomts. Even if
+                          they conflict, the concept may still have some mr'aning, if thl"! conflicts can
+                          be settled within the Society. This .could he important, hecause local
+                        . JileChanisms for resolving diff~rences could be Ole antecE'dents of what we
+                          JulOW later as reasoning -- useful ways to combine different fragments of
+                       . krtowledg~.
+                                                                       ,
+                        In.the hext few sections we postulate that certain units -- the K-nodes and
+                        K.-lines --are the elements of memory. When activated, Pilch such unit
+                        imposes.· a specific partial state upon the Society. Such pUccts are not
+                        always easy to describe, for we are most fluent at talking of arrangements
+                        ot sights and sounds -- or .motor patterns; these are "concrete" matters.
+                        Much more elusive se.em our recollections of attitudes, points of view, and
+                        fMlings. This does not mean that concrete recollection is fundamentally
+                        simpler! It may only reflect the enormous competence of the logical and
+                        lingUistic parts of the adult mental society to communicate allout concrete
+                        matters. That illusion of simpJicity can fool us, as theorists, into trying
+                        first to solve the hardest problems. (See Note 3.)
+
+
+
+
+----~~~.~.-   _ _ _ _ _- -_ _ _ _ _ _...........""''"'_
+                                                    ........._-'''IIirI,
+                                                                      ...._ _ _ __
+The novice remembers "being at" a concert, and something of how it affected
+hini.. The amateur remembers nlOre of what it "sounded lik('''.Only the
+professional remembers much of the music itself, timbres, tones and textures.
+So,the most concrete recollection may require the most refined expertise.
+Thus, while our theory might appear to put last things first, I maintain that
+attitudes do really precede propositions. feelings come before facts. This
+seem.s strange only because we cannot remember what we knew in infancy.
+
+                        MEMORIES and PARTIAL BRA 1N STArES
+
+Old ansWers never perfectly suit new questions, except in the most formal,
+logical circumstances. To deal with this, theorists have tried various ideas:
+     I
+     I   Encode memories in "abstract" form.
+         Search all memory for the "nearest match" ..
+         Use prototypes with detachable defaults.
+         Remember "methods", not answers.
+
+Our theory resembles the latter. We propose remembering not the stimulus
+itself but part of the state of mind it caused. So we shall translate
+
+                        a "method" for solving a kind of problem
+ into
+                 I once solved a similar problem. If 1 can get into tllat
+                old state, I could probably handlc this Olte the saine lvay.
+
+To carry . out the translation we must sketch some of the atchitecture in
+which our Agents are ~mbedded. (See Note 4.) We envision a brain
+containing a great lattice of "Agents", each connected to just a few others.
+biottf modl31. we shall suppose that each agent's inputs come . either from
+below      or
+            from the side, and its outputs go 'Upwards or sideways. Thus
+lnforina~ion can move only upwards, on the whole.      (See Notc 5.) This is
+wha.t. one might imagine for the lower levels of a visual system, with
+simple feature- and texture-detectors at the bottom, then edge- and region-
+sensing agents, then identifiers of larger structures.
+
+
+
+
+         ---------------:...........- ...            ,
+     M.a. . ....t ....y-"i""'n__. M.:;. ;i;.;;;.n:. .;.s.;;.;:kx.y__________.-.:::6_ _ _ _ _ _ _ K-Theor,}'. of Memory:
+     .....
+
+
+
+
+     Given these constraints, if one "looks down" from the viewpoint of a given
+     agent P, one will see other agents arranged roughly in a hierarchical
+     Pyramid:
+                                                                                   /\
+                                                                               /           \
+                                                                           /                   \               P-PYRAMJO
+                                                                       I                           \
+                                                                   I           P                       \
+                                                               I               1\                          \
+                                                           I               /           \                       \
+                                                       /               /                   \                       \
+                                                   /            /                          1\                          \
+                                               I               /\                      I           \                       \
+                                           /               /           \     \     /                   \
+                                       /            /           \I             \                       /\
+                                   /               1\            \    / \        \
+                               I               I           \     1\ I    /\        \
+                           I               I                 \ / \      /\ \         \
+~,                     /               /                      \     \ / \ \            \
+                   I                                                                                                           \
+
+     1 emphasize that the network as a whole need not be pyramidal;                                                                     the P-
+     pyramid we speak of is an illusion of an agent's perspective.
+
+                                                           CROSS-EXCLUSION and PERSISTENCE.
+
+     In oUt concept of the SOCiety of Mind, most agents are grouped in small
+     "cross-exclusion" arrangements. Each sends inhibiting conn(1ctions to the
+     others 'in its group, so that it is hard for more than one to bf,l "active'; at a
+     time., This kind of sub-structure, familiar in physiology, makes it
+     particularly easy to re-set the state of a system; one need only force to "on"
+     one Agent in each cross-exclusion group. Then that agent will inhibit its
+     associates -- reducing their inhibiting effect on itself.
+
+     The result: networks composed of cross-exclusion systems have a kind of
+     built-in "short-term memory." Once such a system is forced into a partial
+     state, even for a moment, then that state will tend to persist -- except for
+     thos~ agents under strong external pressure to change. Accordingly, such a                                                    j.
+
+
+     system tends to have internal persistences. To an ou'tside ollserver. 'these
+     will appear as "dispositions" -- distinctive styles of behavior. To make a
+     larg~ change in such a disposition, one has to change many of the agents'
+     states. Small changes will only slightly perturb the overall disposition.
+Marvin Minsky                          7
+
+
+
+
+Finally. we suppose that agents at the lowest Ipvpls tend to change states
+most frequently, in response to signals ascendin~ from the outsirle or from
+other P-nets. In the scheme described below, tlle states of intNInediate level
+agents will have the most effect on the longer-term dispositions, hence wUl
+be most deeply involved with memory; they will play relatively persistent
+roles in determining how agents below them influence agents above them.
+In my image of development, the region in which agents are in this sense
+"intermediate" wiill presumably move upwards dnring cognitivp ~rowth. (See
+Note 6.)
+
+  For example, a "loW-level" agent in the visual system wOl:lld always compute
+. the same function of retinal stimUlation. But at high~r levels, different
+  dispositions would induce different "ways of sE'0ing thin~s". 'For example,
+  the choice of perspective for the "Necker cube" is dictated, not by ascending
+  sensory information but by preference signals coming from other agencies.
+  Thus, one Uses non-sensory information to dispose oneself to rr·p,ard sound as
+  noise or word -- or image as thing or picture. Each P-pyrarnid may have a
+  repertory of such dispositions, defined by pre-activating different subsets of
+  agents. And a single such system might maintain, at one time, fragments of
+  several such dispositions -- but only if conflict;; are not too serious,
+
+                          K-LINES alJd LEVEL BANDS
+
+Now imagine the whole brain to include many SUGh P-structures,
+interconnected and overlapping according to Intricate genetic constraints.
+Return to the psychological view for a moment, and suppose that one part P
+of your mind. has just experienced a mental event;EK which led to
+aChieving some goal -- call it GK. Suppose another patt G of your mind
+declares this to be "memorable", We postulate that two things happen:
+
+      K-NODE ASSIGNMENT: A new agent -- call it the K-node AK -- is
+      created and somehow linked with GK.
+
+      K-LINE ATTACHMENT: Each K-node has a K-line -- a wire having
+      potential connections to every Agent in the P-pyramid. The act of
+      "memorizing it causes this K-line to make an "excitatory" attachment to
+      every currently active P-agent.
+
+The result: when AK is activated at a later timf), its K-line will make P
+"re-enact" that partial state -- by arousing those p-agents that Were active
+When EK was celebrated. So P will virtually "hallucinate" that event. (See
+Note 1.)
+                                                                                                         ~- Theory of Memorr
+
+
+
+
+     'tlil~'is'lhe basic idea.    Blltitmlght seem impractical because E,!yery R-ltne
+    h~{)occ:)'menear every P-agen                 We now in'trod uce a series ()f'  t.
+    "impfovements" that combine to form a powerful mechanism for abstraction
+    a:tid .,!.fitetence. First let us .note thClt it is not the goal of Memory to
+ , pt6duc~'                        a
+                    perfect hallucillation. (See Note 8.) One wants to re-enaci only
+. enofighto"get the Jdea", Indeed. the perfect hallucination would be
+.. hartfltuttol completeiesetting of the P-net would erase all the work done
+    in pro~eSSing the recent data. It might even fool one into speing the' present
+    problem as already solved. The new state must he sensitive to the new
+    sit:uation.A memory should ,induce a state through which We see current
+  . re'allty as ~n instancl! of th.E? ~emembered event. The idea below ~f how to
+    do Jhlsts probably the most important idea of this theory.
+
+                                                          TilE LEVEL~IJ1lND PRINCIPLE
+
+     1'0' obtain the desired metaphorical activity. we do not connect AK to all the'
+     p-ageilts tliatwere active during EK. but onJy those within an intermediate
+     ba!140f levels. To explain nits, we must suppose that AK Is somehow
+     ~S$oclat:ed with some agent PK at a certain level of the P-pyramid -- We
+     dlscusstliis "P_:':>Ki , association later. Then:
+
+                     .' tP.w~R:bANt>-t.IMlt: the. K-line must not reach agents at levels' far
+                       :belowPK•. for this would impos£! false perceptions and conceal ihe real
+                        detai1.s of the present problem. (See Note 9,)
+
+                   .. tJPPf:R BAND-LIMIT: Nor should that K-linn reach up close to the level
+                    ',of PK, itself. for that would make us haliuc~nateth.e presl'ntproblem 'as
+                          alreadY solved, and impose too strongly the d{!tails of the old solution.
+'.   '   ,".' .~, ' ..: t /' "'.   .-   '.   •                                     ,".
+
+         Thes.e ,two constraints combine to suggest:
+
+                , 'LEVEL-BANI) PRINCiPLE: A K-line should span only a band 01 levels
+                    ~d'mett;heiebeliJwihafo{PK, leaving It i~ee loCi) exploit higher i~1tel
+                    agJhts appropriate t6 current goals and '(it) be sensitive to current
+                          cQntigenc1esas perceived at lower leveis.                               '               .
+
+
+
+
+                                                 ... ,,",'" .e,. ' " . ' " ,   , • • ._ _ _ _ _ _ _ _ _..:.--_ _ __
+                                                1\
+                                            I        \
+                                          \1
+                                  I         \
+    K«««««««««««««<P                          \
+                                I    \          \
+           too high           I        \          \
+                            /          1\           \
+                    1»»»>1»»> / \                     \
+    I level-band 11»»»1»»» I 1\                         \
+    1·------------»»>1»»»>1              I \              \
+                  \\»»1»»»>1\ /\                \           \
+                    \»>1»»»>1 \1 \                            \
+            too low       I     1\ 1\ 1\                        \
+                        /     I \1 \1 \                           \
+                      I     I     1\ /\ 1\                          \
+                    I                                                 \
+To summarize: by activating agents only at intermediate levels" the system
+can perform a computation analogous to one from the memorable past. but
+sensitive to present goals and circumstances.
+
+                              CONNECTIONS AMONG K-NODES
+
+A second important principle is this: if K-lines are to contribute to memory.
+they may as well benefit from memory! When forming a new K-node. we
+shouidhot ignore the existence of other, previolls1y d~fined K-nodes. Here
+1s how we embody this idea:
+
+     K-RECURSJON PRINCIPLE: Whenever you solve a problem, you exploit
+     membries from the past. So we can assume that when the memorable,
+     event EK occurred, this itself was in large part due to activation of
+     some already-existing K-lines. Therefor~ it will suffice to attach the
+     new K-line AK to just the currently-active K-nodes!
+
+In effect, this says that new memories are composed mainly of ingre'lients
+frdm earlier memories.    By making connections to other K-nodps (rather than
+P:-nodes) we need fewer connections and obtain (we shall argue) more
+l'tleaningful cognitive structures. The level-band arguments apply just as
+before, .hence:
+ Marvin Minsky                          10                 K-TheC!n: of Memory
+
+
+
+
+      We do not connect AK to al~ the K-nodes active during F.f(. but only to
+      those in accord with the Level-Band Principle!
+
+Taken literally. this has a fatal flaw: jf K-lines contact on.1r othpr K-nodes,
+they can have no ultimate contact with the P-pyramid. That process has to
+start somewhere! Our proposal: we envision that K-agents }if! anatomically
+near the P-agents of corresponding levels. Then it is easy for K-Unes to
+contact either p- or K- agents. Presumably genetics specifies the proportions
+and, during development, these preferences tend to shift over from P's to K's.
+
+                            THE CROSSBILR PROBLEM
+
+· Evenushlg the Recursion and Level-Band principles, still pach K-node needs
+  potential junctions with· many agents. Every brain theory must deal in some
+  way With this "crossbar" problem -- to make the mind capable of a great
+  range of "associations". There Jnay be no general solut~on. In the cerebral
+  cortex, for example, the (potential) interconnections constitute almost the
+  elltire biomass and the actual computer is but a thin layer bordering a three
+  dimensional mass of connecting fibres. Btl t not!' that the Level-band
+  principle does reduce by one the apparent dimenSionality of the problem.
+(See Note 10.)
+
+The crossbar issue is often ignored in traditional programming, because
+cOI1l1niter memory can be regarded as totally-connected in thr::! sense that
+register "addresses" can connect any cell to any other in a single step. The
+ptobiem returns in systems with mtlltiple proces;,ors or more active kinds of
+memory.
+
+· In arty case, 1 would not seek to solve the crossbar problem within the
+  cont~xt of K-theory nor, for that matter, in any clevPT coding scheme, at
+  holographic phase-detector -- although any such inventions might hp.lp make
+  brains more' efficient. Instead, I would seek the answer in the concept of
+  theS,()Ciety. of Mind itself. If the mechanisms of thought can be divided
+  into s:p~ciaiists that intercommunicate only sparsely, then the crossbar
+  pfobl,em may need no general solution,: for most pairs of at,ents will have
+  no ..teal need to talk to one another. Indeed, because they speak (so t() speak)
+  dlf'terelltlanguages. they could not even understand each other. If most
+· contmtlnication is local, the crossbar problem scales to more modest
+· pf6t'orHons.
+
+The reader migh~ complain that communication limits within the Mind seem
+counter .. intuitive'~ cannot one mentally associate any two ideas, however
+different?
+ Marvin Minsky                                                                                                           11
+
+
+
+
+ Though the final answer is surely "yes", it would seem that unusual
+ connections are usually "indirect" -- be it via words, imag(!s, or whatever.
+ The bizarre structures used by mnemonists (and, presumably unknowingly,
+ by each of us) suggest that arbitrary connections require devious pathways.
+
+                                                                                      TilE KNOWLEDGE-TREE
+
+It will not have escaped' the reader that we have arrived at an elegant
+geometry:
+
+         ThaK-nodes grow into a structure whose connections mirror those of
+        ·theP-pyramld, except that information flows goes the other way. P-
+         no.dc:js activate units above them, K-nodes activate unif[; below them.
+         Thus forms a K-pyramid, lying closely against the P-pyramid, each
+         with convenient access to the level bands of the other.
+
+                                                                         1\                         /\
+                                                                     /        \                 /        \                                                                                   .-
+                                                                 /                \         /                \
+                                                             I            K \ I P                                \
+                                                         I                             /                             \
+                                                     I                                I \                                \
+                                                 I                                I         \                                \
+                                             /               K««I«P \                                                            \
+                                         /                                I                         \                                \
+                                     I           K'««««««P \                                                                             \
+                                 I               I           I /                                         \                                   \                                   ',i f
+                            ./                   I           II                                              \                                   \                               .\l
+                            I                    1           I»»»                                                \                                   \                           "
+                                                                                                                                                                                     t
+                        /                        I /1»»»                                                             \                                   \                       )~
+
+                    I                            II I»»»»»>                                                              \                                   \
+                I                                I                                                                           \                                   \
+            /                                I I >>>>'>>                                                                         \                                   \
+        /                                I I»»»                                                                                      \                                   \
+    I                                I           I»»»                                                                                    \                                   \
+
+                                                                                                                                                     .                                   .
+
+  in, ter,msofthisdiagram, the local pattern of computation, fornu. a
+  counterclockwise spiral. Globally, over several "cycles", the loctis of activity
+. canddfl either. upwards or down. This "computational architecture" seems
+  very genetaland versatile.                                                                                                                                                                 --.
+           ~1.it,the apparent symmetry lsde,cejitive. beca"ilse r sllPpressed some hard
+           qtiesti~hs.t gave adequate descriptions 'ot thecol1nuct1onswH~in K,'and of
+           those' f~pm }{ to P. r sa,id little a~~llt t.hE! connecttons witnJ.n" P, but that is
+           not p,art ot this story, nor is it a problem here; this Is disctlssedin [t].
+           But' of "the cortn,E)ctions from. ? b,~ck to, K, all 1 si1fd was that ..... AK is
+           somehow asSOCiated with some agent PK at a certain 'level of the, P-pyramid
+           ... ..fI'
+
+
+
+
+        The,tgeawas ~n Some way to relate P-f,wtmts wHha~hlev(>ment of Goals
+       'represented elsewhere. ,The rest of the essay discusses various possible such
+      " relations but does not settle1,lpon any particular one. Itt fact, this ends the
+        conslru'ctive part of this essay and, from this point, the reader can as~tlttte
+        thatditflc1,11tles in understanding are my fault, not his. I hope 0I11ythat
+        th:~ foregoing intuitions' may stimulate others, to constiuct a more complete
+        thebfY.'                                                 '
+
+        It:iS'tenipting to try to find simple ways to restore the symmetry. For
+       'e1Cample,we talked only otmakhl~f the K-treelearnto adapt to theP-tree.
+        bllliite, P:".tree itself must once have been the l~a,rner. Could they take
+        t9,tris,txaining each other? Was the P-tree once theK-tree for another p.:.
+           sy~teDl.?
+
+           'Mas,nothing so simple will do. We later argue that non-trivial learl1ing
+            requrr~s at least t11.ree nets to, be '.inyolved.For there must be som~ link
+            froni k. and P to the rest of the Society, and the P-->K connection seems to
+            wafifthili tole.
+                                             K-KNOWLEDGE
+     ","          :,,",        -   .,,",
+
+
+
+
+           W~'~tarted wi~l1 a naiv~ idea that "memories re-enact past states"         wiUl.out
+           atteut~ti~fg 'toexpla\n wh'a't they "mean". But riow we comP. 'full circl.e:
+                                                                      >
+
+
+
+    $ttt(!eti1~ K-systetn' (ormsa SPft of hieratchlcalwe\l,. one can hardly escape
+    as'ktfig what its nodes might mean. It seems n.atural to try to see it as some
+·,"sort 'h'r abstraction iattic::e tq which each K-node "represents" some relation
+     . ain,ong W' hatever its subprdlniites /I repiese.n't il. '                       '.   ,
+             ,            ,"          .    "   ".          '.   ','
+
+
+
+        K-k4i>W'1,dge seen as r..ogic~1. What' kinds of rf;'l<)tirinsJ Iq the simplest'
+       'case~ . when parthll states do· not in~~ract UllICh, a superior si'mply superposes
+       .the ettects' of its" subordinates. Concurrent activation of two K-Unes at
+        co»i~atable levels will dispose p' to res'pond to· either meaning. Thus, if p"
+        'Were a •sensOry system, and if detectors for "chair" .1.nd "table" are, activated,
+        th~J1 Pwtll be disposed to react both to a chair or to a table. So K-terms at
+        co.m~~rabie levelJ tend to combine "disjtinctiv(>ly." If the P-net has. nnlltlple
+        outputs, at its top, it would tend to produce both outputs,
+                         Marvin Minsky                           13
+
+
+
+
+                           ,         .      I   •
+
+
+
+
+                        When the partial states of the subordinates do interact, the "logic'; of
+                         com.binin~K .. nnes depends upon the "logic" within p, In a vf)tsionofcross-
+                        exclusion that Papert and I favor, the activation of two or more competitive
+                        P-units usually causes their entire closs-exclusion group simply to "drop
+                        out" completely, defaulting to another gr()up at the next hill,ht'r level. We
+                        see this. asa profound heuristicprincipJe: if a single viewpoint produces
+                        twocori,flicting suggestions in a certain situation, it is often better not to
+                        seek a compromise, but to seek anc;>ther, less ambiguous vif:'Wpoint!-We
+                        introduced this, .idea as a general principle in [2] after Papert formulated it
+                        asa thaoryof how Piaget's Conservation develops in Children,
+
+                         J{-K,nowledge seen as Abstract. Initially, W(, spoke only of creating an
+                         afitirely new K,-node for each memorable event. Now we bf'gin to allow for
+                         mbregradual and incrE.'mental ways to "accumulilte" new suborrtinates to an
+                         existing node. A ch.impanzee might reach the too-hir,h banana by different
+                         :means atdtfferent times -- first using a box, th(~n it chair, later a table. If
+                         aU th,E!$E! can be "accumulated" to the same node, it can becomp. a poWerful
+                         'ihow, to reach higher" node. When re-activated, it will concurrently
+                         actfvite £I-agents for boxes, chairs, or tables, so that perception of !..l!~ of
+                         them will be con.!'iidered relevant to the "reach higher" goal. In tilis crude
+                         Wi!lY,s'Uch an "accumulating" K-node· will acquire the effect of a class-
+                         ~b.stt~etlon -- an extensional definition of "something to stand Oil", '
+
+                         :Btltft .finlY dpmuch better than that! If conflicts betweendetaHs' cancel om~
+                          a·!tofhetout (because of conflict within cross-exclusion subgroups, as
+                      '. mentioned' above) then d~cisions will default to the remaining non-
+                          confiicting details!·' This automatically prodilces a more abf;tract kind 01'
+                          abstraction -- the extraction of common, IJon-conflictingproperties!
+                          CciIl1't:,fnhtg the concrete "accumUlation" of particular instances with the
+                        . r~JecHonof strongly dissonant properties leads automatically to a rather
+                          abstract
+                           .... ' . '·unification".
+                                       ',,'         (See Note 11.)                 .
+
+                   .. 'k-,1tll(,",,!edge as Pl'ocedural.     When K-lines interact at different vertical
+                        l~vels~the superpOsition of several partial states will produce various sorts of
+                     .. ·lbgic~i .and"illogical consequences" of them. We already know they can.
+                      ·pr',odbct:\ shnple disjuncts as well ,as "exClusive-ors" -~ enollr,h to make a
+                         tl'b;hietsa1 propositional logic. For ,predicate logic, a lower ,K-line could affect
+                        .ihe . ihst~n.datiori of a higher-level, "more abstract" K-Hne,' For example. this'
+                         bdbld1:lea way to partly instantiate one frame [3] with other frames at its
+                         t~tminals; Thus, ~ group of K-lines could activate a frame displacing some
+                         or its I'defattlts assignments" by active sensory recor,nizers.(See Note 9,)
+
+
+
+                                 -
+---.....;...--'-.....-----....... ...........;...-~-----------   .......------.--~----- .~•. ....."..... . -,
+             Marvin Minsky                           14._ __
+
+
+
+
+             What else can happen depends on the specifics of the P-lor,ic. One might
+             evert be able to design a "detachment" operation to yield deduction chaining
+             via the overall K-P-K-- operation cycle. Bu t I have no detailpd proposal
+             about how to do that.
+
+                                     LEARNING and REINFORCEMENT
+
+             Genetations of experiments have led to many theories about learning -- in
+             aniIrtals -- via "reinforcement" of SUCcess . . But I.maintain that no such
+             shrtplistic, centralized reward mechanism could suffice for human learning
+             because: .
+
+                   The :recogni~ion of what eventslShould be co,nsidered ./ memorable" -- in
+                   ail intelligent system -- cannot be a single. uniform process. It
+                   requires too much intelligence. For the purposes of any particular
+                   dIvision of;the mind, such recognitions must usually be made by some
+                   other agencY that has engaged the present one for a purpose.
+
+              To solve hard problems, one needs strategies and tactics that span very
+              diffetent' time scales. When a goal is finally achieved, one wants to
+              "reinforce" not only. the immediately preceding events, but al:;o the longer
+              range strategy that caused them. But, between sp.lpction and completion of a
+              strategiC plan, there usually intervene a variety of tactical failures. So at
+              that final moment the traces that remain within the mind's state include all
+              sorts of elements left over from bad decisions and futileexpertments.
+
+              Traditional behavioristic learning theories rely on "recency" to sort these out.
+              This could work for simple strategies in which the most recent mental
+              events are indeed the best correlated with sucCPss. But for human problem
+              solving. I am sure that the "credit assignm('nt" problem is much too
+              complicated for this to work. Instead, I conjecture, different scales of
+              strategies and tactics are segregated in different agencies -- e.g., different P-
+              nets. Then, the learning mechanisms can also be segregated to operate over
+              different time scales.. After. all,many human cognitive strategies actually
+              achieyE! their goals by assembling subsidiary learning systems that operate
+              bverhUtirs and days. Strategies for dealing with Joss and grief, acqUisition
+              attd ambition, span the years -- yet, som.etimes. in the end we learn
+              someth:t.ng from them .
+
+
+
+
+.   ---.-------..~.-----------------.          ---- _-_.
+                                                       ........
+· For~hat. that is worth, we conclude that decisions abo\lt what and when to
+  "reinforcefi cannot be made on a global recency basis., Nor can it be done
+  eniitely locally within the K~P pair, for they lack eno1.tgh information about
+· the intentions of other centers. At the least, it would seem that c(mttot
+· oyer formation of K-P links must be held by a third agQncy -- either one
+  with iItnate, unlearned reinforcers, or one that has alrf.'ady learned
+  soriletl1ing.·                                             .
+
+ C0rtsiderarnodel based on these intuitions. in which a thhdrietwork a,
+ WJth.2lIl ~ctive goal-node GK, has the power to construct new K:"nodes for P.
+ $:ttPPdse that at some earlier time UK was achieved and was connected to a
+ t{';;nodeKG ·that activates tWo subnodes K 1 and. K2. At some later time G
+ achieyesanother instance of GK· and celebrates this as rnemora~'le. If nothing
+ nErW·happened in P, there is no need. to change KG. But Slipposea new
+ elerfi~nt K3...;-)P3 1s involved this time: then we could add :K3 to KG's K...
+ liite,so th.at P3w1ll be available for achieving GK in the fu:huE'.
+                                       1\
+                               GI        \ <-----------.-~-I
+                               I          \                 I
+                           I           GK \                 I
+                          / I          1\\                                            I
+                      I                            \        \                         I
+                                                   .\                                 I
+                                                        I                          !\ I
+                                                       II \                    I     \P
+                                               KI K\:;\                    I          \
+                                               /        1 \            I                  \
+                                           I            Kl--\---Pl                            \
+                                       I                K2----I--~P2                              \
+                                   I                              I                                   \
+                               )                            K3-1 ... ---- ... --P3                        \
+·OfcdUtse, t.his raises all t.he issues about novelty,: conflict, adaptation·· and
+ satttf~Ho:rlthat any learnIng theory must face. (See Note 12.) What 1fP3
+   lalerbecanieadhect competitor of Plot 1"21. What if there Wert! 8
+   mistake? How do we keep the web attached to· KG witllin bounds? After
+   all. there is always something new! One can try to invent local solutions
+   toallthtlse problems, but I doubt there is anY' single.~.a'deqtiate answer.
+   Instead, it must be better always to feave fink. formation urllf(~r the cOntrol
+ ·ot a distinct system that· ifse1f can learn, so that themne:monic strategIes .in
+   ·e~¢hl()cale can be made to suit their ·citcnmstances. ~e):haps· some people
+   'become. stnarter than others .because they d:evelop better· nnH!lttonlc strategies.
+· 1h~·~~.I1itght more affect the quality of intelligence th~n do the specffic
+ ·pl'ohletn';;solving strategies we can observe directly.
+                  Ret1.ltn)ng to the three-part model.wh~t activates KG? If the G-system
+                  c~t1id.call on a variety of P-nets for its purpo~es, GK might be selected
+                  because of some "cue" involving P that suggests it as a plausible alternat.ive
+                  .....e.g .• KG is activated by an "and" of OK an~d that P-condition. Through
+                  Sl1c:h COIUtectiOl1S KG becomes part of the representation or meani'ng of GK --
+                  a remembeted solutiol;lto a problem. While this roisE's more questions than
+                  it answers, it seems clear that a minimal learning thl'ory will involve at
+                  least three nets -.,. G, K, and P -- in which the first controls how the
+                  second learns to operate the third. This does not mean the system is made
+                  Qrdistinct such triplets. Presumably, the same net could play a P-role in
+                  one d.omain and a G-role in another.
+
+                                         TACIT VB. ARTICULATE KNOWLEDGE'..
+
+                  It is commonplace to distinguish between "tacit" knowledge (like how to
+                   climb stairs) and "expliCit" knowledge (like how to· spell "spell"). In a
+                   "sil1g1e-8gEmt" theory, one might wonder how knowledge could possibly be
+                   tacH. In a "society of mind" theory. one mit,ht wonder how could
+                   kit6\o'{ledge ever become "explicit". One cannot expect positive answers in
+                   general; only where K-->P connections become somehow linked with such
+                   c6gnftbre elements as particular senses oJ particular words.
+
+                   ttisbetter to regard the "tacit-explicit" distinction as. merely a first
+                   appr6xlmation to some richer theory of thediffe,rent: kinds of remoteness
+                   ~et~~enone. mechanisnland another. While surely someagendes in the
+                   mind. have exceptional expressive roles,each sub-society of the mind must
+                 ·sllllhave its own internal epistemology and phenomenology, with most
+                   details private, not only from those central· processes, but from one another.
+
+                    hfmyvtew, self-awareness is a complex, constructed illusion. As. adults we
+                    tightly place high value' on the work of those mental agencips that acquire
+                    p6\.Vers to reflect on the behavior of ot!ter agencies -- especially out
+                  ·lingii~istlc and ego-structure mechanisms. But probably· no part of any mind
+                   cah~vet see very deeply into other parts; it can only use tllodels it
+                  . construCts of the.m. Any theory of intelligence must eventually explain the
+                  . agencies· that make models of others: s~ch self -awareness is probably
+                    essential to highly intelligent thought, because thinkers must adapt their
+                    strategies to the available mental resources.
+
+                   Each· part of the mind seeS only the surface products of some other parts.
+                   What little we can "directly" sense is swiftly refined, reformulated and
+                   "represented", We find it useful to believe that these fragments have'
+
+
+
+
+--.---- ......-...-..-------~-------------
+          , ~arvinMlt1skY                           17 .                   K-th~"o!J_ of Memory
+
+
+
+
+.'."
+
+",
+
+
+
+
+          ;ni~~:ri.J.ngs in themselves . apart from thlf grMt Websbt structure from which
+           th~Yemetge. That illusion (valuabletopi:!ople qua thinkers but not qua
+           psycholqgtsts) leads us to think that e"pressiblc knowledge iB the (irst thing
+           to study. H the present theory Is right, this is topsy-turvy; most
+           knowiedgestays more or less Where nwas formed. and does its work there.
+           itls the exception, not the rule, that lets OM sp~ak of what one knoWs •
+
+         . Tosaymuth mote about this would engage a world of issues beyond the
+           bottnds of this little the~ry. 1 mean to indicate no pessimism in saying that
+            explaining the meanings of membries will need many more Httle theories
+            beYO:hd thi.s OI\e. We can understand the ,jmeanings" in th~ partsoC our
+         .l11.inds .1t .. -andonly if ... we can model en()ugh 'of them inside others.. But
+            this is no different from understanding anything else ·':except perhaps
+         ··harder.··             .        '. '                  ..
+
+
+
+
+                                                                       . Cambridge, MassachusettS
+                                                                        "January - June, .1919
+
+
+
+                                                 NOTES
+
+                                                                ,":-
+          l~r~t~rult:y aC1tri6Wledge\"~lua'ble~fsctis,slori$ aboutK-Unes with' n. Hillis, G.
+       ""J;:~hissman, W. Richards,' Jon· Doyle,R. J.           Solomon.off,lt 'BerWick, and
+          ,espedally S. Papert - ... for the bastc Idea carne in conversations with him.
+
+           Noter : Backgl'bUhd . . The references to the "Societyof MiItd"relate to a
+             .tlied~Ylhav(;! been eVolVing jointly wifhS. Papert. That theory 'tries to
+           "'e)t:Pi~inJh()\1ght in t~rmsof many weakly interading(and ottctt ctinflicting)
+             speciailsts,father than in terms of a ce'ntraHzed and logically, consistent
+       " ,syst~tb. 'It is described briefly in [1]. which the present papetcomplements
+        .. ··'in.s~v~ral .arMS. The. c'omputational s~fucttttf'S described ,therein Were
+         .(;oh:ftt~U'lglybidlr:eetiol1all and ,the K-P dttaiity c1arifies that a little. The C-
+         ,i1lttls,ofttiatpaper correspond roughly to the g •• >p connections here .. The
+                            tJ
+            ~.~$~tt$'sl()n i~[      of. cognitiv.e ca:u:ls' and ofdifferencessupplemEmtthe
+             dl;s~lission hi;lie: of goals. But 1 do n.ot mean to pretend that the reader
+          . '$hduld" be able to figure out, even from both papt'ts, exSctlywhat happens
+             in P-fiets; We simply haven't fixed the details.
+;:.:.M:=;;a:.:::r. .:.v1-=.;n==-,. ::M=ln=.:s::.:::k::lly_ _ _ _ _ _ _ _--.:l:...8,~_ _ _ _ _--'K:..::-....;T:...:h=·eo.~y of Memo!>:
+
+
+
+
+Note 2: Dispositions.    The term "disposition" is used here in its ordinary
+language sense to mean "a momentary range of possible behaviors". I don't
+see a way to define it technically without making it synonymous with
+"state", which do.es not capture the same intuitiofl. In a computer program,
+a disposition could be imposed by selecting which items are active in a data
+base, e.g., as in Doyle's [4] flagging of items that are "in" and "out" of
+current consideration.
+
+The term "representation" also has problems. It always involves three agents
+-- .A represents B as C. In a Mind theory, A might be either part of the
+mind or the theorist himself; ·one must be clear about. that! In this paper, a
+"K-node" iIilposes a disposition on a P-net hence. for us, that node can
+represent that disposition. But what it represents for the mind that contains
+it is another matter we touch on only at the VNy end of the pilper.
+
+Note 3: Modularity. This i5not to say that understanding memories of
+feelings should be easier than understanding memories of facts. The latter
+a.ppe'at simpler in the adult perspective of "modular" knowlc(lge, because a
+lifetime. of mental theory-construction builds for us our orderly,
+cotnttionsense epistemological hierarchies. A fragment of incremental
+k.ri'owledge -- e.g., that ducks have webbed feet -- is easy to "repre5ent",
+once we have only to link together a few already established structures.
+But should not mistake that surface smoothness for simplicity of underlying
+process. It captures little of the real quality of "ml:ianing" -- of how such
+linkages participate in the total "web" of our dispositions.
+
+  Note 4: Brains. Some might object that we jllst don't know enough about
+  brains to make such theories! But we are not propo5ing specific neurological
+. details -- only that things are or(,anized along the general Hnes of the
+  Society theory. This architectural theory is just another form of information
+  processing theory, emphasizing control structure and data flow rather than
+  data structure.
+
+Note 5: UnidirectionaIity. It is technically very difficult to make theories
+about systems thar allow large degrees of circular hehavior. On the other
+hand. one· cannot base a theory of mind on unidirectional netyvorks, because
+loops artd feedback are essential for non-trivialllehavior. This is why it has
+~en sO difficult to pursue the field ~f "neural net" models, and why· so
+little has happened therein since the works of Hebb [5] and M.ut [6].
+  MarVin. Minsky                         19                 K-Theory of Memory:
+
+
+
+
+  What J find satisfying is the way the pr~sent theory introduces the rf.:'qulred
+  circularity in a con~rolled way. It hegins with a nearly uniditectional
+  network,avoiding mathematical universality and its usual theoretical
+                       0
+
+
+
+  intractability. (The lateral cross-exclusion of the P-nets stillkaves basically
+  unidirectional behavior.) Then, feed hack loops are built II p as steps in
+  trainin.g the K-net. Surely this strategy lends itself to circuits that are
+  manageable and 'delmggable. With the loops intrOduced a little at a time, one
+  can· watch for instability and oscillation, distraction and obsession.
+
+  'We note that K-logic must be more complex than as described above. If
+  activating a K-node recursively activates subordinates all the way doWn, this
+  w()u~dvitiat~ the level-band idea. J do not see any e~sy local way to deal
+  wtththil5; it suggests that the activity band of a K-P pair should be
+  contl:'.olled, not locally, but by some other agency ... - using a facilitation
+  signal (with low spatial resolution) that enhances the activity in a selected
+  level band. Such an agency could bias the a!>cent or desc~>nt of the K-P
+  computation, without needing to understand much of the details of the
+  eve.nts within K-P. In effect it could instruct K-P to "try a more general
+  method" or to "pay more attention to the input" or, perhaps, to "try another
+  Uke thift", and so forth.
+  Such an agency would provide a locus for high-level heuristic knowledge
+  a'bbuthow to use the knowledge within K-P, and would be useful for
+  itnplementingplans, looking ahead, and backing up. It might he the natural
+  place for OUr .all-important knowledge about knowledge".
+
+   More speculatively. perhaps the difficulty of dealing with too-circular
+'networkS is no mere human limitation. Evolution itself probably cannot
+   cope.with the uncontrolled· range of recursive network behaViors. So, we
+ . speculate, the individual nervous system has to evolve its circularities by
+   separating the flows into distinct dir~!ctiona) cIa.sses. If the present theory
+   Were cOrrect, this would suggest an evolutionary pressure that might have
+   led to it.
+
+  Note 6: Global Architecture.     An entire brain would contain many such P-
+  structures associated with different, genetically specified functions: sensory.
+  motor,affective, motivational, and whatever. the present theory would
+  apply only to the common properties of neocortex: the brain contains many
+  other klnds of structures. Finally, I repeat that the "pyramid" image is only
+  relative toariy particular "agent". there is no reason ,to suppose that P-
+  st.J:'Uchires need either narrow or widen as they ascend.
+                                         Marv.in IVUflsky                                                 20                     K-Tl:tf.'qty of lVlemory
+
+
+                           ;" ,~   .
+
+
+
+
+                                        N:ote 7: Exc;itation. G.A. Miller pointed out to me that this resembles the
+                                     . idea of "retiintegratton" . popular in an earlier era of psycholo~y.· Note that
+                                        we do Bot need t~ add ."negative;' K-line' connee'Honsto agents that Were
+                                       inactive when EK occ:urred; many of them                                    will
+                                                                                            be automatically suppressed
+                                   . by cross-;exClusion via AK.· Others may persist, so that the partial
+                                    'h;,lllttcbiat:lon may include additional el~.mepts.· It is perhaps of interest that
+                                        (according to Mountcastle [7]) all lines entering' the cortex from other
+                                      . canters are excitatory.
+
+                                Note'~:Ac~ll,.acy . . Only a naive theory of memory would df.'pend crfticalty
+                              . onrfrs};.Ume perfect recollection. Many agents active durhig EK wiU be
+                                ·'tn~ssj~ri.HaJ';to most new Situations, so we need not demand perfect and
+                                compIet.e att~chments; indeed we will need ways to Correct serious errors
+                            . 't~ter.· ill ihe eariy days oC'simple neural models 'one might h~ve welcomed
+                                "sa'mpiing noise" as a de~.rable. source of "variety." In systems as' cotnplicated
+                                asth.e pt~sent one; that' view is obsolete; the problem is, rather,of flndiilg
+                                heuHstlcs to restrict excessive variation.
+                                                     ,'.   .   ~
+
+
+
+
+                                1V9te9~ F:tilJg~s aHdFrames. Xn this sense, a K-node act~ ltkea "fr~me;" as
+                           .. d~sctibed in. [3]. When a K-node activates agf'nts in the Ipv~J-band below
+                       .' .- it','t,hese. porrespbnd to the essential, obligatory terminals of the frame. By
+                                 m~klng k-lineshave
+                             , '" ::; ..... _,'.: l-' " .,;;,.."..
+                                                               ~'"       '. . . :.'
+                                                                                      "weaker" connections
+                                                                                      .,.'. ","': " , ., ". " ,
+                                                                                                                    at its loWer frlnj:(?s, 'we obtain
+                                                                                                                 .' -'c"            •   •   '."    •••
+
+
+
+                     . , muchof.the    :.';~~~::,:'~'.~
+                                                     •.:."":'
+                                                                        effect
+                                                              ";.i, . . ",.,.     t
+                                                                                   of the
+                                                                                        ..
+                                                                                            loosely
+                                                                                             ,   ".-
+                                                                                                      bound
+                                                                                                       " ' ,
+                                                                                                              "default   assignments" of the frame
+                                                                                                                           ,"'                    .: . . . . . .   .
+
+                  . " .. th~oty~' For,' w~akly .activated agents will. bci less persi$tE.?l1t in. ctoss-
+                         ... ,~,,~i)i~ipI1: ,c'pnipet1t*~n. What about the . uppe'r tri~ge?This mieht ". be reiated
+                                 tt)th~ 'coniPlementary concept of aUframe-system", emphasized in [3J.A
+                                 taUttre'Qf t)l.ep,:,net to do anything useful could cau~e it to d~faU:lt control
+                                 to a:.sltglliiyhighar:"leVel goal type; that is, to move up in abstraction level.
+                  " . Mltitis ,c()It1e~ simply from making weak connections at the fringes of the
+                     . ;,..-
+                             , lev~f:band .
+
+                             ·····tiee~~ri.lzet:tlatthis argument about the upp~r limit is much less clear thEm
+                             fdr.·th~ lower 11mit~ I have 110, reali y strong reason' even to' Insist that', the
+                         , ,p:jJ~rrrlnge end below N{, except for an overall feeling of cQnsistem;y. In
+                          . :r~f'~~"PK~'W:asri'tdefined dearly in the tir~tplal:e, except for l~c;at'ing the
+                   ........' l~~~~ll.,b~,~~s ..... But the, asymrnet~rreal~y co~es' from t~e murk.ne~~o(,my
+                   ".' ·....expt~llatIon(Jr ltowthe. "P-->K"con.nectlon~.relate P-structures. to goals and
+                           ".
+                          "~#Ji~~~<~" A,t the end of the. paper are fe~ jncQ~plet~ suggestion.s about          a
+                             the·$em:aUers. .                                              .
+                                          ',,'   .
+
+
+
+
+            ,.'   ",,;."      ;"
+
+           ,";     :,,-
+
+"   \" ~                                  '. ."';~'                  : . ;: ':'
+                                                                            ,
+                                                                                  .'"
+  Mar~in 'Mtn~kY                          21                  K-Theory of Mem!?.!.l
+
+
+
+
+  Note 10: Crossbar Problem.      I, am not very much concerned about this
+  p:robl~Jl1ts siz~,
+                 because I enVision the minI! as employing a few thousand. p-
+  ne,ts;~ach with a few thousand. Agents. So the local crossbar problem,
+  whIch is the one' that 'concerns m~ most, 'involvfls orily thou~ands of lines,
+  notmilHons; , that is, K-lines must have access to that order of connections.
+  Asfot interconnecting all the P-nets, this must 'be the function of the
+  brain's white matter; we argue in [1] that one ]lped not suppose all P-nets
+  caRot need to communicate with each other.
+        ,                                   '
+
+
+
+    there eXist communication-hardware schemes more physically' efficient than
+    point; i6 point wiring. Since' the density of actual K":Une connections is
+ , stitely ,sp~rse in the space of aU possible such connecUonll, they could use
+   such schemes as those of Mooers [81 or Willshaw et at [9). To implement
+    these, onewo~ld'1tiakeavailable a large bundle of descending conductors ... -
+   caUthemM-lines. To simulate a K-Une, attach' the K-node to excite a
+   stJtall, .fixed, but randomly assigned, subset of M-lines. to connect it to
+  'an.other K;'",Qde, the latter must first construct the corresponding ,"logical
+   ,Midi., then "iogicai or" that into its excitation condition. lYsing to-line
+   subsets of a .100";Unebundle would suffice for very large K-pyramids. The
+   flnaLchapter of Fahlm.afi',s thesis [10] speculates on other radical crossbar
+   schemes.
+
+     Not~ll :tvJnston Learning.        Because I consi«ler Winston's [11] the most
+, , biiert#s,tit(g constnictive theory of abstraction, 1 will tty to re1ate it to the
+ ',,;present theory.'itmphasis links" can be identified with K-lines to members
+     ofd:oss,;,:exclusion groups. But "prevention pointers'" must enable specific 'P-
+     agentS.to disable higher level class-accepting agent; 1 do not see any easy
+   ':W3f ,to do that. CruCial to Winston's scheme is the d(·tection, and anaiysls of
+     pifferejJ.ces,To make our system able to do this, Ohe might wartt K-Une
+   'a,ttatih.rti.entto prefer p-agents whose activation status has recently changed;
+     th<m. perhaps by some "blinking" of inpu(contoxts, the networks could be
+ ,rit,3de fodeted and learn differences.         '
+
+ "Generally, in this essay, I have suppressed any ,discussJon' of sequential
+  adhTity.Of cOllt'se, a K-node could be made to activate a soqttcnce of other
+  K-:nodes.' But I considered stIch speculations to be obvious, and that they
+  tri~ht obstUre the shnplicity' of the principal ideas.    '
+                         Wniston's $cheme~hiphasizes differences hi "near miss" sit iia ti oris; in a real
+                         SitUation there must be away to protect the agents from dissolution by
+                         responding too actively to "far misses". Perhaps' a broader form of cross-
+                         exduslon could sepa:rate the different senses of a concept into families.
+                         When serious conflicts result from. a "far miss", this should disable the
+                       , cbnfrl:sedP-net so that a different version of the concept can' be formed .in
+                         atroth~'" P-net.
+
+                           N~t~,~tz:S~tl1ra.tioll,·hltfte present theory, ,o~e only addscontleetions. and
+                           neve-rr~lttov~s tliem. .~rhis might lead tb'trouble. "tloesa' persoJl have a way
+                           to ,i~edHltbr prune his 'Cqgnitive networks? Well, the present theory. like
+                           anytithetsimple psych,ologtcal theory, must proceed through stages -- just
+                         'as:does its subject matter. Perhaps theWitiston theory could be aJllendedso
+                           tl~~tonl'y imperative :polnters long survive. Pfirh,a'ps the croSs exClusion
+                           Jb.e(;hCl~(sm 'is adequate torerar lOW-level confusions to htghfJr level: agents.
+                           P~irl1ap,( when an area becomes muddled and u~relialJle. we replace it by
+                       .. a:n:other':'-perhaps using' a speCial revision 'mechanlsni,. Perhaps in this sense
+      '~                ····~~are lilt. ilke Jhe Immortal' people in Arthur Clarke's novel [t 2]. who from
+                        . 'tittle, to thne erase their . least welcome rt!colledions.
+
+
+                                             ,,',;       .
+
+
+
+
+                   "   :
+                                                                           '.,;
+
+
+
+
+                                                                                            .   ,
+
+
+
+
+      •
+          r'\ .
+          I"   '
+
+                                                                                    "
+                                                                                        "
+                                                                                        :;
+                                                                                                               -'j   :"
+
+
+
+
+                             ~          .            .
+                                 ..... ,.<    \              ....   "::,
+
+
+'If
+                          Marvin Minsky. . . . ____________--:2:::,;3:::--,.--.,.-_                                                  _~.::.:K:.._-T.:..::h:.:,.:{'~ry of Memor~
+
+
+
+
+                    '.   .. .             ~. ,             .... .       ...         ' , ' : .
+                                                                                                           REfERENCES                                                          .
+
+
+                         .'hiMi~~k.Y, M.~ "PlalnTalk,about Neurodevelopmental Epistemology'*, IJCAI,
+                                                          '1971. COJU1EmSed "e,rsion in Win,stonand Brown (eds.>, Artificial
+                                                      ·'In.telligence, vol. 1, MIT Press, 1979
+
+                            [i]~ .... and S. Papert,Artificiallntelligence, Univ. ' of Oregon                                                                                Pless, 1974
+                                   .                                                                                             '
+
+
+
+
+                            [3] MiIlsky, M., "A trCimework for ~epresenUng Knowledge'''tn Winston
+                                , ;(~d.) Psychologyo( Computer Vision, McOraw-iHll,1975     '
+
+                    , . '[41noYle, J., A Truth Maintenance System, M1T AI Memo 52t, 1919
+                          :[sl.Hl:!bb D.O., Organization of Behavior, Wiley, 1949
+                                                                                f
+
+
+
+                         '. t~f~~t'r, D~, hA Theory of 'Cerebellar cqrtei", J~ Physiology,vol, 202,
+                                                           pp431;.47Q , 1969. Also, IIATheory for Ce'rebr~l Neocortf.!X", Proc.:'
+                                                          ,~(jy,Soc. Lond., vol. ~7aB, ppt61-234, 1970
+
+                         'ftl Mountcastle, V., in The Mindful B~ain,F. SChmttt (ed.), MtT Press,
+                                                            1978·
+
+                                r~r'1\¢~ers,c.t., "Zatocodi~ ap.d DeveloJlments in Information Retrieval",
+                          ";>. ,A.SLIB proceedings, vol. 8, no. 1, pp3-Z2, Feb, 1956
+                                                            .       '   ,:y',                    .         .       ,   '              ',"             I
+
+
+
+
+.. , ,   ~   ~.,'        ',' [91:" W.hlshaVi.P.J.• BuneI1lan~ O.P~ and H.C;J.,ong.llef-Higgtns, :'Non-
+                            ::,       ':"".
+                                                           Hblbgraphfe Associative Memory,Nature,' \ToL ,222, pp960-962, 1969.
+
+                           tiblX~bi~an, 5., NETti a Systemfor RepreselltJng and {/sJngReaJ-WorM
+                                , "~:ii()wiedge, MIT Press, .1919                                                                      ' .
+                                ,<' :;', .';. ,'.:, '.'     : '! .:.~       .....    . '. .   . " ": . .    .: .   '    ,.   .              ".," '.       . .   :' ,"' .'.         .' , '
+                          '[11] Winston,P., "Learning StructurCll De:;;cripUons from~xamples"j in
+                          "."  .' Wlnstpn(E!d.), Psyc;hologyof CompriterV'ision, McGraw Hill, 1975
+
+                          , [l2JCtarke, A.C.~ the City-and the Stars; Sig'net,1957
+
+
+
+
+                                                                                                                                                                                            '   ...
+

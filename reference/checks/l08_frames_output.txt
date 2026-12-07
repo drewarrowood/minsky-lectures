@@ -1,0 +1,8 @@
+A. cube walk, 1000 views: face analyses without frames 1500; with shared terminals 4 (= the 4 faces, each once)
+B. 'most': premises both true in 38973 of 200,000 random triples; conclusion false in 12465 (32.0%)
+B. 'all': premises both true in 4708 of 200,000 random triples; conclusion false in 0 (0.0%)
+   hand example: A=[1, 2, 3], B=[2, 3, 4, 5, 6], C=[4, 5, 6, 7]: most A are B 2/3, most B are C 3/5, A&C = [] (no A is C)
+C. 'near' on 50 points: base pairs 148; unrestricted transitive closure 2500 = all 2500 pairs (everything near everything); five grades: 520 pairs, max distance 5
+D. p=0.02: full listing 20000 values; defaults+exceptions 1210 (6%); answering from defaults alone wrong on 2.0% of queries
+D. p=0.1: full listing 20000 values; defaults+exceptions 4306 (22%); answering from defaults alone wrong on 9.8% of queries
+D. p=0.3: full listing 20000 values; defaults+exceptions 12242 (61%); answering from defaults alone wrong on 29.6% of queries

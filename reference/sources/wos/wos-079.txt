@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/79
+Fetched: 2026-12-06 21:46 ET
+Title: Marvin Minsky - Scientist - Unexpected problems with language machines - Web of Stories
+
+But we ran into some strange unexpected problems. For example, in the... in that wonderful period starting in the 1960s we had a couple of programs that were really, seemed... that... we had a couple of programs that seemed quite promising as steps towards understanding language and making machines that could communicate with people about ordinary things. Of course it was easy to get computers to communicate about highly technical things, because in a sense, things that are highly technical and advanced are usually much simpler than the things that you encounter as an ordinary person in the ordinary world.

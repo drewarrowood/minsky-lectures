@@ -1,0 +1,8 @@
+A. parity, least order of masks needed: n=1: least order 1; n=2: least order 2; n=3: least order 3; n=4: least order 4; n=5: least order 5; n=6: least order 6; n=7: least order 7
+B. n=6 averaged solution: P(j)-theta for j=0..6 has signs -+-+-+- (6 sign changes); top coefficient c_6 = -64 (nonzero, so the size-6 mask is used)
+   same with masks of size <= 5 only: LP status 2 (infeasible)
+C. components: X00=2, X01=1, X10=1, X11=2 (1 = connected)
+   windows 9x9 (end separation 31 columns): 32 windows, identity fails in 0; LP over 42 window-local indicators: infeasible
+   windows 20x20 (end separation 31 columns): 21 windows, identity fails in 0; LP over 31 window-local indicators: infeasible
+   break it on purpose, windows 40 wide (see both ends): identity fails in 1 of 1; LP: FEASIBLE
+D. parity from n order-1 threshold units [|X|>=k], weights (-1)^(k+1), threshold 1/2, exhaustive n=1..12: True

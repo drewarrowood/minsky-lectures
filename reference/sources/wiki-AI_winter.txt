@@ -1,0 +1,240 @@
+{{short description|Period of reduced funding and interest in AI research}}
+{{More citations needed|date=August 2026}}
+{{Use dmy dates|date=May 2014}}
+{{Artificial intelligence|History}}
+In the [[history of artificial intelligence]] (AI), an '''AI winter''' is a period of reduced funding and interest in [[artificial intelligence|AI]] research.<ref name="W">[http://www.ainewsletter.com/newsletters/aix_0501.htm#w AI Expert Newsletter: W is for Winter] {{webarchive |url=https://web.archive.org/web/20131109201636/http://www.ainewsletter.com/newsletters/aix_0501.htm#w |date=9 November 2013 }}</ref> The field has experienced several [[hype cycle]]s, followed by disappointment and criticism, followed by funding cuts, followed by renewed interest years or even decades later.
+
+{{anchor|Appearance}}The term first appeared in 1984 as the topic of a panel discussion at the annual meeting of [[Association for the Advancement of Artificial Intelligence|AAAI]] (then called the "American Association of Artificial Intelligence").{{sfn|Crevier|1993|p=203}} [[Roger Schank]] and John McDermott—two leading AI researchers who experienced the "winter" of the 1970s—warned the business community that enthusiasm for AI had spiraled out of control in the 1980s and that disappointment could certainly follow<ref>{{Cite journal |last=McDermott |first=Drew |date=1985 |title=The Dark Ages of AI: A Panel Discussion at AAAI–84 |url=https://onlinelibrary.wiley.com/doi/ftr/10.1609/aimag.v6i3.494 |journal=AI Magazine |volume=6 |issue=3 |pages=122-134 |via=Wiley Science Direct}}</ref>. They described a chain reaction, similar to a "[[nuclear winter]]", that would begin with pessimism in the AI community, followed by pessimism in the press, followed by a severe cutback in funding, followed by the end of serious research.{{sfn|Crevier|1993|p=203}} Three years later, the billion-dollar AI industry began to collapse.
+
+There were two major "winters", which lasted approximately from 1974–1980 and 1987–2000,<ref>Different sources use different dates for the AI winter. Consider: (1) {{harvnb|Howe|1994}}: "Lighthill's [1973] report provoked a massive loss of confidence in AI by the academic establishment in the UK (and to a lesser extent in the US). It persisted for a decade ― the so-called '"AI Winter'", (2) {{harvnb|Russell|Norvig|2003|p=24}}: "Overall, the AI industry boomed from a few million dollars in 1980 to billions of dollars in 1988. Soon after that came a period called the 'AI Winter'"</ref> and several smaller episodes, including the following:
+
+* 1966: failure of [[machine translation]]
+* 1969: criticism of [[perceptrons]] (early, single-layer [[artificial neural networks]])
+* 1971–75: [[DARPA]]'s frustration with the [[speech recognition|Speech Understanding Research]] program at [[Carnegie Mellon University]]
+* 1973: large decrease in AI research in the United Kingdom in response to the [[Lighthill report]]
+* 1973–74: DARPA's cutbacks to academic AI research in general
+* 1987: collapse of the [[Lisp machine|LISP machine]] market
+* 1988: cancellation of new spending on AI by the [[Strategic Computing Initiative]]
+* 1990s: many [[expert system]]s were abandoned
+* 1990s: end of the [[fifth generation computer|Fifth Generation computer]] project's original goals
+
+Enthusiasm and optimism about AI has generally increased since its low point in the early 1990s. Beginning about 2012, interest in artificial intelligence (and especially the sub-field of [[machine learning]]) from the research and corporate communities led to a dramatic increase in funding and investment, leading to the current ({{as of|2026|lc=y}}) [[AI boom]].
+
+== Early episodes ==
+
+=== Machine translation and the ALPAC report of 1966 ===
+{{See also|History of machine translation}}
+[[Natural language processing]] (NLP) research has its roots in the early 1930s and began its existence with the work on machine translation (MT).<ref>{{cite web|title=The Era of Mechanical Translation and How It Crashed (History of LLMs #1)|website=Turing Post|date=16 June 2023|access-date=11 September 2023| url=https://www.turingpost.com/p/llmshistory1|last=Kuka|first=Valeriia|archive-url=https://web.archive.org/web/20230701070330/https://www.turingpost.com/p/llmshistory1|archive-date=1 July 2023|last2=Se|first2=Ksenia}}</ref> However, significant advancements and applications began to emerge after the publication of Warren Weaver's influential memorandum, ''Machine translation of languages: fourteen essays'' in 1949.<ref>{{cite book|author=Warren Weaver|editor1=William N. Locke|editor2=A. Donald Booth|title=Machine translation of languages: fourteen essays|year=1949|publisher=Technology Press of the Massachusetts Institute of Technology; John Wiley & Sons|url=https://repositorio.ul.pt/bitstream/10451/10945/2/ulfl155512_tm_2.pdf|location=Cambridge, MA; New York|isbn=9780262120029|pages=15–23|chapter=Translation|archive-url=https://web.archive.org/web/20240917221744/https://repositorio.ul.pt/bitstream/10451/10945/2/ulfl155512_tm_2.pdf|archive-date=17 September 2024|access-date=30 June 2023|url-status=dead}}</ref> The memorandum generated great excitement within the research community. In the following years, notable events unfolded: IBM embarked on the development of the first machine, MIT appointed its first full-time professor in machine translation, and several conferences dedicated to MT took place. The culmination came with the public demonstration of the Georgetown–IBM machine, which garnered widespread attention in respected newspapers in 1954.<ref name="story">{{cite web| title=The Story of AI Winters and What it Teaches Us Today (History of LLMs. Bonus) | website=Turing Post | date=30 June 2023 | url=https://www.turingpost.com/p/aiwinters | access-date=11 September 2023|archive-url=https://web.archive.org/web/20230712235951/https://www.turingpost.com/p/aiwinters|archive-date=12 July 2023|last=Kuka|first=Valerie}}</ref>
+
+Just like all AI booms that have been followed by desperate AI winters, the media tended to exaggerate the significance of these developments. Headlines about the [[Georgetown–IBM experiment]] proclaimed phrases like "The bilingual machine," "Robot brain translates Russian into King's English,"<ref>[https://aclanthology.org/www.mt-archive.info/ChemEngNews-1954.pdf Electronic brain translates Russian] ''Chemical and Engineering News''</ref> and "Polyglot brainchild."<ref>[https://aclanthology.org/www.mt-archive.info/ChemWeek-1954.pdf? Polyglot brainchild] aclanthology.org</ref> However, the actual demonstration involved the translation of a curated set of only 49 Russian sentences into English, with the machine's vocabulary limited to just 250 words.<ref name=story/> To put things into perspective, a 2006 study made by [[Paul Nation]] found that humans need a vocabulary of around 8,000 to 9,000-word families to comprehend written texts with 98% accuracy.<ref>{{cite journal | last=Nation | first=I. | title=How Large a Vocabulary is Needed For Reading and Listening? | journal=The Canadian Modern Language Review| volume=63 | issue=1 |year=2006| doi=10.3138/cmlr.63.1.59 | pages=59–82| url=https://figshare.com/articles/journal_contribution/12552221 }}</ref>
+
+During the [[Cold War]], the US government was particularly interested in the automatic, instant translation of Russian documents and scientific reports. The government aggressively supported efforts at machine translation starting in 1954. Another factor that propelled the field of mechanical translation was the interest shown by the Central Intelligence Agency (CIA). During that period, the CIA firmly believed in the importance of developing machine translation capabilities and supported such initiatives. They also recognized that this program had implications that extended beyond the interests of the CIA and the intelligence community.<ref name=story/> At the outset, the researchers were optimistic. [[Noam Chomsky]]'s new work in [[grammar]] was streamlining the translation process and there were "many predictions of imminent 'breakthroughs'".<ref name="H">John Hutchins 2005 [http://www.hutchinsweb.me.uk/Nutshell-2005.pdf The history of machine translation in a nutshell.] {{Webarchive|url=https://web.archive.org/web/20190713103044/http://www.hutchinsweb.me.uk/Nutshell-2005.pdf |date=13 July 2019 }}</ref>[[File:Computer-translation Briefing for Gerald Ford.jpg|thumb|Briefing for US Vice President [[Gerald Ford]] in 1973 on the [[Junction Grammar|junction-grammar]]-based computer translation model]]Researchers had underestimated the profound difficulty of [[word-sense disambiguation]]. In order to translate a sentence, a machine needed to have some idea what the sentence was about, otherwise it made mistakes. An apocryphal example is "the spirit is willing but the flesh is weak".<ref>Hutchins, John. (1995). [http://www.hutchinsweb.me.uk/MTNI-11-1995.pdf "The whisky was invisible", or Persistent myths of MT] {{Webarchive|url=https://web.archive.org/web/20200404042720/http://www.hutchinsweb.me.uk/MTNI-11-1995.pdf |date=4 April 2020 }}</ref> Translated back and forth with Russian, it became "the vodka is good but the meat is rotten."{{sfn|Russell|Norvig|2003|p=21}} Later researchers would call this the [[commonsense knowledge]] problem.{{Citation needed|date=August 2026}}
+
+By 1964, the [[United States National Research Council|National Research Council]] had become concerned about the lack of progress and formed the [[Automatic Language Processing Advisory Committee]] ([[ALPAC]]) to look into the problem. They concluded, in a famous 1966 report, that machine translation was more expensive, less accurate and slower than human translation. After spending some 20 million dollars, the NRC ended all support. Careers were destroyed and research ended.{{sfn|Crevier|1993|p=203}}<ref name="H"/> Machine translation shared the same path with NLP from the rule-based approaches through the statistical approaches up to the neural network approaches, which have in 2023 culminated in [[large language model]]s.{{Citation needed|date=August 2026}}
+
+=== Failure of single-layer neural networks in 1969 ===
+{{See also|Perceptrons (book){{!}}''Perceptrons'' (book)|Frank Rosenblatt}}
+
+Simple networks or circuits of connected units, including [[Walter Pitts]] and [[Warren McCulloch]]'s [[neural network]] for logic and [[Marvin Minsky]]'s [[Stochastic Neural Analog Reinforcement Calculator|SNARC]] system, failed to deliver the promised results and were abandoned in the late 1950s. Following the success of programs such as the [[Logic Theorist]] and the [[General Problem Solver]],<ref>{{harvnb|McCorduck|2004|pp=52–107}}</ref> algorithms for manipulating [[physical symbol system|symbols]] seemed more promising at the time. Logical reasoning was viewed as the essence of intelligence, either natural or artificial. 
+
+Interest in [[perceptron]]s, invented by [[Frank Rosenblatt]], was kept alive only by the sheer force of his personality.<ref>
+[[Pamela McCorduck]] quotes one colleague as saying, "He was a press agent's dream, a real medicine man." {{Harvard citation|McCorduck|2004|p=105}}
+</ref>
+He optimistically predicted that the perceptron "may eventually be able to learn, make decisions, and translate languages".<ref name="C102">
+{{harvnb|Crevier|1993|pp=102–5}}
+</ref> Mainstream research into perceptrons ended partially because the 1969 book ''[[Perceptrons (book)|Perceptrons]]'' by [[Marvin Minsky]] and [[Seymour Papert]] emphasized the limits of what perceptrons could do.{{sfn|Minsky|Papert|1969}} While it was already known that multilayered perceptrons are not subject to the criticism, nobody in the 1960s knew how to ''train'' a multilayered perceptron. [[Backpropagation]] was still years away.<ref>{{Cite book |last=Sejnowski |first=Terrence J. |title=The deep learning revolution |date=2018 |publisher=The MIT Press |isbn=978-0-262-03803-4 |location=Cambridge, Massachusetts London, England |pages=47}}</ref>
+
+Major funding for projects neural network approaches was difficult to find in the 1970s and early 1980s.<ref>
+{{harvnb|Crevier|1993|pp=102–105}}, {{harvnb|McCorduck|2004|pp=104–107}}, {{harvnb|Russell|Norvig|2003|p=22}}
+</ref> Important theoretical work continued despite the lack of funding. The "winter" of neural network approach came to an end in the middle 1980s, when the work of [[John Hopfield]], [[David Rumelhart]] and others revived large scale interest.<ref>{{harvnb|Crevier|1993|pp=214–6}} and {{harvnb|Russell|Norvig|2003|p=25}}</ref> Rosenblatt did not live to see this, however, as he died in a boating accident shortly after ''Perceptrons'' was published.<ref name="C102"/>
+
+== Setbacks of 1974 ==
+
+=== Lighthill report ===
+{{See also|Lighthill report}}
+
+In 1973, professor Sir [[James Lighthill]] was asked by the UK [[Parliament of the United Kingdom|Parliament]] to evaluate the state of AI research in the United Kingdom. His report, now called the Lighthill report, criticized the utter failure of AI to achieve its "grandiose objectives". He concluded that nothing being done in AI could not be done in other sciences. He specifically mentioned the problem of "[[combinatorial explosion]]" or "[[intractability (complexity)|intractability]]", which implied that many of AI's most successful algorithms would grind to a halt on real world problems and were only suitable for solving "toy" versions.<ref name=Lighthill>
+{{harvnb|Crevier|1993|p=117}}, {{harvnb|Russell|Norvig|2003|p=22}}, {{harvnb|Howe|1994}} and see also {{harvnb|Lighthill|1973}}
+</ref>
+
+The report was contested in a debate broadcast in the BBC "Controversy" series in 1973. The debate "The general purpose robot is a mirage" from the Royal Institution was Lighthill versus the team of [[Donald Michie]], [[John McCarthy (computer scientist)|John McCarthy]] and [[Richard Gregory]].<ref name="LHDBBCCONTDIR">{{cite web|title=BBC Controversy Lighthill debate 1973|url=http://media.aiai.ed.ac.uk/Video/Lighthill1973/|work=BBC "Controversy" debates series|publisher=ARTIFICIAL_INTELLIGENCE-APPLICATIONS¯INSTITUTE|access-date=13 August 2010|year=1973}}</ref> McCarthy later wrote that "the combinatorial explosion problem has been recognized in AI from the beginning".<ref>
+{{cite web | last=McCarthy | first=John | author-link= John McCarthy (computer scientist) | year=1993 | title=Review of the Lighthill Report | url=http://www-formal.stanford.edu/jmc/reviews/lighthill/lighthill.html | access-date=10 September 2008| archive-url= https://web.archive.org/web/20080930164952/http://www-formal.stanford.edu/jmc/reviews/lighthill/lighthill.html| archive-date= 30 September 2008 | url-status= live}}
+</ref> The report led to the complete dismantling of AI research in the UK.<ref name="Lighthill" /> AI research continued in only a few universities (Edinburgh, Essex and Sussex). Research would not revive on a large scale until 1983, when [[Alvey]] (a research project of the British Government) began to fund AI again from a war chest of £350 million in response to the Japanese Fifth Generation Project (see below). Alvey had a number of UK-only requirements which did not sit well internationally, especially with US partners, and lost Phase 2 funding.{{Citation needed|date=August 2026}}
+
+=== DARPA's early 1970s funding cuts ===
+During the 1960s, the [[Defense Advanced Research Projects Agency]] (then known as "ARPA", now known as "DARPA") provided millions of dollars for AI research with few strings attached. [[J. C. R. Licklider]], the founding director of DARPA's computing division, believed in "funding people, not projects"<ref>{{harvnb|Crevier|1993|p=65}}</ref> and he and several successors allowed AI's leaders (such as [[Marvin Minsky]], John McCarthy, [[Herbert A. Simon]] or [[Allen Newell]]) to spend it almost any way they liked.{{Citation needed|date=August 2026}}
+
+This attitude changed after the passage of [[Mansfield Amendment]] in 1969, which required DARPA to fund "mission-oriented direct research, rather than basic undirected research".<ref name=NRC70s>{{harvnb|NRC|1999|loc=under "Shift to Applied Research Increases Investment"}} (only the sections ''before'' 1980 apply to the current discussion).</ref> Pure undirected research of the kind that had gone on in the 1960s would no longer be funded by DARPA. Researchers now had to show that their work would soon produce some useful military technology. AI research proposals were held to a very high standard. The situation was not helped when the Lighthill report and DARPA's own study (the [[American Study Group]]) suggested that most AI research was unlikely to produce anything truly useful in the foreseeable future. DARPA's money was directed at specific projects with identifiable goals, such as autonomous tanks and battle management systems. By 1974, funding for AI projects was hard to find.<ref name=NRC70s/>
+
+AI researcher [[Hans Moravec]] blamed the crisis on the unrealistic predictions of his colleagues: "Many researchers were caught up in a web of increasing exaggeration. Their initial promises to DARPA had been much too optimistic. Of course, what they delivered stopped considerably short of that. But they felt they couldn't in their next proposal promise less than in the first one, so they promised more."<ref>{{harvnb|Crevier|1993|p=115}}</ref> The result, Moravec claims, is that some of the staff at DARPA had lost patience with AI research. "It was literally phrased at DARPA that 'some of these people were going to be taught a lesson {{bracket|by}} having their two-million-dollar-a-year contracts cut to almost nothing!'" Moravec told [[Daniel Crevier]].<ref name="C117">{{harvnb|Crevier|1993|p=117}}</ref> While the autonomous tank project was a failure, the battle management system (the [[Dynamic Analysis and Replanning Tool]]) proved to be enormously successful, saving billions in the first [[Gulf War]], repaying all of DARPAs investment in AI,<ref>{{harvnb|Russell|Norvig|2003|p=25}}</ref> and justifying DARPA's pragmatic policy.<ref>{{harvnb|NRC|1999}}</ref>
+
+=== SUR debacle ===
+As described in:<ref>{{cite book
+	| last1 = Engelmore
+	| first1 = Robert
+	| last2 = Morgan
+	| first2 = Tony
+	| date = 1988
+	| title = Blackboard Systems
+	| publisher = Addison-Wesley
+	| pages = 25
+	| isbn = 0-201-17431-6
+}}</ref>
+
+{{quote|In 1971, the Defense Advanced Research Projects Agency (DARPA) began an ambitious five-year experiment in speech understanding. The goals of the project were to provide recognition of utterances from a limited vocabulary in near-real time. Three organizations finally demonstrated systems at the conclusion of the project in 1976. These were Carnegie-Mellon University (CMU), who actually demonstrated two systems [HEARSAY-II and HARPY]; Bolt, Beranek and Newman (BBN); and System Development Corporation with Stanford Research Institute (SDC/SRI)}}
+{{quote|The system that came closest to satisfying the original project goals was the CMU HARPY system. The relatively high performance of the HARPY system was largely achieved through 'hard-wiring' information about possible utterances into the system's knowledge base. Although HARPY made some interesting contributions, its dependence on extensive pre-knowledge limited the applicability of the approach to other signal-understanding tasks.}}
+
+DARPA was deeply disappointed with researchers working on the Speech Understanding Research program at Carnegie Mellon University. DARPA had hoped for, and felt it had been promised, a system that could respond to voice commands from a pilot. The SUR team had developed a system which could recognize spoken English, but ''only if the words were spoken in a particular order''. DARPA felt it had been duped and, in 1974, they cancelled a three million dollar a year contract.<ref>
+{{harvnb|Crevier|1993|pp=115–116}} (on whom this account is based). Other views include {{harvnb|McCorduck|2004|pp=306–313}} and {{harvnb|NRC|1999}} under "Success in Speech Recognition".
+</ref> Many years later, several successful commercial [[speech recognition]] systems would use the technology developed by the Carnegie Mellon team (such as [[hidden Markov models]]) and the market for speech recognition systems would reach $4 billion by 2001.<ref>{{harvnb|NRC|1999}} under "Success in Speech Recognition".</ref> [[Raj Reddy|Reddy]] gives a review of progress in speech understanding at the end of the DARPA project in a 1976 article in ''Proceedings of the IEEE''.<ref>
+{{cite journal 
+|last1=Reddy
+|first1=Raj 
+|date=April 1976 
+|title=Speech recognition by machine: a review 
+|journal=Proceedings of the IEEE 
+|volume=64 
+|issue=4
+|pages=501–531 
+|doi=10.1109/PROC.1976.10158 
+}}</ref>
+
+=== Funding cuts of 1974 did not slow progress ===
+
+The funding cuts only affected the major laboratories and the largest research projects, and by 1975 these were a very tiny fraction of the people who were now working in the field. In the 70s, the number of AI researchers was growing rapidly and the field was spreading world wide. Historian Thomas Haigh argues that "there was no AI winter" because the number of researchers and the rate of discovery did not slow down, but was speeding up.<ref name=":Haigh23">{{cite web |title=There Was No 'First AI Winter' &#124; December 2023 &#124; Communications of the ACM |url=https://cacm.acm.org/magazines/2023/12/278152-there-was-no-first-ai-winter/fulltext |accessdate= |date=4 December 2023 |format=|archive-url=https://web.archive.org/web/20231204002202/https://cacm.acm.org/magazines/2023/12/278152-there-was-no-first-ai-winter/fulltext|archive-date=4 December 2023}}</ref> Using the membership count of ACM's [[SIGAI|SIGART]], the [[Special Interest Group]] on [[Artificial Intelligence]], as a proxy for interest in the subject, the author writes:<ref name=":Haigh23" /> {{Blockquote|text=(...) I located two data sources, neither of which supports the idea of a broadly based AI winter during the 1970s. One is membership of ACM's SIGART, the major venue for sharing news and research abstracts during the 1970s. When the Lighthill report was published in 1973 the fast-growing group had 1,241 members, approximately twice the level in 1969. The next five years are conventionally thought of as the darkest part of the first AI winter. Was the AI community shrinking? No! By mid-1978 SIGART membership had almost tripled, to 3,500. Not only was the group growing faster than ever, it was increasing proportionally faster than ACM as a whole which had begun to plateau (expanding by less than 50% over the entire period from 1969 to 1978). One in every 11 ACM members was in SIGART.}}
+
+== Setbacks of the late 1980s and early 1990s ==
+
+=== Collapse of the LISP machine market ===
+In the 1980s, a form of AI program called an "[[expert system]]" was adopted by corporations around the world. The first commercial expert system was [[XCON]], developed at [[Carnegie Mellon]] for [[Digital Equipment Corporation]], and it was an enormous success: it was estimated to have saved the company 40 million dollars over just six years of operation. Corporations around the world began to develop and deploy expert systems and by 1985 they were spending over a billion dollars on AI, most of it to in-house AI departments. An industry grew up to support them, including software companies like [[Teknowledge]] and [[IntelliCorp (software)|Intellicorp (KEE)]], and hardware companies like [[Symbolics]] and [[Lisp Machines Inc.|LISP Machines Inc.]] who built specialized computers, called [[Lisp machines|LISP machines]], that were optimized to process the programming language [[Lisp programming language|LISP]], the preferred language for AI research in the USA.<ref>{{harvnb|Newquist|1994|pp=189–201}}</ref><ref>{{harvnb|Crevier|1993|pp=161–2, 197–203}}</ref>
+
+In 1987, three years after Minsky and Schank's [[#Appearance|prediction]], the market for specialized LISP-based AI hardware collapsed. Workstations by companies like [[Sun Microsystems]] offered a powerful alternative to LISP machines and companies like Lucid offered a LISP environment for this new class of workstations. The performance of these general workstations became an increasingly difficult challenge for LISP Machines. Companies like [[Lucid Inc.|Lucid]] and [[Franz Lisp|Franz LISP]] offered increasingly powerful versions of LISP that were portable to all UNIX systems. For example, benchmarks were published showing workstations maintaining a performance advantage over LISP machines.<ref name="LISP Performance">{{cite web|last=Brooks|first=Rodney|title=Design of an Optimizing, Dynamically Retargetable Compiler for Common LISP|url=http://www.dreamsongs.com/Files/cp.pdf|publisher=Lucid, Inc.|archive-url=https://web.archive.org/web/20130820181633/http://www.dreamsongs.com/Files/cp.pdf|archive-date=20 August 2013}}</ref> Later desktop computers built by [[Apple Computer|Apple]] and [[IBM]] would also offer a simpler and more popular architecture to run LISP applications on. By 1987, some of them had become as powerful as the more expensive LISP machines. The desktop computers had rule-based engines such as [[CLIPS]] available.<ref name="HendlerEditorial">[https://www.computer.org/csdl/magazine/ex/2008/02/mex2008020002/13rRUyeCkdP Avoiding another AI Winter], James Hendler, IEEE Intelligent Systems (March/April 2008 (Vol. 23, No. 2) pp. 2–4</ref> These alternatives left consumers with no reason to buy an expensive machine specialized for running LISP. An entire industry worth half a billion dollars was replaced in a single year.<ref>{{harvnb|Crevier|1993|pp=209–210}}</ref>
+
+By the early 1990s, most commercial LISP companies had failed, including Symbolics, LISP Machines Inc., Lucid Inc., etc. Other companies, like [[Texas Instruments]] and [[Xerox]], abandoned the field. A small number of customer companies (that is, companies using systems written in LISP and developed on LISP machine platforms) continued to maintain systems. In some cases, this maintenance involved the assumption of the resulting support work.<ref name=":0">{{cite book | title =The Brain Makers: Genius, Ego, And Greed In The Quest For Machines That Think | year = 1994 |location= New York|publisher= Macmillan/SAMS | isbn=978-0-9885937-1-8 }}</ref>
+
+=== Slowdown in deployment of expert systems ===
+By the early 1990s, the earliest successful expert systems, such as XCON, proved too expensive to maintain. They were difficult to update, they could not learn, they were "brittle" (i.e., they could make grotesque mistakes when given unusual inputs), and they fell prey to problems (such as the [[qualification problem]]) that had been identified years earlier in research in [[nonmonotonic logic]]. Expert systems proved useful, but only in a few special contexts.<ref>{{harvnb|Newquist|1994|p=296}}</ref><ref>{{harvnb|Crevier|1993|pp=204–208}}</ref> Another problem dealt with the computational hardness of [[Truth maintenance system|truth maintenance]] efforts for general knowledge. KEE used an assumption-based approach supporting multiple-world scenarios that was difficult to understand and apply.{{Citation needed|date=August 2026}}
+
+The few remaining expert system shell companies were eventually forced to downsize and search for new markets and software paradigms, like [[case-based reasoning]] or universal [[database]] access. The maturation of Common Lisp saved many systems such as [[ICAD (software)|ICAD]] which found application in [[knowledge-based engineering]]. Other systems, such as Intellicorp's KEE, moved from LISP to a C++ (variant) on the PC and helped establish [[object-oriented technology]] (including providing major support for the development of [[Unified Modeling Language|UML]] (see [[UML Partners]]).{{Citation needed|date=August 2026}}
+
+=== End of the Fifth Generation project ===
+{{See also|Fifth Generation Computer Systems}}
+
+In 1981, the [[Ministry of International Trade and Industry|Japanese Ministry of International Trade and Industry]] set aside $850 million for the [[Fifth generation computer|Fifth Generation computer]] project. Their objectives were to write programs and build machines that could carry on conversations, translate languages, interpret pictures, and reason like human beings. By 1991, the impressive list of goals penned in 1981 had not been met. According to [[HP Newquist]] in ''The Brain Makers'', "On June 1, 1992, The Fifth Generation Project ended not with a successful roar, but with a whimper."<ref name=":0" /> As with other AI projects, expectations had run much higher than what was actually possible.<ref>{{harvnb|Newquist|1994|pp=431–434}}</ref><ref>{{harvnb|Crevier|1993|pp=211–212}}</ref>
+
+=== Strategic Computing Initiative cutbacks ===
+{{See also|Strategic Computing Initiative}}
+
+In 1983, in response to the fifth generation project, DARPA again began to fund AI research through the Strategic Computing Initiative. As originally proposed the project would begin with practical, achievable goals, which even included artificial general intelligence as long-term objective. The program was under the direction of the [[Information Processing Technology Office]] (IPTO) and was also directed at [[supercomputing]] and [[microelectronics]]. By 1985 it had spent $100 million and 92 projects were underway at 60 institutions, half in industry, half in universities and government labs. AI research was well-funded by the SCI.<ref>{{harvnb|McCorduck|2004|pp=426–429}}</ref>
+
+Jack Schwarz, who ascended to the leadership of IPTO in 1987, dismissed expert systems as "clever programming" and cut funding to AI "deeply and brutally", "eviscerating" SCI. Schwarz felt that DARPA should focus its funding only on those technologies which showed the most promise, in his words, DARPA should "surf", rather than "dog paddle", and he felt strongly AI was ''not'' "the next wave". Insiders in the program cited problems in communication, organization and integration. A few projects survived the funding cuts, including pilot's assistant and an autonomous land vehicle (which were never delivered) and the DART battle management system, which (as noted above) was successful.<ref name="McCorduck2003430">{{harvnb|McCorduck|2004|pp=430–431}}</ref>
+
+== AI winter of the 1990s and early 2000s ==
+
+A survey of reports from the early 2000s suggests that AI's reputation was still poor:
+
+* Alex Castro, quoted in ''The Economist'', 7 June 2007: "[Investors] were put off by the term 'voice recognition' which, like 'artificial intelligence', is associated with systems that have all too often failed to live up to their promises."<ref>Alex Castro in [http://www.economist.com/science/tq/displaystory.cfm?story_id=9249338 Are you talking to me?] The Economist Technology Quarterly (7 June 2007) {{webarchive |url=https://web.archive.org/web/20080613213820/http://www.economist.com/science/tq/displaystory.cfm?story_id=9249338 |date=13 June 2008 }}</ref>
+* Patty Tascarella in ''[[Pittsburgh Business Times]]'', 2006: "Some believe the word 'robotics' actually carries a stigma that hurts a company's chances at funding."<ref>[http://www.bizjournals.com/pittsburgh/stories/2006/08/14/focus3.html?b=1155528000%5E1329573 Robotics firms find fundraising struggle, with venture capital shy]. By Patty Tascarella. Pittsburgh Business Times (11 August 2006) {{webarchive |url=https://web.archive.org/web/20140326224305/http://www.bizjournals.com/pittsburgh/stories/2006/08/14/focus3.html?b=1155528000%5E1329573 |date=26 March 2014 }}</ref>
+* [[John Markoff]] in the ''New York Times'', 2005: "At its low point, some computer scientists and software engineers avoided the term artificial intelligence for fear of being viewed as wild-eyed dreamers."<ref name="Markoff">{{cite news |first=John |last=Markoff |title=Behind Artificial Intelligence, a Squadron of Bright Real People |url=https://www.nytimes.com/2005/10/14/technology/14artificial.html?ei=5070&en=11ab55edb7cead5e&ex=1185940800&adxnnl=1&adxnnlx=1185805173-o7WsfW7qaP0x5/NUs1cQCQ |work=The New York Times |date=14 October 2005 |access-date=30 July 2007 }}</ref>
+
+Many researchers in AI in the mid-2000s [[Euphemism#Evolution|deliberately called their work by other names]], such as [[informatics (academic field)|informatics]], machine learning, analytics, [[knowledge-based systems]], [[BRMS|business rules management]], [[cognitive systems]], intelligent systems, [[intelligent agents]] or [[computational intelligence]], to indicate that their work emphasized particular tools or was directed at a particular sub-problem. Although this may have been partly because they considered their field to be fundamentally different from AI, it is also true that the new names helped to procure funding by avoiding the stigma of false promises attached to the name "artificial intelligence".<ref name="Markoff"/><ref>{{harvnb|Newquist|1994|p=423}}</ref>
+
+In the late 1990s and early 21st century, AI technology became widely used as elements of larger systems,<ref>{{harvnb|NRC|1999}} under "Artificial Intelligence in the 90s"</ref>{{sfn|Kurzweil|2005|p=264}} but the field was rarely credited for these successes. In 2006, [[Nick Bostrom]] explained that "a lot of cutting edge AI has filtered into general applications, often without being called AI because once something becomes useful enough and common enough it's not labeled AI anymore."<ref>[http://www.cnn.com/2006/TECH/science/07/24/ai.bostrom/ AI set to exceed human brain power] CNN.com (26 July 2006) {{webarchive |url=https://web.archive.org/web/20061103005608/http://www.cnn.com/2006/TECH/science/07/24/ai.bostrom/ |date=3 November 2006 }}</ref> [[Rodney Brooks]] stated around the same time that "there's this stupid myth out there that AI has failed, but AI is around you every second of the day."{{sfn|Kurzweil|2005|p=263}}
+
+== 2020s AI spring ==
+{{Main|AI boom}}
+AI has reached the highest levels of interest and funding in its history in the 2020s by every possible measure, including publications,{{sfnp|UNESCO|2021}} patent applications,<ref>{{Cite web |title=Intellectual Property and Frontier Technologies |url=https://www.wipo.int/about-ip/en/frontier_technologies/ |website=WIPO |access-date=30 March 2022 |archive-date=2 April 2022 |archive-url=https://web.archive.org/web/20220402064804/https://www.wipo.int/about-ip/en/frontier_technologies/ |url-status=live }}</ref> total investment ($50 billion in 2022, a predicted $364 billion in 2025 by large tech companies, as of August 2025),<ref>{{Cite web |last=Bratton |first=Laura |date=August 1, 2025 |title=Big Tech's AI investments set to spike to $364 billion in 2025 as bubble fears ease |url=https://finance.yahoo.com/news/big-techs-ai-investments-set-to-spike-to-364-billion-in-2025-as-bubble-fears-ease-143203885.html |website=Yahoo Finance}}</ref>{{sfnp|DiFeliciantonio|2023}} and job openings (800,000 U.S. job openings in 2022).{{sfnp|Goswami|2023}} The successes of the 2020s "AI spring" or "AI boom" are advances in language translation (in particular, [[Google Translate]]), image recognition (spurred by the [[ImageNet]] training database) as commercialized by [[Google Images|Google Image Search]], and in game-playing systems such as [[AlphaZero]] (chess champion) and [[AlphaGo]] (go champion), and [[Watson (computer)|Watson]] ([[Jeopardy]] champion). A turning point was in 2012 when [[AlexNet]] (a [[deep learning]] network) won the [[ImageNet Large Scale Visual Recognition Challenge]] with half as many errors as the second place winner.{{sfn|Christian|2020|p=24}} The late 2022 release of [[OpenAI]]'s AI chatbot [[ChatGPT]], which as of January 2023 has over 100 million users,<ref>{{Cite news |last=Milmo |first=Dan |date=2023-02-02 |title=ChatGPT reaches 100 million users two months after launch |language=en-GB |work=The Guardian |url=https://www.theguardian.com/technology/2023/feb/02/chatgpt-100-million-users-open-ai-fastest-growing-app |access-date=2023-10-30 |issn=0261-3077}}</ref> has reinvigorated the discussion about artificial intelligence and its effects on the world.<ref>{{cite web | url=https://www.zdnet.com/article/what-is-chatgpt-and-why-does-it-matter-heres-everything-you-need-to-know/ | title=What is ChatGPT and why does it matter? Here's what you need to know | website=[[ZDNet]] |date=November 13, 2024|last=Ortiz|first=Sabrina|archive-url=https://web.archive.org/web/20250129202701/https://www.zdnet.com/web/20250129202701/https://www.zdnet.com/article/what-is-chatgpt-how-the-worlds-most-popular-ai-chatbot-can-benefit-you/|archive-date=January 29, 2025}}</ref><ref>{{cite web | url=https://abcnews.com/Technology/openai-ceo-sam-altman-ai-reshape-society-acknowledges/story?id=97897122 | title=OpenAI CEO Sam Altman says AI will reshape society, acknowledges risks: 'A little bit scared of this' | website=[[ABC News (United States)|ABC News]] |date=March 16, 2023|last=Ordonez|first=Victor|archive-url=https://web.archive.org/web/20260306134619/https://abcnews.com/Technology/openai-ceo-sam-altman-ai-reshape-society-acknowledges/story?id=97897122|archive-date=March 6, 2026|last2=Dunn|first2=Taylor|last3=Noll| url-status=live |first3=Eric}}</ref>
+
+== See also ==
+* [[AI effect]]
+* [[History of artificial intelligence]]
+* [[History of artificial neural networks]]
+* [[Software crisis]]
+
+== Notes ==
+{{Reflist|30em}}
+
+== References ==
+<!-- TO BE ALPHABETIZED --> 
+* {{Cite book 
+|last=Christian |first=Brian | author-link = Brian Christian
+|title=[[The Alignment Problem]]: Machine learning and human values 
+|publisher=W. W. Norton & Company 
+|year=2020 
+|isbn=978-0-393-86833-3 |oclc=1233266753 
+}}
+* {{cite book
+|ref={{harvid|UNESCO|2021}}
+|title=UNESCO Science Report: the Race Against Time for Smarter Development.
+|date=2021
+|publisher=UNESCO
+|location=Paris
+|isbn=978-92-3-100450-6
+|url=https://unesdoc.unesco.org/ark:/48223/pf0000377433/PDF/377433eng.pdf.multi
+|access-date=18 September 2021
+|archive-date=18 June 2022
+|archive-url=https://web.archive.org/web/20220618233752/https://unesdoc.unesco.org/ark:/48223/pf0000377433/PDF/377433eng.pdf.multi
+|url-status=live
+}}
+* {{cite news |last1=DiFeliciantonio |first1=Chase |title=AI has already changed the world. This report shows how |work=San Francisco Chronicle |date=3 April 2023 |access-date=19 June 2023 |url=https://www.sfchronicle.com/tech/article/ai-artificial-intelligence-report-stanford-17869558.php |archive-date=19 June 2023 |archive-url=https://web.archive.org/web/20230619015309/https://www.sfchronicle.com/tech/article/ai-artificial-intelligence-report-stanford-17869558.php |url-status=live }}
+* {{cite news |last1=Goswami |first1=Rohan |title=Here's where the A.I. jobs are |work=CNBC |date=5 April 2023 |language=en |url=https://www.cnbc.com/2023/04/05/ai-jobs-see-the-state-by-state-data-from-a-stanford-study.html |access-date=19 June 2023 |archive-date=19 June 2023 |archive-url=https://web.archive.org/web/20230619015309/https://www.cnbc.com/2023/04/05/ai-jobs-see-the-state-by-state-data-from-a-stanford-study.html |url-status=live }}
+* {{Crevier 1993}}
+* {{cite web
+| last = Howe | first = J.
+| title = Artificial Intelligence at Edinburgh University : a Perspective
+| date = November 1994
+| url=http://www.dai.ed.ac.uk/AI_at_Edinburgh_perspective.html
+| access-date=30 August 2007
+| archive-url= https://web.archive.org/web/20070817012000/http://www.dai.ed.ac.uk/AI_at_Edinburgh_perspective.html| archive-date= 17 August 2007 | url-status= live}}
+* {{Cite book |last=Kurzweil |first=Ray |title=The Singularity is Near |title-link=The Singularity is Near |publisher=Viking Press |year=2005 |isbn=978-0-670-03384-3 |author-link=Ray Kurzweil}}
+* {{cite book
+| last = Lighthill | first = Professor Sir James
+| author-link=James Lighthill
+| year = 1973
+| contribution= Artificial Intelligence: A General Survey
+| title = Artificial Intelligence: a paper symposium
+| publisher = Science Research Council
+}}
+
+* {{Cite book |last1=Minsky |first1=Marvin |title=Perceptrons: an introduction to computational geometry |title-link=Perceptrons (book) |last2=Papert |first2=Seymour |publisher=The MIT Press |year=1969 |isbn=0-262-13043-2 |location= |author-link=Marvin Minsky |author-link2=Seymour Papert}}
+* {{McCorduck 2004}}
+* {{cite book
+ |last        = NRC
+ |author-link = United States National Research Council
+ |year        = 1999
+ |chapter     = Developments in Artificial Intelligence
+ |chapter-url = http://www.nap.edu/readingroom/books/far/ch9.html
+ |title       = Funding a Revolution: Government Support for Computing Research
+ |publisher   = National Academy Press
+ |access-date  = 30 August 2007
+ |url-status     = bot: unknown
+ |archive-url  = https://web.archive.org/web/20080112001018/http://www.nap.edu/readingroom/books/far/ch9.html
+ |archive-date = 12 January 2008
+ |df          = dmy-all
+}}
+* {{cite book|last=Newquist|first=HP|author-link=HP Newquist|year=1994|title=The Brain Makers: Genius, Ego, and Greed In The Search For Machines That Think|isbn=978-0-9885937-1-8|publisher=Macmillan/SAMS}}
+* {{Russell Norvig 2003}}
+
+== Further reading ==
+* [[James Gleick|Gleick, James]], "The Fate of Free Will" (review of [[Kevin J. Mitchell]], ''Free Agents: How Evolution Gave Us Free Will'', Princeton University Press, 2023, 333 pp.), ''[[The New York Review of Books]]'', vol. LXXI, no. 1 (18 January 2024), pp. 27–28, 30. "[[Agency (philosophy)|Agency]] is what distinguishes us from machines. For biological creatures, [[reason]] and [[motivation|purpose]] come from acting in the world and experiencing the consequences. Artificial intelligences – disembodied, strangers to blood, sweat, and tears – have no occasion for that." (p. 30.) 
+* [[Gary Marcus|Marcus, Gary]], "Am I Human?: Researchers need new ways to distinguish artificial intelligence from the natural kind", ''[[Scientific American]]'', vol. 316, no. 3 (March 2017), pp.&nbsp;58–63. ''Multiple'' tests of [[artificial intelligence|artificial-intelligence]] efficacy are needed because, "just as there is no single test of [[Athletics (physical culture)|athletic]] prowess, there cannot be one ultimate test of [[intelligence]]." One such test, a "Construction Challenge", would test perception and physical action—"two important elements of intelligent behavior that were entirely absent from the original [[Turing test]]." Another proposal has been to give machines the same standardized tests of science and other disciplines that schoolchildren take. A so far insuperable stumbling block to artificial intelligence is an incapacity for reliable [[disambiguation]]. "[V]irtually every sentence [that people generate] is [[ambiguity|ambiguous]], often in multiple ways." A prominent example is known as the "pronoun disambiguation problem": a machine has no way of determining to whom or what a [[pronoun]] in a sentence—such as "he", "she" or "it"—refers.
+* {{cite web| title=What should we learn from past AI forecasts? |author=Luke Muehlhauser |publisher=Open Philanthropy Project |date=September 2016 |url=http://www.openphilanthropy.org/focus/global-catastrophic-risks/potential-risks-advanced-artificial-intelligence/what-should-we-learn-past-ai-forecasts }}
+* Gursoy F and Kakadiaris IA (2023) [[doi:10.3389/fdata.2023.1206139|Artificial intelligence research strategy of the United States: critical assessment and policy recommendations]]. ''Front. Big Data'' 6:1206139. doi: 10.3389/fdata.2023.1206139: Global trends in AI research and development are being largely influenced by the US. Such trends are very important for the field's future, especially in terms of allocating funds to avoid a second AI Winter, advance the betterment of society, and guarantee society's safe transition to the new sociotechnical paradigm. This paper examines, through a critical lens, the official AI R&D strategies of the US government in light of this urgent issue. It makes six suggestions to enhance AI research strategies in the US as well as globally.
+* Roivainen, Eka, "AI's IQ: [[ChatGPT]] aced a [standard intelligence] test but showed that [[intelligence]] cannot be measured by [[IQ]] alone", ''[[Scientific American]]'', vol. 329, no. 1 (July/August 2023), p.&nbsp;7. "Despite its high IQ, [[ChatGPT]] fails at tasks that require real humanlike reasoning or an understanding of the physical and social world.... ChatGPT seemed unable to reason logically and tried to rely on its vast database of... facts derived from online texts."
+
+== External links ==
+* [https://www.computerworld.com/article/2569567/spring-comes-to-ai-winter.html ComputerWorld article (February 2005)]
+* [https://web.archive.org/web/20131109201636/http://www.ainewsletter.com/newsletters/aix_0501.htm#w AI Expert Newsletter (January 2005)]
+* [http://dspace.mit.edu/handle/1721.1/80558 "If It Works, It's Not AI: A Commercial Look at Artificial Intelligence startups"]
+* ''[https://www.dreamsongs.com/Files/PatternsOfSoftware.pdf Patterns of Software]''- a collection of essays by [[Richard P. Gabriel]], including several autobiographical essays
+* [http://www-formal.stanford.edu/jmc/reviews/lighthill/lighthill.html Review of "Artificial Intelligence: A General Survey"] by John McCarthy
+* [https://www.aiai.ed.ac.uk/project/freddy/ Other Freddy II Robot Resources] Includes a link to the 90&nbsp;minute 1973 "''Controversy''" debate from the Royal Academy of Lighthill vs. Michie, McCarthy and Gregory in response to Lighthill's report to the British government.
+
+{{Artificial intelligence navbox}}
+
+{{DEFAULTSORT:Ai Winter}}
+[[Category:Economic bubbles]]
+[[Category:History of artificial intelligence]]
+[[Category:Lisp (programming language)]]
+[[Category:History of software]]
+[[Category:Problems in artificial intelligence]]

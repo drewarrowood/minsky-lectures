@@ -1,0 +1,7 @@
+URL: https://www.webofstories.com/play/marvin.minsky/28
+Fetched: 2026-12-06 21:45 ET
+Title: Marvin Minsky - Scientist - My first encounter with a computer - Web of Stories
+
+Actually, I first encountered computers in their most primitive form by hanging around the computation centre – I don’t remember what it was called, it may have been called the computation centre – at Harvard. There was a professor, Howard Aiken, who had developed a relay computer called the Mark I, and it was followed by another one called the Mark II. This was a very large machine entirely made of relays, which are magnetically controlled switches, and this could add numbers and multiply them with all sorts of little clicking switching and so forth. It didn’t have any… to programme it, you took a huge board with wires that you could plug in and connect this to that and this to that, and so forth, so a computer programme then was a board weighing about 50lbs with a few hundred wires plugged into various jacks, and it amounted to what might be the equivalent of 20 or 30 instructions on a modern computer.
+
+So I didn’t think much of that, and it could compute about five or 10 operations per second, which also wasn’t very impressive, so that was a world that I sort of observed, in fact I went to Aiken’s lectures and talked to the people there, and thought, well, maybe someday this will be fast enough to simulate the kind of things we’re talking about.

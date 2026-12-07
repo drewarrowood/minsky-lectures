@@ -1,0 +1,11 @@
+A. climber, E = smooth (bits matched): solved 20/20 within 200,000 evaluations; median evaluations 82
+A. climber, E = mesa, 5-bit blocks: solved 20/20 within 200,000 evaluations; median evaluations 1427
+A. climber, E = mesa, 10-bit blocks: solved 20/20 within 200,000 evaluations; median evaluations 13269
+A. climber, E = mesa, 15-bit blocks: solved 14/20 within 200,000 evaluations; median evaluations 125893
+A. climber, E = smooth, strict climber (no sideways moves): solved 20/20 within 200,000 evaluations; median evaluations 82
+A. climber, E = mesa 5-bit, strict climber (no sideways moves): solved 0/20 within 200,000 evaluations; median evaluations None
+B. 10 branches, 20 steps: 10**20 = 1.0e+20; with 4 subgoals -> 5 segments x 10**4 = 5.0e+04; ratio 2.0e+15; Steps' remark: even 10**6 failed plans leave a factor of 2e+09
+B. b=4, L=10: blind mean trials 417,186 (worst 1,048,576); islands every 2: mean 40 (worst 80)
+B. b=4, L=10: blind mean trials 417,186 (worst 1,048,576); islands every 5: mean 1,031 (worst 2,048)
+B. b=10, L=6: blind mean trials 340,673 (worst 1,000,000); islands every 2: mean 115 (worst 300)
+B. b=10, L=6: blind mean trials 340,673 (worst 1,000,000); islands every 3: mean 814 (worst 2,000)

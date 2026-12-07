@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/123
+Fetched: 2026-12-06 21:47 ET
+Title: Marvin Minsky - Scientist - Why we should publish failures in AI research - Web of Stories
+
+One problem with my field is that people publish experiments where the machine does succeed in learn… apparently learning something – maybe really learning, perhaps – but they don’t publish failures when they say: 'Well, we tried to get this machine to distinguish between cats and dogs and we had 4,000 pictures and it didn’t do much better than chance.' We never see papers published, or hardly ever. And so, there’s something a little bit wrong. In physics, you win a Nobel Prize if you can show that some old theory isn’t quite right. In artificial intelligence, you might lose the company that’s paying for your research if you publish a failure. And so that’s another reason why we need more institutions that are not based on quick payoffs.

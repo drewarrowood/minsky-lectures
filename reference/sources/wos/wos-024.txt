@@ -1,0 +1,5 @@
+URL: https://www.webofstories.com/play/marvin.minsky/24
+Fetched: 2026-12-06 21:45 ET
+Title: Marvin Minsky - Scientist - My PhD thesis on learning machines - Web of Stories
+
+I worked out a lot of theories about how to make a machine that tries to solve problems by generating hypotheses, and then testing them to see if they make correct... correct predictions and so forth, and this big thesis is maybe 300 or 400 pages. It first introduces a lot of ideas about how neurons could do this kind of logical reasoning, and then some shorter chapters, but more futuristic, about how to make networks that look at a number of streams of data and then try to predict what will happen next, and so forth. So I don’t even remember clearly exactly what’s in this big PhD thesis, but my impression is that because it’s never been published, and I have a copy and there’s a copy at Princeton and maybe a third copy somewhere else, no-one’s ever really looked at it and followed up any of the ideas.

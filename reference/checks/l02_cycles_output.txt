@@ -1,0 +1,23 @@
+s=2 pulses, n=10 cells, rho=0.3: |eigenvalues| top three 1.0000 0.4151 0.4151
+   spread of deviations at laps 0,2,4,...,12: 3.31e-01 6.74e-02 1.24e-02 2.58e-03 5.10e-04 9.73e-05 1.80e-05
+s=2 pulses, n=10 cells, rho=0.7: |eigenvalues| top three 1.0000 0.8394 0.8394
+   spread of deviations at laps 0,2,4,...,12: 1.71e-01 8.40e-02 4.57e-02 1.46e-02 1.01e-02 1.77e-02 1.05e-02
+s=3 pulses, n=12 cells, rho=0.3: |eigenvalues| top three 1.0000 0.4531 0.4531
+   spread of deviations at laps 0,2,4,...,12: 2.70e+00 9.14e-02 1.20e-02 1.46e-03 7.76e-04 8.11e-05 1.78e-05
+s=3 pulses, n=12 cells, rho=0.7: |eigenvalues| top three 1.0000 0.8374 0.8374
+   spread of deviations at laps 0,2,4,...,12: 1.94e+00 6.43e-02 3.53e-02 1.20e-02 9.10e-03 9.36e-03 1.39e-03
+s=5 pulses, n=17 cells, rho=0.3: |eigenvalues| top three 1.0000 0.5731 0.5731
+   spread of deviations at laps 0,2,4,...,12: 2.50e+00 2.25e-01 1.25e-01 1.17e-02 1.33e-02 2.58e-03 1.05e-03
+s=5 pulses, n=17 cells, rho=0.7: |eigenvalues| top three 1.0000 0.8661 0.8661
+   spread of deviations at laps 0,2,4,...,12: 2.61e+00 9.06e-02 1.65e-02 7.47e-02 2.42e-02 4.12e-02 2.78e-03
+Break it on purpose:
+s=3, n=12, rho=0.0: |eigenvalues| top three 1.0000 1.0000 1.0000
+   spread at laps 0,2,...,12: 1.63e+00 1.63e+00 1.63e+00 1.63e+00 1.63e+00 1.63e+00 1.63e+00
+s=3, n=12, rho=1.5: |eigenvalues| top three 15.4676 11.7900 11.7900
+   spread at laps 0,2,...,12: 2.30e-01 2.17e+02 6.83e+04 9.85e+06 2.08e+09 6.38e+11 1.55e+14
+p. 5-18 arithmetic (N = p*s + q*(s+1)):
+   every N in [s^2-1, s^3) representable for s=2..30: True
+   smallest threshold that works (largest gap + 1) equals s^2 - s for all s=2..30: True
+Part E: N=10, /F/={2,3}: gap cycles up to rotation: [(2, 2, 2, 2, 2), (2, 2, 3, 3), (2, 3, 2, 3)]
+   count = 3. The dissertation's two, as typed: (J10,J2,J4,J7) gaps (2, 2, 3, 3), (Jn=J10,J2,J5,J8) gaps (2, 3, 3, 2)
+   same necklace up to rotation? True

@@ -1,0 +1,11 @@
+URL: https://www.webofstories.com/play/marvin.minsky/36
+Fetched: 2026-12-06 21:45 ET
+Title: Marvin Minsky - Scientist - Problems with new theories of psychology - Web of Stories
+
+My main interest was making… making a new modern theory of psychology, but it switched from neural networks and theories of how the nervous system worked to… to higher level theories of what are the nature of goals and how do you… what is knowledge and how does it help to solve problems, and what kind of search processes are better than others, and what does one have to know to… what about meta-knowledge? What do you have to know about problem solving in general to solve problems in particular?
+
+So there was an interesting step, because the first year I was a junior Fellow, I was still interested in the nervous system, and one of the problems was that you couldn’t buy a diagram of how the neurons were connected or how they worked. And the reason for that was if you take a little piece of brain, like a cubic millimeter, then that’s room for maybe 100 neurons side by side in each dimension, so 100³ is a million. Well, it’s not that bad, but there’s something like 100 billion neurons in the nervous system, and there’s no diagram showing what 1000 neurons do, that didn’t happen till many years later with that worm that Sydney Brenner examined: Caenorhabditis… what’s…?
+
+[Q] C. elegans is it?
+
+C. elegans, and it has about 300 neurons, and they painfully mapped out where they all went.

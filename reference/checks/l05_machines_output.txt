@@ -1,0 +1,6 @@
+A. 2-tag example from 'baa': halt after 5 steps, final word Hcccccca; trace baa acca caccbaH ccbaHcc baHcccc Hcccccca
+B. De Mol 2-tag system reproduces the modified Collatz sequence for n = 1..40: True
+C. Post (00,1101), all 32766 words of length 1..14, cap 10^5 steps: {'halt': 11250, 'cycle': 21516, 'undecided': 0}; longest run: start 00000010010010 -> halt after 420 steps
+D. two-counter program (39 instructions, INC/DEC on X,Y only) computes c := a+b on 2^a 3^b 5^c for a,b in 0..4: True
+   steps for (a,b) = (0,0), (1,1), (2,2), (3,3), (4,4): 9, 380, 9584, 235118, 5777252
+F. deliberately broken program (remainder-restore INC skipped at instruction 1): 25/25 cases now wrong -- the verification catches it

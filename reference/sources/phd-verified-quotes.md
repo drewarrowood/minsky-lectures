@@ -1,0 +1,37 @@
+# Princeton dissertation (1953–54): passages verified against the page images
+
+Source: https://people.csail.mit.edu/brooks/idocs/Marvin_Minsky_PhD_Princeton_1953_1954.pdf (UMI film copy, Publication No. 9438; 304 PDF pages). Fetched 2026-12-06 21:41 ET. The scan carries the notice "Reproduced with permission of the copyright owner. Further reproduction prohibited without permission." So the PDF stays on the box (git-ignored) and only short quotations are used. OCR by tesseract (phd-ocr/), then each quotation below was compared by eye with the page image rendered at 100 dpi. PDF page numbers, not typed page numbers.
+
+- PDF p. 4 (image): "Recommended for Acceptance by the Department of Mathematics December 1953". (The text layer misreads the year as "1 9 5 5"; the image reads 1953, matching seed S18.)
+- PDF p. 5 (OCR + image): table of contents: Chapter 1 Introduction; 2 Finite Automatic Networks; 3 Probabilistic Aspects of Neurology; 4 Reinforcement Systems; 5 Cycles in Random Nets; 6 A Reinforcement Theory for Cycles and Some Applications; Bibliography.
+- PDF p. 8 (image): The purpose of this paper is to develop a new approach to the "brain-model" problem.
+- PDF p. 8 (image): Is it possible to describe a system capable of behavior of humanoid complexity, yet simple enough in its physical structure that it can be understood?
+- PDF p. 10 (image): There is no evidence of anything like the critically orderly connections of a modern computer.
+- PDF p. 11 (OCR, wording checked against image): Thus we have a sort of "trial and error" process.
+- PDF p. 12 (image): There is no evident limit to the degree of complexity of behavior that may be acquired by such a system.
+  ("such a" is a handwritten insertion on the typescript.)
+- PDF p. 12 (image): they are capable of "considering" alternative actions, making an estimate of the consequences of each alternative
+
+## Added 2026-12-06 (late evening ET): acknowledgments and Chapter 5, read from page images (tesseract OCR in phd-ocr/p-163..p-215 as a finding aid)
+
+- PDF p. 16 (image, 220 dpi): Acknowledgment.
+  - "I am gratefully indebted to Dr. G.A.Miller for his encouragement and counsel from the time this work was first considered, and to Dr. A.W. Tucker for his encouragement, criticism, and for his deft removal of obstacles."
+  - "Much of the material in this work stems from extended discussions and arguments with Drs. John McCarthy, John Nash, John von Neumann, Claude E. Shannon, John Tukey, and David L. Yarmush."
+  - "I wish to further acknowledge the friendship and tireless assistance of Dean S. Edmonds, without whose aid and advice the SNARC could not have been constructed. And I owe much to Drs. E.B. Newman and G.A.Miller for making that project possible."
+  - "It goes without saying that none of the above can be held in any way responsible for the innumerable weaknesses of this work; in particular, I must take full responsibility for the biological statements and conjectures."
+  - "This work was supported in part by the Logistic Research Project, Department of Mathematics, Princeton University, sponsored by the Office of Naval Research."
+  (Typewriter spacing after commas normalised; the typescript has no space after most commas.)
+- PDF p. 167 (OCR checked against text layer): Chapter 5 opens: "In this theory, the "functional elements" of the net will be "circuits"; i.e., subnets which contain a closed "cycle" of junctions, and thus are capable of maintaining sustained activity after cessation of outside stimulation."
+- PDF p. 175 (image), typed p. 5-9: "(The diagram was obtained with the use of a coin and a table of random numbers, and is based on the values p = 0.5, F = 0.95.)"
+- PDF p. 180 (image), typed p. 5-14: "Definition: A pattern P of activity in a net is said to be "F-stable" or "F-active" if it is such that until the occurrence of an F-failure in the pattern, each cell of the pattern is in the /F/ phase at each time of stimulation."
+- PDF p. 183 (OCR), typed p. 5-17: "If /F/ contains a single integer k, then a cycle can be F-active if and only if N/k = x, with x an integer, and there are x equally spaced pulses in the cycle of length N."
+- PDF p. 184 (image), typed p. 5-18: "Theorem: If /F/ contains more than one integer, say s and s+1, then for all N ≥ s²-1 there is at least one F-stable state." Proof by writing N in the s-ary number system.
+- PDF p. 187 (OCR), typed p. 5-21: "(It must be mentioned once more that there is no direct evidence for any particular synaptic properties within the brain; all is inference from the periphery, or the motor cells.)" and "it would seem that there would be a tendency toward equidistant spacing."
+- PDF p. 188 (image), typed p. 5-22: "Hence any information stored in the form of the spacing of k pulses would seem to undergo degradation, and only the number k would be available for long-term storage of information." Delay law (2): t(a,j+1) − t(a,j) = K − ρ(t(a,j) − t(a+1,j+1)), with 0 < ρ < 1. "this notation represents a corresponding process occurring in a helical covering space, but may be regarded as pure formalism."
+- PDF p. 189 (image), typed p. 5-23: "5/4.2.3 Theorem If 0 < ρ < 1, then the pulses of the cycle approach a constant velocity and an equal spacing. This limiting figure is independent of the initial conditions, except for phase. The deviations from this equilibrium are, in an appropriate metric, exponentially damped."
+- PDF p. 190–192 (OCR), typed pp. 5-24 to 5-26: proof by "formal solutions" in exponentials; p. 5-26: "I wish to add the conjecture that essentially the same result will hold when s(d) is a function which has slope between and bounded away from 1 and zero."
+- PDF p. 183 (image), typed p. 5-17: "For example, let N = 10, and let /F/ contain 2 and 3. Then (J10,J2,J4,J7) and (Jn,J2,J5,J8) are distinct F-active patterns. Except for rotation, these are the only such." (Subscripts flattened. The first subscript is a handwritten overwrite, read as 10 at 300 dpi; there is a handwritten 'J' with an unclear subscript in the right margin. As typed, the two patterns have gaps 2,2,3,3 and 2,3,3,2, which are rotations of each other. Checked in reference/checks/l02_cycles.py: up to rotation there are three gap cycles, 2+2+2+2+2, 2+2+3+3 and 2+3+2+3.)
+- PDF p. 192 (image) confirms the 5/4.2.4 conjecture wording above, and items i–iv: "i. rotates at the rate of 1/D cells per time unit, ii. has synaptic delay = D iii. has equally spaced pulses (because of the an/s term) iv. and whose absolute phase is determined by a constant C, which is the only parameter of the pattern which depends on the initial conditions."
+- PDF p. 167 (image, 100 dpi), typed Ch. 5 p. 1: "None of these operators have a form which can be realized, in a natural way, by a biologically plausible neural-analog network." and "The reinforcement theory itself will be presented in chapter 6."
+- PDF p. 175 (image), typed p. 5-9: "If F is very close to unity, this will be an event special enough to deserve a name."
+- PDF p. 186 (image), typed p. 5-20: "it has probability 1 of leaving any bounded region." "If this variation of the synaptic delay is appreciable, then F-stability suffers; an apparently F-stable pattern may drift into a non-F-stable one without any F-failure having occurred." "It is known, (Fulton p. 140 ff.) that synaptic delay is appreciably greater (at least for spinal motoneurons) when stimulation is earlier in the recovery cycle."
