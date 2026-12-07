@@ -1,0 +1,20 @@
+A. persistence, self-excitation 1.6: unit 2 forced on for 5 steps, then released; after 60 steps [0.0, 0.0, 1.0, 0.0, 0.0]
+A. persistence, self-excitation 0.4: unit 2 forced on for 5 steps, then released; after 60 steps [0.0, 0.0, 0.0, 0.0, 0.0]
+A. reset, inhibition 1.0: unit 0 on and persisting; force unit 2 for 5 steps; after 60 steps [0.0, 0.0, 1.0, 0.0, 0.0]
+A. reset, inhibition 0.0: unit 0 on and persisting; force unit 2 for 5 steps; after 60 steps [1.0, 0.0, 1.0, 0.0, 0.0]
+A. drop-out: units 1 and 2 driven equally (0.8), strong inhibition: [0.0, 0.75, 0.75, 0.0, 0.0]
+A. unequal drive (0.9 vs 0.8): [0.0, 1.0, 0.0, 0.0, 0.0]
+A. equal drive, unit 2 starts 0.001 ahead: [0.0, 0.0, 1.0, 0.0, 0.0]
+A. so plain cross-exclusion never 'drops out': it picks a winner or hangs at a symmetric half-state; the memo's drop-out needs an extra conflict detector that silences the group
+B. 'reach higher' K-node accumulating ['box']: kept {'material': 'cardboard', 'legs': '0', 'top': 'flat', 'rigid': 'yes', 'height': 'knee', 'use': 'storage'}; dropped []
+B. 'reach higher' K-node accumulating ['box', 'chair']: kept {'top': 'flat', 'rigid': 'yes', 'height': 'knee'}; dropped ['material', 'legs', 'use']
+B. 'reach higher' K-node accumulating ['box', 'chair', 'table']: kept {'top': 'flat', 'rigid': 'yes'}; dropped ['material', 'legs', 'height', 'use']
+B. superposition (no cancellation) of all three: {'material': ['cardboard', 'wood'], 'legs': ['0', '4'], 'top': ['flat'], 'rigid': ['yes'], 'height': ['knee', 'waist'], 'use': ['eating', 'sitting', 'storage']}
+B. metal crate matches the abstraction: True; a cushion (rigid=no, top=curved) matches: False
+C. 1000 memories: K-lines to P-agents 539957 connections; K-recursion 8650 (1.6%); mean P-agents per late memory 831
+C. recursive expansion reproduces the direct P-set by construction (same union); cost is depth of expansion, not wiring
+D. M=   50: Willshaw net 256x256, matrix load 0.05, mean wrong bits per recall 0.00; localist K-nodes (256 available) store it exactly: True
+D. M=  200: Willshaw net 256x256, matrix load 0.18, mean wrong bits per recall 0.00; localist K-nodes (256 available) store it exactly: True
+D. M=  500: Willshaw net 256x256, matrix load 0.39, mean wrong bits per recall 0.26; localist K-nodes (256 available) store it exactly: False
+D. M= 1000: Willshaw net 256x256, matrix load 0.63, mean wrong bits per recall 6.92; localist K-nodes (256 available) store it exactly: False
+D. M= 2000: Willshaw net 256x256, matrix load 0.86, mean wrong bits per recall 76.50; localist K-nodes (256 available) store it exactly: False

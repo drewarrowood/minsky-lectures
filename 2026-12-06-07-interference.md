@@ -4,7 +4,7 @@
 
 **What this lecture establishes.** This is the lecture where I'm on trial, so I'll start with the charge, in the strongest form I know: *Minsky and Papert used theorems about a toy machine to discredit a research programme they disliked, and set neural networks back fifteen years.* That has three parts: what the theorems say, what we intended, and what happened. I'll keep them in the three categories the seed gave me. (a) is theorem. (b) is my judgment. (c) is reception, what the field and its funders did, and every sentence in (c) is DISPUTED unless I say otherwise.
 
-The theorem-first entry tonight is a measurement on Rosenblatt's own architecture, done by tonight's check, `l07_rosenblatt.py`.
+The theorem-first entry tonight is a measurement on Rosenblatt's own architecture, done by tonight's check, `reference/checks/lisp/l07_rosenblatt.lisp`, a Lisp port of `l07_rosenblatt.py`.
 
 *Claim 1.* The class is Rosenblatt's three-layer S-A-R machine with *fixed* random association units, each a threshold of s randomly chosen retina points, with only the A-to-R weights adjustable. That's the book's family 4, "random perceptrons", which the Introduction calls "the form most extensively studied by Rosenblatt’s group". The predicate is parity on six points. The bound: if the fan-in s is less than 6, no number of A-units suffices; with fan-in 6, 128 random units always suffice in my trials. (a) The first half is a consequence of the parity theorem of Lecture VI, since an A-unit that sees s points is a partial predicate of order s; the check confirms it in 240 random draws. The second half is a measurement, compiled.
 
@@ -91,13 +91,72 @@ D. connectedness, 4x4, 11506 of 65536 figures connected; test-set majority basel
    back-propagation, 64 hidden units, 8,000 training figures: train 1.000 test 0.977
 ```
 
-(a) All compiled, with fixed seeds. Let me read them in order, and say what each touches, which is the Feynman likeness's rule 22.
+That's the Lisp's output, and it's the Python's too: every line is the same.
+
+(a) All compiled, with fixed seeds. Let me read them in order, and say what each touches, which is the Feynman likeness's rule 22. And this time I'll put the machines on the board as I go, because tonight of all nights you should be able to see exactly what I built.
+
+Here's one of Rosenblatt's association units, as I've modelled it:
+
+```lisp
+(defun random-a-unit (s)
+  (let* ((points (np-choice-noreplace *rng* *n* s))
+         (weights (loop repeat s collect (if (zerop (np-integers *rng* 0 2)) -1 1)))
+         (threshold (+ (np-integers *rng* (- s) (1+ s)) 1/2)))
+    (list points weights threshold)))
+(defun fires-p (unit x)
+  (destructuring-bind (points weights threshold) unit
+    (> (loop for p in points for w in weights sum (* w (nth p x))) threshold)))
+```
+
+A unit is a list of three things: which `s` of the six retina points it's wired to, chosen at random without repeats; a random weight of +1 or −1 on each wire; and a random threshold, a whole number between −s and s plus a half, so that it's never exactly met. `fires-p` adds up the weighted points and compares. Once made, the unit never changes. That's the crucial thing about family 4: the random wiring is fixed, and only the weights from the units to the response are learned. So the question *can this machine compute parity?* is a linear-programming question about the A-units' outputs, and it goes to the same solver as in Lecture VI.
 
 **A** touches the book's theorem applied to Rosenblatt's family 4. With association units that each see 2 or 4 of the 6 points, *no* number of them, up to 256, lets the output unit compute parity, in any of 240 random draws. That's not luck: an A-unit that sees 4 points is a partial predicate of order 4, and parity on 6 points needs order 6. The theorem says it can't happen, and it doesn't. With A-units that see all 6 points, and enough of them, it always can. (b) So the order theorems aren't about a toy that nobody built. They're exactly about the machine with fixed random first-layer units, which was the form Rosenblatt's group studied most. That's the half of the charge that I think fails.
 
+**B** is Rosenblatt's own learning rule, and I'll write it out whole, because it's short and because it's his:
+
+```lisp
+(loop for f in features for target in targets
+      do (let* ((fb (append f '(1)))
+                (fired (> (reduce #'+ (mapcar #'* fb w)) 0)))
+           (unless (eq fired target)
+             (setf w (mapcar (lambda (wi fi) (+ wi (if target fi (- fi)))) w fb))
+             (incf errors))))
+```
+
+Add a constant input of 1 for the threshold. If the unit fired when it shouldn't have, subtract the input from the weights; if it didn't fire when it should have, add it. Do nothing when it's right. At the end of each pass, the program remembers the weight vector, and if it ever sees the same one again after a pass with mistakes, it knows the rule is going round in a circle.
+
+The Lean file `reference/checks/lean/l07_rosenblatt.lean` has the same rule and the same two runs, and decides them:
+
+```lean
+def epoch (data : List (List Int × Bool)) (w : List Int) : List Int × Nat :=
+  data.foldl (fun (w, e) (f, t) =>
+    let s := (List.zipWith (· * ·) f w).sum
+    if (decide (s > 0)) != t then (List.zipWith (fun a b => a + (if t then b else -b)) w f, e + 1)
+    else (w, e)) (w, 0)
+...
+theorem rule_on_xor : run xorRaw = .cycle 3 ∧ run xorMask = .converged 8 := by
+  decide
+```
+
+That's a *decision* by the kernel, on these two cases: the raw rule cycles at epoch 3, and with the mask x₁x₂ it converges at epoch 8, the same as the Lisp and the Python. And the reason it must cycle is a theorem in the same file, the one I showed you in Lecture 0, `xor_not_order_one`, **proved**: no order-1 perceptron computes exclusive or, so there's no solution for the rule to converge to.
+
 **B** touches the convergence theorem's fine print. The elementary perceptron rule on XOR with the two raw inputs cycles: after three passes the weights come back to where they were and will go round forever. Add one order-2 mask and it converges in eight. The convergence theorem was always conditional on a solution existing, and the Introduction's complaint that citing it is "vacuous" was about the size of the bound; but this little case shows the condition itself, the existence of a solution, is the whole question.
 
+**C** is the machine after Rosenblatt's, and here the Lisp has to do some real arithmetic. A network of tanh units, a sigmoid output, and the Adam rule for the steps, a later refinement of the step rule that keeps running averages of each gradient and of its square. Here's the update for one array of weights, from `reference/checks/lisp/networks.lisp`:
+
+```lisp
+(dotimes (i (length p))
+  (let ((gi (aref g i)))
+    (setf (aref m i) (+ (* 0.9d0 (aref m i)) (* 0.1d0 gi))
+          (aref v i) (+ (* 0.999d0 (aref v i)) (* 0.001d0 gi gi)))
+    (decf (aref p i) (/ (* lr (/ (aref m i) c1)) (+ (sqrt (/ (aref v i) c2)) 1d-8)))))
+```
+
+`g` is the gradient, which back-propagation computes by running the error backwards through the layers; `m` and `v` are the two running averages; `c1` and `c2` correct them for starting at zero. Each weight moves by the averaged gradient divided by its typical size, which is what makes the method insensitive to scale. The arrays are declared as double-float arrays, and the inner loops are compiled for speed, because this is arithmetic, and Lisp will do arithmetic fast if you tell it what kind of numbers it has. There's no Lean version of C or D; a trained network is a measurement, and it stays compiled.
+
 **C** touches nothing in our book. It's a two-layer network whose hidden units are adjustable and see all the inputs, trained by back-propagation of errors, the 1980s method. It learns parity on up to 8 points from most random starts. That's a different class of machine, and the parity theorem doesn't apply to it. (b) That's the half of the charge that I think *succeeds*, in a qualified form, and the next section is about why.
+
+**D** needs least squares for the order-1 and order-2 perceptrons, and Lisp hasn't got a library for that either, so the program forms the normal equations and solves them by Cholesky's method, sixteen weights plus one for order 1 and a hundred and thirty-seven for order 2. That's the method a 1960s programmer would have used, and for features that aren't nearly dependent it gives the same answer as the library's more careful method.
 
 **D** touches connectedness, the book's central character, on a retina small enough to enumerate. The book's machines of low order do poorly: 85 and 90.5 percent on unseen figures, against 82.7 for always guessing *disconnected*. The back-propagation network, trained on 8,000 figures, gets 97.7 percent of the other unseen ones right. (b) That's a lot better and it's not perfect. And it's a 4 × 4 retina, where the longest possible path is short; the Feynman likeness's rule 23 says a finite check doesn't see infinity, and connectedness on large retinas is exactly where the theorems say difficulty grows. I don't know from this check how the network's accuracy would scale with the retina, and I'm not going to guess.
 
@@ -248,7 +307,7 @@ That's a split verdict, and I think it's the true one. It's also the verdict I'd
 
 ## This lecture fails if
 
-- `l07_rosenblatt.py` doesn't reproduce its saved output, run with single-threaded numerical libraries as its header says;
+- `lisp/l07_rosenblatt.lisp` doesn't reproduce its saved output, or `l07_rosenblatt.py` doesn't, run with single-threaded numerical libraries as its header says;
 - any fixed-random-unit draw with fan-in below 6 represents parity on 6 points (that would contradict the order theorem, and the check);
 - I've said the book proves anything about multi-layer networks with adaptive hidden units;
 - I've asserted as settled that the book caused, or didn't cause, the decline of neural-net funding;
@@ -266,5 +325,5 @@ That's a split verdict, and I think it's the true one. It's also the verdict I'd
 - M. Olazaran, *Social Studies of Science* 26 (1996): abstract and endnotes only, `/workspace/minsky-seed/sources/S14-...md`.
 - Wikipedia: "Perceptrons (book)" (`/workspace/minsky-likeness/reading/txt/wiki-perceptrons-book.txt`) and "AI winter" (`reference/sources/wiki-AI_winter.txt`).
 - Web of Stories, segments 120–123, `reference/sources/wos/`.
-- Check: `reference/checks/l07_rosenblatt.py`, output `l07_rosenblatt_output.txt`.
+- Check: `reference/checks/lisp/l07_rosenblatt.lisp` (with `linear-programs.lisp`, `networks.lisp` and `random-streams.lisp`), output `l07_rosenblatt_lisp_output.txt`; the Python original `reference/checks/l07_rosenblatt.py`, output `l07_rosenblatt_output.txt`; Lean `reference/checks/lean/l07_rosenblatt.lean` (`rule_on_xor` by `decide`; `xor_not_order_one` proved).
 - **Not read, wanted (NEEDS_BROWSER):** Olazaran 1996 body (SAGE, doi 10.1177/030631296026003005) and Olazaran 1993 (Advances in Computers 37); Papert's 1988 *Daedalus* article (JSTOR 20025140); Block 1970 (Information and Control 17); Rosenblatt 1958 PDF; the 1988 Prologue and Epilogue.

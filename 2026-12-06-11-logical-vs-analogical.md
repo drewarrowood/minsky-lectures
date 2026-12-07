@@ -73,6 +73,29 @@ A. S(1) vs S(3): shared terms (Jaccard) 0.00; terms 4 vs 4; truth tables differ 
 A. note: each form is 'at least n true' (n=1,2,3); 'exactly n true' would be a different function, e.g. exactly-1 differs from S(1) on 11 inputs
 ```
 
+The check is `reference/checks/lisp/l11_neat_scruffy.lisp`, ported from `reference/checks/l11_neat_scruffy.py`, and the two print the same lines. Part A is the place where Lisp is most at home, because the formulas are lists:
+
+```lisp
+(defun form (n) (combinations '(a b c d) n))
+(defun truth (n) (mapcar (lambda (bits) (>= (reduce #'+ bits) n)) (cartesian '(0 1) 4)))
+```
+
+`(form 2)` is the list of all pairs of the four letters, `((A B) (A C) (A D) (B C) (B D) (C D))`, which is the six terms of the second formula: A and B, or A and C, or so on. `(truth 2)` is its truth table: for each of the sixteen settings of the four letters, is the number that are on at least 2? So the two representations are side by side in two lines. Comparing terms is `intersection` on the lists of terms; comparing truth tables is counting the places where the two lists differ. The symbolic form and the symmetric form are just two different `defun`s for the same function, and that's the paper's point, made in code.
+
+Lean decides the same four counts, in `reference/checks/lean/l11_neat_scruffy.lean`:
+
+```lean
+def count (x : List Bool) : Nat := (x.filter id).length
+def S (n : Nat) (x : List Bool) : Bool := decide (n ≤ count x)
+def exactly (n : Nat) (x : List Bool) : Bool := count x == n
+
+theorem differences :
+    differOn (S 1) (S 2) = 4 ∧ differOn (S 2) (S 3) = 6 ∧ differOn (S 1) (S 3) = 10 ∧
+    differOn (exactly 1) (S 1) = 11 := by decide
+```
+
+A *decision*, by `decide`, on all sixteen inputs: the kernel checked every one. Notice that Lean's `S` is the symmetric form, *at least n of the inputs are on*, and that it's one line. The disjunctive forms don't appear in it at all, because nobody writing a proof would choose them.
+
 (a) Compiled. By shared terms the three are as far apart as possible: no two share a single term. By truth table they're graded, with S(2) between the others. By the symmetric index they're neighbours on a line. So the paper's point holds exactly: the surface of a representation can make neighbours look unrelated, and a better representation makes the neighbourhood visible.
 
 (b) And the check's fourth line is the paper's small slip. "n of S's arguments have truth-value T" is *exactly n*; the formulas are *at least n*. It doesn't hurt the argument, because the threshold functions are just as symmetric as the exact-count ones. But it's the kind of slip an essay about the dangers of informal representation shouldn't make, and it's on the record.
@@ -109,7 +132,19 @@ Now the passage the seed asks me to handle with care, because it's my own 1990 q
 
 And the qualification: "This is not to say that distributed representations and parallel processing are always incompatible. When we simultaneously activate two distributed representations in the same network, they will be forced to interact. In favorable circumstances, those interactions can lead to useful parallel computations, such as the satisfaction of simultaneous constraints. But that will not happen in general".
 
-**Check B** puts both sides of the paradox on the same budget.
+**Check B** puts both sides of the paradox on the same budget. Here's the shared code, which is the side the paradox is about:
+
+```lisp
+(dolist (it items)
+  (dotimes (j *units*) (incf (aref sum j) (* (aref *dict* it j) (noise)))))
+(let* ((scores (loop for i below *items* collect (cons (dot-row i sum 0 *units*) i)))
+       (sorted (sort scores #'> :key #'car)))
+  ...)
+```
+
+Each item in the dictionary is a random pattern of +1s and −1s over the 512 units. To hold k items at once, add their patterns into one array, `sum`, each with its own 20 percent of flipped signs. To read them out, score every dictionary item by how well it lines up with the sum, a dot product, and take the k best. The partitioned code does the same thing in its own slice of units for each item, one item per slice, so the items never meet.
+
+I'll mention one thing I found while porting this, because it's the kind of thing a port is for. The scores are whole numbers, and whole numbers tie. When two items tie for the k-th place, which one the Python took depended on the order its library's sort happened to leave them in, and my Lisp sort could have chosen differently. I counted: 435 of the 2,100 trials had a tie exactly at the cut. The table came out the same in both languages to the last digit, so whatever the ties did, they didn't change a count; but they could have, and if they had, neither language would have been wrong. A tie is a place where the experiment hasn't said anything, and it's worth knowing where those are.
 
 ```text
 B. N=512 units, dictionary of 1000 random items; k items must be held and read out at once (300 trials each)
@@ -142,6 +177,26 @@ C. max depth  64: 2-bit counter 0.500; 4-bit counter 0.672; 8-bit counter 1.000;
 C. two bracket types, depth 16, half the strings with one closer's type swapped: unbounded counter 0.500; stack 1.000
 ```
 
+The two recognisers, in Lisp, are the stack and the capped counter:
+
+```lisp
+(defun valid-stack (s)
+  (let ((stack '()))
+    (loop for ch across s
+          do (cond ((char= ch #\() (push ch stack))
+                   ((null stack) (return-from valid-stack nil))
+                   (t (pop stack))))
+    (null stack)))
+(defun valid-capped (s bits)
+  (let ((cap (1- (expt 2 bits))) (d 0))
+    (loop for ch across s
+          do (if (char= ch #\() (setf d (min (1+ d) cap))
+                 (if (= d 0) (return-from valid-capped nil) (decf d))))
+    (= d 0)))
+```
+
+Lisp's own list is the stack: `push` on an opening bracket, `pop` on a closing one, fail if there's nothing to pop, and succeed if the stack is empty at the end. The capped counter does the same thing with a number instead of a list, and the `min` is the cap: a unit with b bits can't count past 2^b − 1, so it just stays there. Every Lisp programmer is reading this check in a language whose reader *is* a bracket-matcher, which is a joke I'm not going to resist.
+
 (a) Compiled, on top of a theorem. The theorem: properly nested brackets of unbounded depth can't be recognised by any finite-state machine; that's the standard pumping argument, paraphrased. The check splits the paper's claim into two.
 
 With one kind of bracket, all you need to track is depth, and a single number does it. A unit that holds a count with b bits of precision is exact up to depth 2^b − 1 and then saturates; the 4-bit counter is perfect to depth 8, at 0.940 at depth 16, and down to 0.672 at depth 64. The 8-bit counter is perfect throughout. So for this case, *homogeneous networks must remain incapable of recursion* is false as stated: one homogeneous unit with enough precision suffices. The limit is precision, not homogeneity.
@@ -173,6 +228,20 @@ D. 8-input net, 16 hidden units, trained on 'at least 2 on': accuracy 1.000 on a
 D. linear probe on the hidden layer recovers the count: R^2 = 0.937; rounded probe exact on 0.852 of inputs
 D. first-layer weights per hidden unit: mean |std/mean| = 4.32 (0 would mean every input weighted equally, i.e. S(n) visible on the surface)
 ```
+
+The network is the same kind as in Lecture VII, plain gradient descent this time, from `networks.lisp`; and the probe is least squares from the sixteen hidden activities, plus a constant, to the count, solved by the normal equations and Cholesky's method. The training loop is the whole of the learning:
+
+```lisp
+(dotimes (ep 4000)
+  (hidden-layer x nf n w1 b1 h hid)
+  (output-layer hid nf h w2 b2 z)
+  (dotimes (i nf) (setf (aref dz i) (/ (- (sigmoid (aref z i)) (aref y i)) nf)))
+  (backward x nf n hid h w2 dz g1 gb1 g2)
+  (dotimes (i (* n h)) (decf (aref w1 i) (* lr (aref g1 i))))
+  ...)
+```
+
+Forward through the hidden layer and the output, the error at the output, backward to get the gradients, and a step down each gradient. Four thousand times. The R², 0.937, and the rounded-probe figure, 0.852, came out the same in Lisp as in Python to three decimals, though the Lisp adds up its sums in a different order from the Python's numerical library, so the trained weights are probably not the same to the last bit. That's a small piece of evidence that the result is about the network and not about the arithmetic. There's no Lean version of B, C's runs, or D; they're measurements.
 
 (a) Compiled. I trained a small network on S(2) over eight inputs, the symmetric function from Check A, so we know exactly what the right representation is: the count of active inputs. The network learns the function perfectly. Its first-layer weights don't show the symmetry: in each hidden unit, the weights on the eight inputs vary by several times their mean, so you couldn't read *it's counting* off the coefficients. But a linear probe on the hidden layer recovers the count with R² of 0.937, and its rounded output is exactly right on 85 percent of inputs.
 
@@ -246,7 +315,7 @@ The Wittgenstein likeness would notice that the paper's title is three oppositio
 ## Sources
 
 - M. Minsky, "Logical vs. Analogical or Symbolic vs. Connectionist or Neat vs. Scruffy", in P. H. Winston (ed.), *Artificial Intelligence at MIT, Expanding Frontiers*, Vol. 1, MIT Press, 1990; reprinted in *AI Magazine*, Summer 1991 (dates as given in the shelf text). Reading text SymbolicVsConnectionist.txt (minsky-likeness reading shelf). Includes my quotation of the 1988 Epilogue to *Perceptrons* (seed S13); the Epilogue itself is unread.
-- Check: reference/checks/l11_neat_scruffy.py, output reference/checks/l11_neat_scruffy_output.txt (compiled; parts A–D).
+- Check: reference/checks/lisp/l11_neat_scruffy.lisp, output reference/checks/lisp/l11_neat_scruffy_lisp_output.txt (compiled; parts A–D; identical to the Python original reference/checks/l11_neat_scruffy.py, output reference/checks/l11_neat_scruffy_output.txt); Lean reference/checks/lean/l11_neat_scruffy.lean (`differences`, by `decide`).
 - Reception, DISPUTED: Olazaran 1996 (abstract only, reference/sources/olazaran-1996.html); Bottou 2017 foreword (bottou-2017.txt); Papert 1988 as quoted by Bottou. Unread: Papert 1988 itself (NEEDS_BROWSER, JSTOR), Olazaran's body text.
 - Lecture VI (the group-invariance theorem, paraphrased) and Lecture VII (Check D, 4×4 connectedness).
 - Likenesses: Leibniz lectures (two Latin sentences, my translations); Gödel lectures (the completeness sentence); Aristotle lectures (*always or for the most part*); Feynman rule 23; the Wittgenstein likeness by method only, no quotation.

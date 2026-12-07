@@ -1,4 +1,4 @@
-2026-12-06-00-introductory-lecture.md: 107 quotations checked, 0 not found
+2026-12-06-00-introductory-lecture.md: 113 quotations checked, 0 not found
 2026-12-06-01-forty-neurons.md: 90 quotations checked, 0 not found
 2026-12-06-02-the-brain-model-problem.md: 89 quotations checked, 0 not found
 2026-12-06-03-steps.md: 115 quotations checked, 0 not found
@@ -7,8 +7,8 @@
 2026-12-06-06-the-theorems.md: 70 quotations checked, 0 not found
 2026-12-06-07-interference.md: 97 quotations checked, 0 not found
 2026-12-06-08-frames.md: 113 quotations checked, 0 not found
-2026-12-06-09-k-lines.md: 109 quotations checked, 0 not found
+2026-12-06-09-k-lines.md: 110 quotations checked, 0 not found
 2026-12-06-10-the-emotion-machine.md: 111 quotations checked, 0 not found
 2026-12-06-11-logical-vs-analogical.md: 120 quotations checked, 0 not found
 2026-12-06-12-answering-the-room.md: 130 quotations checked, 0 not found
-TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)
+TOTAL: 1324 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)

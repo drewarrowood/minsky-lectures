@@ -1,0 +1,3 @@
+red (fixing bicycles): (pump puncture-kit spanner tyre-lever)
+blue (putting up shelves): (drill screwdriver spanner)
+marked with several colours: (spanner)

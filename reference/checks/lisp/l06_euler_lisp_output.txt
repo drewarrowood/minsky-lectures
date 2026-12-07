@@ -1,0 +1,6 @@
+[black 4-connected / white 8-connected] 2x3 retina: least order for [connected OR hole] = 2; for [Euler number <= 0] = 1
+[black 4-connected / white 8-connected] 3x3 retina: least order for [connected OR hole] = 3; for [Euler number <= 0] = 2
+[black 4-connected / white 8-connected] 3x4 retina: least order for [connected OR hole] = 3; for [Euler number <= 0] = 2
+[black 8-connected / white 4-connected] 2x3 retina: least order for [connected OR hole] = 2; for [Euler number <= 0] = 1
+[black 8-connected / white 4-connected] 3x3 retina: least order for [connected OR hole] = 3; for [Euler number <= 0] = 2
+[black 8-connected / white 4-connected] 3x4 retina: least order for [connected OR hole] = 3; for [Euler number <= 0] = 2

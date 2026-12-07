@@ -10,7 +10,7 @@
 
 *Claim 3, small universal machines.* The class is Turing machines with s states and k symbols. The predicate is *universal*. The result is that a universal machine exists with 7 states and 4 symbols, built by simulating a 2-tag system. (c) Wikipedia dates it 1962, and the 1962 symposium paper's title, "Size and structure of universal Turing machines using tag systems", is on the shelf; the paper itself isn't.
 
-Tonight's check, `l05_machines.py` and `l05_spheres.py`, does six things: (A) reproduces the textbook 2-tag example; (B) runs a 2-tag system that computes the Collatz sequence; (C) runs Post's own 0 → 00, 1 → 1101 system on all 32,766 starting words of length 1 to 14; (D) compiles a three-register addition program into a two-counter machine with 39 instructions and verifies it; (E) tests numerically the two sphere theorems my undergraduate thesis was about, and one that my memory of them got wrong; and (F) breaks the compiled program on purpose and shows the verification catching it. Results as we go.
+Tonight's check, `reference/checks/lisp/l05_machines.lisp` and `lisp/l05_spheres.lisp` (Lisp ports of `l05_machines.py` and `l05_spheres.py`, which stay beside them), does six things: (A) reproduces the textbook 2-tag example; (B) runs a 2-tag system that computes the Collatz sequence; (C) runs Post's own 0 → 00, 1 → 1101 system on all 32,766 starting words of length 1 to 14; (D) compiles a three-register addition program into a two-counter machine with 39 instructions and verifies it; (E) tests numerically the two sphere theorems my undergraduate thesis was about, and one that my memory of them got wrong; and (F) breaks the compiled program on purpose and shows the verification catching it. Results as we go.
 
 ## The cowardice principle
 
@@ -44,6 +44,31 @@ Does it matter? It matters a great deal, and you can see why by counting. That's
 - E2, an orthonormal triple where one function takes the same value three times (Kakutani as the shelf states it);
 - E3, an orthonormal triple where *two* functions each take the same value three times (Kakutani as I stated it in 2011).
 
+The minimiser is the simplex method of Nelder and Mead, which needs no derivatives: you keep a triangle of guesses (a tetrahedron, in three dimensions), and at each step you reflect the worst corner through the middle of the others, and stretch, shrink or pull in depending on how the new point compares. The Python used scipy's version. For the Lisp I wrote it out, following scipy's code step for step, because I wanted the same search from the same seeded starting points. Here's the reflection step, which is the whole idea:
+
+```lisp
+(let* ((worst (car (last sim)))
+       (xbar (mapcar (lambda (s) (/ s n)) (reduce (lambda (a b) (mapcar #'+ a b)) (butlast sim))))
+       (xr (lin 2 xbar 1 worst)) (fxr (funcall f xr)))
+  (if (< fxr (first fsim))
+      (let* ((xe (lin 3 xbar 2 worst)) (fxe (funcall f xe)))      ; better than the best: stretch
+        (if (< fxe fxr) (replace-worst xe fxe) (replace-worst xr fxr)))
+      ...))
+```
+
+`sim` is the list of corners, best first. `xbar` is the centre of all but the worst. `(lin 2 xbar 1 worst)` is 2·xbar − worst, the worst corner reflected through the centre; `(lin 3 xbar 2 worst)` goes twice as far. If the reflection is better than the best corner, try going further, and keep whichever is better. The parts I've left out shrink the triangle when reflection doesn't help.
+
+And here's the Borsuk–Ulam question as the thing being minimised, for a point on the sphere given by two angles `a`:
+
+```lisp
+(lambda (a) (let ((p (sphere-point a)))
+              (/ (+ (py-pow (- (funcall tf p) (funcall tf (antipode p))) 2)
+                    (py-pow (- (funcall hf p) (funcall hf (antipode p))) 2))
+                 s2)))
+```
+
+The squared difference of temperature at a point and its opposite, plus the same for humidity, divided by the typical squared size of the function. It's zero exactly where the theorem says there's a solution.
+
 Here's the output, normalised so that 1 means *about as far off as a random guess*:
 
 ```text
@@ -52,11 +77,35 @@ E2 Kakutani, 1 function, orthonormal triple: best normalized residual, 8 random 
 E3 NOT a theorem: 2 functions, orthonormal triple: best normalized residual, 8 random degree-4 functions: median 1.36e-02, max 1.69e-01, count below 1e-8: 0/8
 ```
 
+That's the Python's output. The Lisp, from the same random functions and the same starting points, prints this:
+
+```text
+E1 Borsuk-Ulam, 2 functions, antipodal pair: best normalized residual, 8 random degree-4 functions: median 2.58e-22, max 7.38e-21, count below 1e-8: 8/8
+E2 Kakutani, 1 function, orthonormal triple: best normalized residual, 8 random degree-4 functions: median 5.61e-31, max 8.84e-30, count below 1e-8: 8/8
+E3 NOT a theorem: 2 functions, orthonormal triple: best normalized residual, 8 random degree-4 functions: median 1.36e-02, max 1.69e-01, count below 1e-8: 0/8
+```
+
+E1 and E3 agree to every digit. E2 doesn't: 5.61e-31 against 6.71e-31. Both are rounding noise, a millionth of a millionth of the smallest number you'd care about, and my best guess, which I haven't traced, is that they part company in the rotation matrix, where the Python hands a three-by-three product to a numerical library that may add in a different order, or round once where my loop rounds twice. At that size a residual is all rounding. The count, 8 of 8, is what the check is about, and it's the same. I'd rather show you a disagreement in the fifteenth digit than pretend there isn't one.
+
 (a) Compiled, numerical, and in eight cases only. It proves nothing in either direction. What it shows is that for the first two the minimiser finds exact solutions every time, to the precision of the arithmetic, and for the third it never does. The third statement is false for typical functions, and the counting tells you why. Borsuk–Ulam asks for two equalities, f(x) = f(−x) for two functions, and you have a two-dimensional sphere of choices of x. Two conditions, two freedoms. Kakutani asks for two equalities, f(u) = f(v) and f(v) = f(w), and you have the three-dimensional space of rotations to choose from. Two conditions, three freedoms, so you'd expect a whole curve of solutions. My 2011 version asks for four equalities with three freedoms. You'd expect no solutions at all, and that's what the minimiser finds.
 
 So my memory turned a true theorem with a degree of freedom to spare into a false one. (b) And here's the interesting part: the spare freedom is exactly what my undergraduate thesis was exploiting. If you have a curve of solutions for the equilateral triangle, there's room to try to bend the triangle, and that's what I was doing with the right triangle and the pentagon. In 2011 I said it in words that are right even though the statement around them was wrong: "there’s an extra degree of freedom here". The structure of the problem stayed in my head for sixty years. The number of functions didn't.
 
 (b) I'd like you to take two lessons from that. The first is about memory, and it's the reason this course has a "Where the record is against me" section every night: a man's recollection of a theorem he worked on for a year can be off by exactly the hypothesis that makes it true. The second is about counting: the freedoms-minus-conditions argument isn't a proof, but it's the fastest way I know to tell, before you start, whether a statement has any chance. If I'd counted in 2011, I'd have caught myself.
+
+There's no Lean proof of either sphere theorem in this house; the two-sphere is beyond what was built tonight. What there is, in `reference/checks/lean/l05_spheres.lean`, is the one-dimensional Borsuk–Ulam theorem, which is the same idea with one function on a circle:
+
+```lean
+theorem borsuk_ulam_circle (f : ℝ → ℝ) (hf : Continuous f) (hper : ∀ t, f (t + 2) = f t) :
+    ∃ t ∈ Set.Icc (0 : ℝ) 1, f t = f (t + 1) := by
+  let g : ℝ → ℝ := fun t => f t - f (t + 1)
+  have hg : Continuous g := hf.sub (hf.comp (continuous_id.add continuous_const))
+  have h1 : g 1 = - g 0 := by
+    simp only [g]; rw [show (1 : ℝ) + 1 = 0 + 2 by norm_num, hper, zero_add]; ring
+  ...
+```
+
+It's **proved**, no `sorry`, and you can follow it with chalk. The circle has circumference 2, so t and t + 1 are opposite points. Let g be the difference between f at a point and f at its opposite. Going halfway round turns g into −g, so g changes sign between 0 and 1, and since it's continuous it's zero somewhere in between. One function, one freedom, one condition. The proof for the sphere needs more topology, and the counting is the same.
 
 Then Dyson. I heard, I don't remember how, that Freeman Dyson had extended the theorem. "Dyson actually mentioned me and Kakutani in his paper", I said, and I said what I did next, which was nothing: "my reaction was not to learn how to do that, but to say: 'Oh he has a different skill set from me and I don’t have that particular skill set so I’ll stop trying to push this anymore because there’s somebody in the world who’s better at it.'"
 
@@ -96,6 +145,29 @@ Here's the example from the shelf, with m = 2 and an alphabet a, b, c, H, with H
 A. 2-tag example from 'baa': halt after 5 steps, final word Hcccccca; trace baa acca caccbaH ccbaHcc baHcccc Hcccccca
 ```
 
+Here's the tag machine in Lisp, and you can see why I call it the strangest computer I know: the step is one line.
+
+```lisp
+(let ((x (char word 0)))
+  (setf word (concatenate 'string (subseq word m) (cdr (assoc x rules)))))
+```
+
+Take the first letter, `x`. Keep the word from position `m` on, which throws away the first m letters. Look up `x`'s rule in the association list `rules` and stick it on the end. The rest of the function is bookkeeping: stop if the word gets shorter than m or starts with the halt letter, and remember every word seen in a hash table, so that if one comes round again you know you're in a cycle.
+
+Lean runs the same example and checks it by `decide`, which is a *decision* by the kernel on this one starting word; this is `reference/checks/lean/l05_machines.lean`:
+
+```lean
+def tagStep (m : Nat) (rules : Char → List Char) (w : List Char) : List Char :=
+  match w with
+  | [] => []
+  | x :: _ => w.drop m ++ rules x
+...
+theorem wiki_example : runTag 2 wikiRules (some 'H') 20 "baa".toList = (5, "Hcccccca".toList) := by
+  decide
+```
+
+`w.drop m ++ rules x` is the same line as the Lisp: drop m, append the rule.
+
 (a) Compiled, and it matches the shelf's trace letter for letter. Watch what happens: b reads, cca goes on the end, ba goes away. The word grows at the back and shrinks at the front. It's a queue. You have a machine whose only memory is a queue and whose only action is to read the front, put something on the back, and throw the front away.
 
 (b) Why should that be able to compute anything? Because a queue is a tape that you can only read in one direction and that comes back around. Everything you wrote on the end, you'll eventually read at the front, in the same order. If you want to "move left" on a Turing tape, you go all the way around. That's slow and it's enough. The way to prove that tag is unsolvable is to set up a tag system so that each trip around the queue does one step of some other machine whose halting problem you already know is unsolvable. Which other machine did I use? Here the record disagrees with itself. In 2011 I put the counter machines *after* tag: "having solved that I... I got some techniques which led to a couple of new discoveries and one was... one is called Minsky Machines occasionally". But the shelf's page on counter machines cites the instruction set "INC (r), DEC (r), JZ (r, z)" to "Minsky (1961, 1967)", and the 1961 paper's title ends "and other Topics in Theory of Turing Machines". (c) So both results are dated 1961 in print, and I can't tell you from what's in front of me whether the counters were the tool for tag or a by-product of it. My judgment, (b), labelled as such: the natural proof runs through the counters, because a tag system's queue is very good at holding numbers written in unary, and a counter is a number. I'd want the paper before I said more.
@@ -130,7 +202,17 @@ Here's a prettier example, which the shelf credits to De Mol (2008). Three lette
 B. De Mol 2-tag system reproduces the modified Collatz sequence for n = 1..40: True
 ```
 
-(a) Compiled, for n from 1 to 40, and not beyond.
+(a) Compiled, for n from 1 to 40, and not beyond. Lean checks the same forty cases:
+
+```lean
+theorem de_mol_collatz :
+    (List.range 40).all (fun i =>
+      let n := i + 1
+      n :: aWords 100000 (List.replicate n 'a') == collatz 1000 n) = true := by
+  native_decide
+```
+
+That's `native_decide`, which means Lean compiled the check to machine code and trusted the answer, rather than having the kernel grind through it. So it's a *decision*, on forty cases, with a little more trust extended than `decide` needs; the file's axiom list says so, with an extra axiom whose name ends in `native_decide`. I'd put it on the same shelf as the Lisp: a computed fact about forty numbers.
 
 (b) Look at how it does it. When you delete two letters at a time from a string of a's, you're dividing by two. What you append depends on the first letter, and whether the first letter of the *next* pass is an a or a b depends on whether n was even or odd. So the parity test is done by the queue going around. Arithmetic by forgetting. That's the joke I'd put on the blackboard: *a computer that can only forget, two letters at a time, and still does number theory*. And the joke carries the argument, because it's an argument about where the computation lives. It doesn't live in any rule; each rule is trivial. It lives in the *interaction* between the rules and the length of the word.
 
@@ -156,7 +238,18 @@ Why should two piles of pebbles be universal? I'll give you the construction in 
 
 So two counters simulate three, three simulate a Turing machine, and two piles of pebbles are universal. The input has to be encoded: if you want to give the machine the number n as *counter a holds n*, you have to start it with 2^n in X. That's the encoding in Claim 2, and it's not a technicality. Schroeppel's 1972 result, as the shelf reports it, is that with N and 0 to start with, a two-counter machine can't compute N², √N or log₂N. The universality lives in the encoding, and the encoding is exponential.
 
-**Check D.** I wrote the compiler. It takes the three-register program *add a into c, then add b into c*, and turns it into a two-counter program that uses nothing but INC and DEC-or-jump on X and Y. Then it runs it on every pair a, b from 0 to 4, starting with X = 2^a · 3^b and Y = 0, and checks that it ends with X = 5^(a+b) and Y = 0.
+**Check D.** I wrote the compiler. It takes the three-register program *add a into c, then add b into c*, and turns it into a two-counter program that uses nothing but INC and DEC-or-jump on X and Y. Then it runs it on every pair a, b from 0 to 4, starting with X = 2^a · 3^b and Y = 0, and checks that it ends with X = 5^(a+b) and Y = 0. The machine that runs the compiled program is the most honest piece of code in the series, because there's nothing in it:
+
+```lisp
+(case (first op)
+  (inc (if (eq (second op) 'x) (incf x) (incf y)) (setf pc (third op)))
+  (dec (let ((v (if (eq (second op) 'x) x y)))
+         (if (zerop v) (setf pc (fourth op))
+             (progn (if (eq (second op) 'x) (decf x) (decf y)) (setf pc (third op))))))
+  (halt (return)))
+```
+
+An instruction is a list. `(inc x 7)` adds a pebble to X and goes to instruction 7. `(dec y 3 9)` takes a pebble off Y and goes to 3, or, if Y is empty, goes to 9 and takes nothing. That's the clerk and the two piles. Lisp's integers have no upper limit, which is what the piles need: the (4, 4) case ends with 5⁸ = 390,625 pebbles on the X pile.
 
 ```text
 D. two-counter program (39 instructions, INC/DEC on X,Y only) computes c := a+b on 2^a 3^b 5^c for a,b in 0..4: True
@@ -167,7 +260,7 @@ D. two-counter program (39 instructions, INC/DEC on X,Y only) computes c := a+b 
 
 Look at the step counts. To add 4 and 4 takes nearly six million steps. That's because the program has to pour X, which by then holds numbers in the millions, back and forth through Y for every unit it moves. The cost of adding 4 and 4 grows roughly like 5^(a+b) times a constant, and every extra unit multiplies the bill by about twenty-five. (b) So the two-counter machine is universal in the sense that matters to a logician, and absurd in every sense that matters to an engineer.
 
-Now I want to confess something about the compiler, because it's the most useful thing I can tell the builders tonight. The code is ugly. I wrote it fast, I left a dead loop in it, and the restore path for a failed division is done with label-renaming that I wouldn't let a student hand in. I'd still trust its output, and the reason is the next check.
+Now I want to confess something about the compiler, because it's the most useful thing I can tell the builders tonight. The code is ugly, in the Python and in the Lisp, which I ported faithfully, warts included. I wrote it fast, I left a dead loop in it, and the restore path for a failed division is done with label-renaming that I wouldn't let a student hand in. I'd still trust its output, and the reason is the next check.
 
 **Check F.** The Feynman likeness's rule 20 is "Break it on purpose." So I took the compiled program and removed one instruction from the path that puts pebbles back after a failed division by 2, the place where the classic bug would be.
 
@@ -283,7 +376,7 @@ I said I'd come back to Martin Davis. The shelf's page on him says his work on H
 
 ## This lecture fails if
 
-- `l05_machines.py` or `l05_spheres.py` doesn't reproduce its saved output;
+- `lisp/l05_machines.lisp` or `lisp/l05_spheres.lisp` (or their Python twins) doesn't reproduce its saved output, apart from the rounding-noise digits of E2 reported above;
 - Check D's verification passes for the deliberately broken program in Check F;
 - I've stated any of the three theorems as read from the original, or given a page number for the 1961 or 1962 papers;
 - I've presented Check C as evidence about Post's general problem, or Check E as a proof;
@@ -298,5 +391,5 @@ I said I'd come back to Martin Davis. The shelf's page on him says his work on H
 - "Steps Toward Artificial Intelligence" (1961), `/workspace/minsky-likeness/reading/txt/steps.txt`.
 - Wikipedia (raw wikitext, fetched 2026-12-06): Tag system, Counter machine, Universal Turing machine, Emil Leon Post, Martin Davis, Hilbert's fifth problem, Kakutani's theorem (geometry), Borsuk–Ulam theorem, Collatz conjecture; `reference/sources/wiki-*.txt`, logged in `FETCH-LOG.tsv`.
 - Gödel likeness, *My Version: Limits and Search*, `/workspace/godel-lectures/2026-12-04-my-version-limits-and-search.md`. Feynman likeness, `RULES.md`. Leibniz likeness, *Machina arithmetica*. Russell likeness, as quoted in earlier lectures.
-- Checks: `reference/checks/l05_machines.py` (output `l05_machines_output.txt`) and `reference/checks/l05_spheres.py` (output `l05_spheres_output.txt`).
+- Checks: `reference/checks/lisp/l05_machines.lisp` (output `l05_machines_lisp_output.txt`, identical to the Python's) and `reference/checks/lisp/l05_spheres.lisp` (output `l05_spheres_lisp_output.txt`; E2's residual digits differ); the Python originals `reference/checks/l05_machines.py` (output `l05_machines_output.txt`) and `reference/checks/l05_spheres.py` (output `l05_spheres_output.txt`); Lean `reference/checks/lean/l05_machines.lean` (`wiki_example` by `decide`, `de_mol_collatz` by `native_decide`) and `l05_spheres.lean` (`borsuk_ulam_circle`, proved).
 - **Not read, wanted (NEEDS_BROWSER):** Minsky, "Recursive Unsolvability of Post's Problem of 'Tag'…", *Annals of Mathematics* 74 (1961), JSTOR 1970290; "Size and structure of universal Turing machines using tag systems", Proc. Symp. Pure Math. 5 (AMS refused the fetch); *Computation: Finite and Infinite Machines* (1967), archive.org lend-only; Dyson's paper on functions on spheres; Schroeppel 1972.

@@ -70,13 +70,59 @@ That's not good enough for a lecture in this house, and so tonight I built a tab
 
 ## The check: a SNARC you can run
 
-The file is `reference/checks/l01_snarc.py`, and its output is saved beside it as `l01_snarc_output.txt`. Here's what it is, with its trust label first.
+The file is `reference/checks/lisp/l01_snarc.lisp`, and its output is saved beside it as `l01_snarc_lisp_output.txt`. It's a port of `reference/checks/l01_snarc.py`, whose output is `l01_snarc_output.txt`, and the two tables are identical to the last digit. Here's what it is, with its trust label first.
 
-**Trust level: compiled.** A Python program, run once on this box, with fixed random seeds. It's a toy. It is *not* a reconstruction of the SNARC circuit, because no document I have gives the circuit. What it keeps from the 2011 description is the learning rule: each unit passes a signal with a probability set by its knob; a capacitor remembers recent firing and drains; the reward button turns every recently fired knob "a little bit", more if it fired more recently; and there's reward only, no punishment. What it adds, because the description doesn't give it, is a maze.
+**Trust level: compiled.** A Lisp program, run once on this box, with fixed random seeds. (For the identical table, the Lisp rebuilds NumPy's random number generator, a permuted congruential generator seeded through a hashing step, in about a hundred lines of `random-streams.lisp`, so the same seed gives the same maze and the same coin flips in both languages. That took longer than the SNARC.) It's a toy. It is *not* a reconstruction of the SNARC circuit, because no document I have gives the circuit. What it keeps from the 2011 description is the learning rule: each unit passes a signal with a probability set by its knob; a capacitor remembers recent firing and drains; the reward button turns every recently fired knob "a little bit", more if it fired more recently; and there's reward only, no punishment. What it adds, because the description doesn't give it, is a maze.
 
 The maze is a corridor of L junctions. At each junction there are two exits. One of them, chosen at random when the maze is built, moves the rat on to the next junction. The other sends it back one junction (or leaves it where it is at the start). The rat reaches the goal after it has taken the right exit at all L junctions in a row without being sent back. There are two units per junction, one for each exit, so a maze of twenty junctions uses exactly forty units. I liked that, and I admit that it's the reason I chose twenty as the largest maze.
 
 How does the rat choose? At each junction, both of the junction's units get an impulse and each fires with the probability on its knob. If exactly one fires, the rat takes that exit. If both or neither fire, it picks one at random. When it takes an exit, that unit's capacitor charges, and every capacitor drains by a factor of e^(−1/τ) per move, where τ is the drain time in moves. When the rat reaches the goal, the reward button is pressed: every knob moves toward fully on by a fraction 0.25 times the charge on its capacitor (capped at one). That's the bicycle chain.
+
+Here's the inside of one move, in Lisp, because I'd rather you read the rule than take my word for it. `p` is the array of knobs, two per junction; `trace` is the array of capacitors; `g` is the random number generator; `pos` is the junction the rat is standing at.
+
+```lisp
+(let* ((f0 (< (np-random g) (aref p pos 0)))      ; does each of the two units fire?
+       (f1 (< (np-random g) (aref p pos 1)))
+       (a (cond ((and f0 (not f1)) 0)
+                ((and f1 (not f0)) 1)
+                (t (np-integers g 0 2)))))        ; both or neither: a coin decides
+  (dotimes (i len) (dotimes (j 2) (setf (aref trace i j) (* (aref trace i j) decay))))
+  (incf (aref trace pos a) 1d0)                   ; the capacitor charges
+  (setf pos (if (= a (aref right pos)) (1+ pos) (max (1- pos) 0))))
+```
+
+Read it from the top. Each unit fires if a random number falls below its knob. The `cond` is the choice: if exactly one fired, take its exit; otherwise flip a coin. Then every capacitor in the machine drains by the same factor, `decay`, which is e^(−1/τ); the one that was just used gets a full charge; and the rat moves forward if it chose the right exit and back one if it didn't. Nothing in there knows anything about the maze except `right`, the list of correct exits, which only the world uses.
+
+And here's the reward, which happens only when the rat reaches the goal:
+
+```lisp
+(when (= pos len)                                 ; the reward: move every engaged clutch
+  (dotimes (i len)
+    (dotimes (j 2)
+      (let ((v (+ (aref p i j) (* (* eta (min (aref trace i j) 1d0)) (- 1 (aref p i j))))))
+        (setf (aref p i j) (max 0.02d0 (min 0.98d0 v)))))))
+```
+
+Every knob moves toward 1 by `eta` times its capacitor's charge, capped at one, times the distance still to go. There's no line anywhere that turns a knob *down*. That's what "reward only" means in code, and you can see it by looking for a minus sign that isn't there.
+
+Lean can say that for every value at once, not just for the values the program happened to visit. These two theorems are in `reference/checks/lean/l01_snarc.lean`:
+
+```lean
+/-- (a) Reward only raises a control. -/
+theorem reward_up (p t η : ℝ) (hη : 0 ≤ η) (ht : 0 ≤ t) (hp : p ≤ 1) :
+    p ≤ p + η * min t 1 * (1 - p) := by
+  have : 0 ≤ min t 1 := le_min ht zero_le_one
+  have : 0 ≤ η * min t 1 * (1 - p) := by
+    apply mul_nonneg (mul_nonneg hη this); linarith
+  linarith
+
+/-- (a) ... and never past 1, when `η ≤ 1`. -/
+theorem reward_le_one (p t η : ℝ) (hη : 0 ≤ η) (hη1 : η ≤ 1) (ht : 0 ≤ t) (hp : p ≤ 1) :
+    p + η * min t 1 * (1 - p) ≤ 1 := by
+  ...
+```
+
+Both are **proved**, for all real knobs, charges and rates, with no `sorry`; I've cut the second proof to its first line here, and the file has the rest. The same Lean file also runs the whole rat with an `#eval`, which is computed and not proved, and since it uses a simpler random number generator of its own its table differs from the one below in the digits, though not, so far as I can see, in the pattern.
 
 I ran it for four maze sizes (L = 2, 5, 10, 20) and four drain times (τ = 0.5, 2, 8, 32 moves), eighty trials each, twenty different random mazes and seeds per cell, and I report the mean number of moves to the goal over the last ten trials. Each trial was cut off at 400 moves. The last column is the same rat with the learning switched off. The optimum is L, the length of the corridor.
 
@@ -231,7 +277,7 @@ And here's what I threw away: the idea that random wiring plus reward is a theor
 
 ## This lecture fails if
 
-- the toy's table can't be reproduced from `reference/checks/l01_snarc.py` with the seeds given, or if the pattern (long τ ≈ no learning; best τ grows with L; nothing near optimal at L = 20) disappears when the seeds change;
+- the toy's table can't be reproduced from `reference/checks/lisp/l01_snarc.lisp` (or its Python twin `l01_snarc.py`) with the seeds given, or if the pattern (long τ ≈ no learning; best τ grows with L; nothing near optimal at L = 20) disappears when the seeds change;
 - any quotation above isn't found, verbatim after normalisation, in the files listed below;
 - I've made Rosenblatt's aim into mine, or described his perceptron as if it were the SNARC;
 - the room hears *the SNARC was the first neural network* as a theorem. It's a claim of my website ("the first randomly wired neural network learning machine"), with a qualifier in it, and I've made no effort here to check the qualifier against everyone else who built something in the 1940s and 1950s.
@@ -248,5 +294,5 @@ And here's what I threw away: the idea that random wiring plus reward is a theor
 - *The Emotion Machine*, draft chapter 5, `/workspace/minsky-likeness/reading/txt/EM-eb5.txt`.
 - Dean Edmonds, "Recollections of my Wartime and University Experiences in Nuclear Physics", ETHW, fetched 2026-12-06, `reference/sources/ethw-edmonds.html`. Checked; it doesn't mention the SNARC.
 - Other likenesses, quoted from their files: Wittgenstein's refusal test, Feynman RULES 1, 20, 22 and 31, Russell's "Two Ways to Look for a Proof", Leibniz's Lecture VI.
-- The check: `reference/checks/l01_snarc.py`, output `reference/checks/l01_snarc_output.txt`, raw numbers `l01_snarc_result.json`.
+- The check: `reference/checks/lisp/l01_snarc.lisp`, output `reference/checks/lisp/l01_snarc_lisp_output.txt`; the Python original `reference/checks/l01_snarc.py`, output `reference/checks/l01_snarc_output.txt`, raw numbers `l01_snarc_result.json`; Lean `reference/checks/lean/l01_snarc.lean` (`reward_up`, `reward_le_one`).
 - **Not read, wanted:** Minsky 1952, "A Neural-Analogue Calculator Based Upon a Probability Model of Reinforcement", Harvard Psychological Laboratories, cited by Wikipedia; Bernstein 1981, *The New Yorker*; Crevier 1993.

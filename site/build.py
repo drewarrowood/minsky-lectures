@@ -218,6 +218,12 @@ def render_code(lang: str, code: str) -> str:
     elif lang == "text":
         classes.append("is-output")
         label = "Output"
+    elif lang == "lisp":
+        classes.append("is-lisp")
+        label = "Common Lisp"
+    elif lang == "lean":
+        classes.append("is-lean")
+        label = "Lean 4"
     label_html = f'<div class="code-label">{esc(label)}</div>' if label else ""
     return f'<div class="{" ".join(classes)}">{label_html}{html}</div>\n'
 

@@ -88,7 +88,19 @@ N = a₀(s+1) + (s − a₀)s + a₁s + s²(R − 1),
 
 which is a sum of a₀ copies of s+1 and some number of copies of s. (The case N = s² − 1 = (s−1)(s+1) is handled separately as trivial.) So the loop can hold a₀ gaps of length s+1 and the rest of length s, and that's an F-stable pattern.
 
-**The check, part one: kernel.** `reference/checks/l02_partition.lean` proves the arithmetic core in Lean 4 with Mathlib: for all natural numbers s and N with s² − 1 ≤ N, there are p and q with N = p·s + q·(s+1). The proof doesn't follow mine exactly. It takes q to be N mod s and p to be N div s minus N mod s, and the only work is showing that the subtraction doesn't go negative, which is where the hypothesis N ≥ s² − 1 gets used. The output, saved in `l02_partition.out`, is one line:
+**The check, part one: kernel.** `reference/checks/l02_partition.lean` proves the arithmetic core in Lean 4 with Mathlib: for all natural numbers s and N with s² − 1 ≤ N, there are p and q with N = p·s + q·(s+1). Here is the statement and the first move of the proof, exactly as they stand in the file:
+
+```lean
+theorem minsky_5_18 (s N : ℕ) (hN : s ^ 2 - 1 ≤ N) :
+    ∃ p q : ℕ, N = p * s + q * (s + 1) := by
+  rcases Nat.eq_zero_or_pos s with rfl | hs
+  · exact ⟨0, N, by simp⟩
+  -- q = N % s, p = N / s - N % s   (the dissertation's a₀ is N % s)
+  ...
+  refine ⟨N / s - N % s, N % s, ?_⟩
+```
+
+Read it the way you'd read the typescript. The first line is the dissertation's sentence with the words taken out: for every s and N, if N is at least s² − 1, there exist p and q. The `refine` line is where the proof names its witnesses, and they're the base-s digits from my four-line proof: q is the last digit, a₀ = N mod s. The proof doesn't follow mine exactly. It takes q to be N mod s and p to be N div s minus N mod s, and the only work is showing that the subtraction doesn't go negative, which is where the hypothesis N ≥ s² − 1 gets used. The output, saved in `l02_partition.out`, is one line:
 
 ```
 'minsky_5_18' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,13 +110,70 @@ No `sorry`. **Trust level: kernel.** Those are Mathlib's three standard axioms, 
 
 (a) So the theorem is right, for every s and every N, and now a kernel says so.
 
-**The check, part two: is the bound sharp?** No. `l02_cycles.py` computes, for s = 2 to 30, the smallest threshold above which every N is a sum of s's and (s+1)'s. It's s² − s every time, not s² − 1. For s = 5, the dissertation's bound starts at 24, but 20, 21, 22 and 23 also work, and 19 is the last number that doesn't. The Lean file checks the s = 5 case both ways: 20 = 4·5 + 0·6, and no p and q under 20 give 19. (a) The sharp form is a classical result about coin problems, usually credited to Sylvester; I don't have the source on my shelf, so I won't date it. (b) The 1953 student didn't need the sharp form. He needed a sufficient condition, and he said so: "It is important, however, to have sufficient conditions that a cycle can maintain at least one F-stable pattern". He was right not to waste time on the sharp form. The Feynman likeness's twenty-third rule says "A finite check doesn't see infinity", so let me say exactly what's covered: the threshold s² − s is compiled for s up to 30, not proved. The theorem as the dissertation states it is proved for all s, by the kernel.
+**The check, part two: is the bound sharp?** No. `l02_cycles.py` computes, for s = 2 to 30, the smallest threshold above which every N is a sum of s's and (s+1)'s. It's s² − s every time, not s² − 1. For s = 5, the dissertation's bound starts at 24, but 20, 21, 22 and 23 also work, and 19 is the last number that doesn't. The Lean file checks the s = 5 case both ways: 20 = 4·5 + 0·6, and no p and q under 20 give 19.
+
+Here's that computation in Lisp, as `reference/checks/lisp/l02_cycles.lisp` does it, ported from `reference/checks/l02_cycles.py` and printing the same lines:
+
+```lisp
+(loop for s from 2 to 30
+      do (let ((rep (make-hash-table)))
+           (dotimes (p (* s s)) (dotimes (q (* s s)) (setf (gethash (+ (* p s) (* q (1+ s))) rep) t)))
+           (let ((last-missing (loop for nn from (1- (* s s)) downto 0 unless (gethash nn rep) return nn)))
+             (unless (= (1+ last-missing) (- (* s s) s)) (setf sharp-ok nil)))))
+```
+
+For each s it fills a table with every number p·s + q·(s+1) can make, for p and q up to s², and then walks down from s² − 1 to find the first number the table doesn't have. One more than that is the true threshold, and the program checks it's s² − s. That's the coin problem done the stupid way, by making all the change and seeing what's missing, and for a blackboard the stupid way is the right one, because nobody can doubt it. (a) The sharp form is a classical result about coin problems, usually credited to Sylvester; I don't have the source on my shelf, so I won't date it. (b) The 1953 student didn't need the sharp form. He needed a sufficient condition, and he said so: "It is important, however, to have sufficient conditions that a cycle can maintain at least one F-stable pattern". He was right not to waste time on the sharp form. The Feynman likeness's twenty-third rule says "A finite check doesn't see infinity", so let me say exactly what's covered: in the Lisp and the Python, the threshold s² − s is compiled for s up to 30, not proved. The theorem as the dissertation states it is proved for all s, by the kernel. And since I first wrote this, the sharp form has been proved too, in `reference/checks/lean/l02_cycles.lean`, which turns the thirty cases into all of them:
+
+```lean
+/-- (a) Every `N ≥ s² - s` is a sum of `s`'s and `(s+1)`'s. -/
+theorem rep_of_ge (s N : ℕ) (hs : 1 ≤ s) (hN : s ^ 2 - s ≤ N) :
+    ∃ p q : ℕ, N = p * s + q * (s + 1) := by
+  ...
+
+/-- (a) `s² - s - 1` is not a sum of `s`'s and `(s+1)`'s (written without subtraction). -/
+theorem not_rep (s : ℕ) (hs : 2 ≤ s) (p q : ℕ) : p * s + q * (s + 1) + (s + 1) ≠ s ^ 2 := by
+  ...
+```
+
+Both are **proved** for every s, no `sorry` (I've left out the proofs, which are a dozen lines of `omega` and `nlinarith` each). The second is written in that odd way, adding s + 1 to both sides, because subtraction on natural numbers stops at zero and a statement with a minus sign in it can be true for silly reasons. That's the kind of thing a kernel makes you notice and a blackboard lets you forget. So now the sharp bound is a theorem in this house, and the Lisp is what it should be, an illustration.
 
 **The check, part three: an example that's wrong.** Here's something I didn't expect. Just before the theorem, on page 5-17, the dissertation gives an example:
 
 "For example, let N = 10, and let /F/ contain 2 and 3. Then (J10,J2,J4,J7) and (Jn,J2,J5,J8) are distinct F-active patterns. Except for rotation, these are the only such."
 
 The J's are junctions; a pattern lists the junctions holding pulses at a given moment. Read the gaps. The first pattern has pulses at junctions 10, 2, 4 and 7, so its gaps are 2, 2, 3 and 3. The second, with Jn = J10, has gaps 2, 3, 3 and 2. Those are the same cycle of gaps, read from a different starting point, so the two patterns are rotations of each other, which is exactly what the next sentence says to set aside. And the check finds three distinct patterns up to rotation, not two: gaps (2, 2, 3, 3), gaps (2, 3, 2, 3), and five pulses with gap 2 each.
+
+The check is short enough to read whole, and it's the most Lisp-like thing in this lecture, because it's all lists and recursion:
+
+```lisp
+(defun compositions (rem parts)
+  (if (zerop rem) (list '())
+      (loop for k in parts when (<= k rem)
+            nconc (mapcar (lambda (c) (cons k c)) (compositions (- rem k) parts)))))
+(defun rotations (c) (loop for i below (length c) collect (append (nthcdr i c) (subseq c 0 i))))
+(defun canon (c) (first (sort (rotations c) #'list<)))
+
+(remove-duplicates (mapcar #'canon (compositions 10 '(2 3))) :test #'equal)
+;; => ((2 2 2 2 2) (2 2 3 3) (2 3 2 3))
+```
+
+`compositions` lists every way of writing 10 as an ordered sum of 2s and 3s: to write the remainder, pick a first part that fits, and put it in front of every way of writing what's left. There are seven. `rotations` lists the ways of reading a cycle from each starting point, and `canon` picks the smallest, so that two lists are the same cycle exactly when they have the same `canon`. Throw away the duplicates and three are left. The typed examples have gaps `(2 2 3 3)` and `(2 3 3 2)`, and `canon` sends both to `(2 2 3 3)`.
+
+Lean says the same three things, and says them about every gap cycle, not just the ones the program listed. From `reference/checks/lean/l02_cycles.lean`:
+
+```lean
+/-- (a) Every gap cycle of 10 cells with gaps in {2, 3} is a rotation of one of three. -/
+theorem cycles_ten (l : List ℕ) (h : ∀ x ∈ l, x = 2 ∨ x = 3) (hs : l.sum = 10) :
+    l ~r [2, 2, 2, 2, 2] ∨ l ~r [2, 2, 3, 3] ∨ l ~r [2, 3, 2, 3] := by
+  ...
+
+/-- (a) The two examples typed on p. 5-17 are one cycle. -/
+theorem typed_examples_same :
+    gaps 10 [10, 2, 4, 7] = [2, 2, 3, 3] ∧ gaps 10 [10, 2, 5, 8] = [2, 3, 3, 2] ∧
+    [2, 2, 3, 3] ~r [2, 3, 3, 2] := by decide
+```
+
+The second is a *decision*, `decide` on a finite statement. The first is **proved**: a general lemma in the file says that every list of 2s and 3s summing to 10 is among the seven compositions, and then `decide` checks the seven. The `~r` is Lean's *is a rotation of*. So the typescript's mistake is now a kernel-checked fact, which is more than it deserved.
 
 (a) As typed, the example is wrong twice: the two patterns it calls distinct aren't, and there's a third it doesn't mention. (b) The page has a handwritten correction over the first subscript and another handwritten J in the margin, so the author may have been fixing exactly this and not finished. My guess is that one of the patterns was meant to be (J10, J2, J5, J7), which has the alternating gaps 2, 3, 2, 3, and that "the only such" meant *the only such with four pulses*. That's a guess. The typescript is what it is. If my own dissertation had been checked with the tools in this house, its committee would have found this in a second. Von Neumann was on that committee; I'll leave it to his likeness to say whether he'd have noticed.
 
@@ -148,9 +217,19 @@ That last clause is the point. *The only parameter which depends on the initial 
 
 ## The check: watch the loop forget
 
-`reference/checks/l02_cycles.py`, output in `l02_cycles_output.txt`. **Trust level: compiled.** It does four things.
+`reference/checks/lisp/l02_cycles.lisp`, output in `l02_cycles_lisp_output.txt`, ported from `reference/checks/l02_cycles.py` (output `l02_cycles_output.txt`); the two outputs are identical. **Trust level: compiled.** It does four things.
 
-First, it builds the deviation equation (5) as a linear map from one lap of the loop to the next, for three loops (2 pulses on 10 cells, 3 on 12, 5 on 17) and two slopes (ρ = 0.3 and 0.7), and computes the map's eigenvalues. The theorem predicts one eigenvalue of size exactly one, which is the phase, and all the rest smaller than one. Here's what came out (the top three eigenvalue sizes, in order):
+First, it builds the deviation equation (5) as a linear map from one lap of the loop to the next, for three loops (2 pulses on 10 cells, 3 on 12, 5 on 17) and two slopes (ρ = 0.3 and 0.7), and computes the map's eigenvalues. The theorem predicts one eigenvalue of size exactly one, which is the phase, and all the rest smaller than one. The way to build the map is to follow one unit of deviation around the loop. Here's the heart of it in Lisp:
+
+```lisp
+(defun combine (c1 v1 c2 v2) (map 'vector (lambda (a b) (+ (* c1 a) (* c2 b))) v1 v2))
+...
+(setf (gethash (list a j) new) (combine (- 1 rho) prev rho ahead))
+```
+
+Each pulse's new deviation is (1 − ρ) times its own last one plus ρ times the deviation of the pulse ahead of it, which is equation (5), and `combine` makes that new deviation as a vector of coefficients over the starting deviations. Do it for every pulse for one full lap and the vectors are the rows of the lap matrix. For the eigenvalues I wrote out the two classical routines, reduction to Hessenberg form and then the Francis double-shift QR iteration, as they're given in *Numerical Recipes*, in about a hundred lines of Lisp with arrays numbered from 1, the way the book numbers them. The Python called a library for that. The answers agree to every digit printed, which tells you something about both. There's no Lean file for this part; eigenvalues of a floating-point matrix are numerical, and they stay compiled.
+
+Here's what came out (the top three eigenvalue sizes, in order):
 
 ```
 s=2 pulses, n=10 cells, rho=0.3: |eigenvalues| top three 1.0000 0.4151 0.4151
@@ -216,7 +295,7 @@ For the engineers, here's the same theorem in a form you can build on a bench. T
 
 (b) I haven't built it, and I don't know of a document that says anyone has, so take it as a thought experiment with a soldering iron. But the bench version makes one thing very clear that the mathematics hides. The forgetting isn't a defect you could engineer away while keeping the stability. It *is* the stability. The same physics that repairs a displaced pulse would "repair" a deliberately displaced pulse, one you'd put there to encode a bit. You can't tell the ring which displacements are noise and which are messages. To store a message in timing, you'd need elements whose delay doesn't depend on rest time, and then you'd lose the repair, and the random walk would destroy the message anyway, more slowly. The dissertation shows both halves of that trap, in sections 5/4.2.1 and 5/4.2.3, and I think that's why the chapter is worth an hour.
 
-The Wittgenstein likeness has a remark I'd like to set beside this: "Calculation is not an experiment". The oscilloscope would be an experiment. The Fourier argument is a calculation. The coin diagram on page 5-9 is an experiment done by hand in the style of a calculation, and my Python check is a calculation done in the style of an experiment. What makes the theorem a theorem is that it doesn't depend on which ring you build; what makes the bench worth building is that it would tell you whether your ring is one the theorem is about.
+The Wittgenstein likeness has a remark I'd like to set beside this: "Calculation is not an experiment". The oscilloscope would be an experiment. The Fourier argument is a calculation. The coin diagram on page 5-9 is an experiment done by hand in the style of a calculation, and my Lisp check is a calculation done in the style of an experiment. What makes the theorem a theorem is that it doesn't depend on which ring you build; what makes the bench worth building is that it would tell you whether your ring is one the theorem is about.
 
 ## Checked, and grasped?
 
@@ -261,7 +340,7 @@ So the claim can be refused, and it says something. It says that within its mode
 ## This lecture fails if
 
 - `l02_partition.lean` doesn't compile, or `#print axioms` shows `sorryAx`;
-- `l02_cycles.py` doesn't reproduce the eigenvalue table, or the spread doesn't decay for 0 < ρ < 1;
+- `lisp/l02_cycles.lisp` (or its Python twin `l02_cycles.py`) doesn't reproduce the eigenvalue table, or the spread doesn't decay for 0 < ρ < 1;
 - any quotation from the dissertation doesn't match the page image at the PDF page given in `reference/sources/phd-verified-quotes.md`;
 - I've described the dissertation's Chapter 6, or anything in Chapters 2–4, as if I'd read it;
 - I've credited the Fourier method to myself.
@@ -273,5 +352,5 @@ So the claim can be refused, and it says something. It says that within its mode
 - ACM Turing Award page, `/workspace/minsky-seed/sources/S01-acm-turing-award-minsky.md`.
 - "Steps Toward Artificial Intelligence", reference [47], `/workspace/minsky-likeness/reading/txt/steps.txt`.
 - Other likenesses, quoted from their files: von Neumann Lecture VIII; Russell, "What Lean Cannot Do"; Wittgenstein's reply on checking; Feynman RULES 5, 20, 23, 38.
-- Checks: `reference/checks/l02_partition.lean` with `l02_partition.out` and `l02_partition_first_run.out` (Lean 4 + Mathlib, run with `lake env lean` from `/workspace/russell-lean-check`); `reference/checks/l02_cycles.py` with `l02_cycles_output.txt`.
+- Checks: `reference/checks/l02_partition.lean` with `l02_partition.out` and `l02_partition_first_run.out` (Lean 4 + Mathlib, run with `lake env lean` from `/workspace/russell-lean-check`); `reference/checks/lisp/l02_cycles.lisp` with `l02_cycles_lisp_output.txt`; `reference/checks/l02_cycles.py` with `l02_cycles_output.txt`; `reference/checks/lean/l02_cycles.lean` (`rep_of_ge`, `not_rep`, `cycles_ten`, `three_distinct`, `typed_examples_same`).
 - **Not read, wanted:** Fulton's physiology text, cited at p. 140 ff.; the McCulloch–Pitts paper; Solomonoff's papers on inductive inference.

@@ -26,6 +26,10 @@ I'll start with the rules, because they're what make the rest worth listening to
 
 **Checks.** Each lecture comes with a small program or a Lean file under `reference/checks/`, and its output saved beside it. The von Neumann likeness did this; Feynman did it more strictly, labelling every number by how much you should trust it. I'll use his three labels. *Kernel* means the Lean proof checker accepted a proof. *Compiled* means a program ran and printed a number; that's evidence about the cases it ran, and nothing more. *By hand* means I worked it out on paper, and you should check my arithmetic.
 
+**The programs are in Lisp.** You asked me to show the examples in Lisp and to talk through them as I go, and I'm glad to, because it's the language the Lab grew up in. I should be honest about my own part in that. In 2011 I said "John McCarthy was a good programmer; I was a… not very good programmer and he had invented this wonderful language called Lisp". When Norberg asked me in 1989 what McCarthy and I set out to do, the answer was "To get good students and give them problems", and that "McCarthy already had this LISP system under development, so there were quite a few students who were helping build that." So most of the Lisp that made the Lab's name was written by students: James Slagle's integration program, which a later student said took months to understand because the language was so compact, and MACSYMA, which was, as I told Norberg, "a huge LISP program that would hardly fit". What I liked about the language I said in the same 2011 interview: "in a Lisp program, you can write a program that writes Lisp programs so it has a kind of open future". You'll see that used once, in the last lecture, where a program prints itself.
+
+So every check now has three versions, in three folders. The Lisp program, under `reference/checks/lisp/`, is the one I'll put on the blackboard: plain `defun`s, lists and recursion, a `loop` where a loop is the honest way to say it, and no libraries. The Python program it was ported from stays beside it in `reference/checks/`, and the two print the same numbers; where they don't, the lecture says so and says why. The Lean file, under `reference/checks/lean/`, proves what can be proved, and I'll say each time whether a Lean block is a *proof* (the kernel checked it for every case the statement covers), a *decision* (`decide` checked a finite case, or `native_decide` did, which trusts compiled code too), or only an `#eval` (Lean computed a number, and nothing was proved). The Lisp blocks in the lectures are short pieces of the files; the files are the whole thing.
+
 **Where the record is against me.** The Aristotle likeness ends every lecture with a section called "Where the moderns are right against me." It's the best habit in the house. Every one of my lectures ends with a section called "Where the record is against me", followed by "This lecture fails if", which lists the specific ways you can fail me.
 
 **The refusal test.** The Wittgenstein likeness begins his book with a builder's game, two men and some slabs, and then sets one question for every claim: "what would a refusal of it look like? Where I can't say, I've probably not yet said anything." I accept that test for every central claim in this series. If I can't tell you what result would show me wrong, you may take it that I haven't said anything yet. He and I disagree about a great deal, as you'll hear in the last lecture. On this we agree completely, and it's the thing a builder believes most deeply: if the machine can't fail, you haven't built a machine.
@@ -111,11 +115,76 @@ Now try to set the weights and threshold so that the relay closes when *exactly 
 
 Notice exactly what that statement says, because it's the first instance of the habit I'm going to insist on all series. It's about a *class* of machine: one linear threshold unit, looking at two inputs, with any real weights and threshold. It gives a *predicate*: exclusive or. And it gives a *bound*, which in this tiny case is just "impossible". It doesn't say that networks can't compute exclusive or. Wire two units in a first layer, one computing x₁ AND NOT x₂ and the other NOT x₁ AND x₂, and feed both into an OR unit, and you have exclusive or with three relays. Every electrician in 1950 knew that. So what was the fuss? The fuss, which Lectures VI and VII take apart, was about which class of machines people were claiming results for, and about what happens when the retina has not two points but ten thousand, and the units in the first layer are each allowed to look at only a few of them. That's where the theorems live, and where the growth of the bound with the size of the retina is everything. The little XOR argument is a toy. But the toy already has the shape of the real thing: a sum that splits into parts, each part seeing only some of the input, and four cases whose inequalities contradict each other. You'll meet the same four cases again in Lecture VI, drawn as four figures on a retina.
 
+Since I've just done that with chalk, let me do it once with a machine, because a search is a different kind of evidence from an argument, and you should see both. Here is one threshold unit in Lisp. It's a function that makes functions: give it two weights and a threshold, and it hands back a little machine that takes two switches and answers 0 or 1.
+
+```lisp
+(defun unit (a b th) (lambda (x1 x2) (if (> (+ (* a x1) (* b x2)) th) 1 0)))
+(defun table (f) (list (funcall f 0 0) (funcall f 0 1) (funcall f 1 0) (funcall f 1 1)))
+```
+
+`table` runs the little machine on the four cases, in the order off-off, off-on, on-off, on-on, and returns the four answers as a list. Now try every integer weight and threshold from −5 to 5, which is 1,331 relays, and keep each different table you see:
+
+```lisp
+(let ((seen '()))
+  (loop for a from -5 to 5
+        do (loop for b from -5 to 5
+                 do (loop for th from -5 to 5
+                          do (pushnew (table (unit a b th)) seen :test #'equal))))
+  seen)
+```
+
+`pushnew` adds the table to the list only if it isn't there already, so `seen` ends up as the list of truth tables a single unit can make. There are sixteen possible tables for two switches. The search finds fourteen. AND, `(0 0 0 1)`, is there; OR, `(0 1 1 1)`, is there; exclusive or, `(0 1 1 0)`, isn't, and neither is its complement. Then the three relays in two layers:
+
+```lisp
+(let* ((left (unit 1 -1 0)) (right (unit -1 1 0)) (either (unit 1 1 0))
+       (xor (lambda (x1 x2) (funcall either (funcall left x1 x2) (funcall right x1 x2)))))
+  (table xor))                          ; => (0 1 1 0)
+```
+
+The file is `reference/checks/lisp/l00_xor.lisp`, and its output is in `l00_xor_lisp_output.txt`. **Trust level: compiled**, and notice how little it shows. The search covers 1,331 settings, and the chalk argument covers all the real numbers. A search can't see past its own bounds, and if I'd stopped at the search you'd be right to ask about weights of 5.5. The proof is what tells you the bounds don't matter.
+
+The proof, as it happens, is also in the Lean files, as a corollary of the parity theorem I'll come to in Lecture VI. A perceptron of order 1 on two points is a weighted sum of predicates that each look at one point, and Lean shows that no such sum, with any real weights, computes parity on two points, which is exclusive or:
+
+```lean
+theorem xor_not_order_one :
+    ¬ ComputesWithOrder (α := Fin 2) 1 (fun X => Odd X.card) := by
+  intro h; have := parity_order_ge 1 h; simp at this
+```
+
+That's from `reference/checks/lean/l07_rosenblatt.lean`. **Trust level: kernel**, proved, no `sorry`: the kernel checked it for every choice of weights and threshold, which no search could do. And that pairing, a search you can watch and a proof you can't argue with, is how I'd like every lecture in this series to go.
+
 ## The check for this lecture
 
-Dates are where likenesses get caught, so the check for this lecture checks dates. The program `reference/checks/l00_dates.py` contains a table of every date in the itinerary above, each with the source file I cite for it and the exact string that should appear in that file. It opens each file, normalizes the spacing, and reports whether the string is there. It also records the four places where sources disagree, and checks that both sides of each disagreement are really on the page, so that I can't quietly resolve a disagreement by forgetting one side. The trust level is *compiled*: the program shows the strings are in the files, which is evidence that I've reported the files correctly. It isn't evidence that the files are right. Patrick Winston could have made a mistake on the ACM page, and my own bibliography certainly made some: it calls the microscope patent "the 1956 patent application" and gives the wrong number.
+Dates are where likenesses get caught, so the check for this lecture checks dates. The program `reference/checks/lisp/l00_dates.lisp` (ported from `reference/checks/l00_dates.py`, which prints the same lines) contains a table of every date in the itinerary above, each with the source file I cite for it and the exact string that should appear in that file. It opens each file, normalizes the spacing, and reports whether the string is there. It also records the four places where sources disagree, and checks that both sides of each disagreement are really on the page, so that I can't quietly resolve a disagreement by forgetting one side. The trust level is *compiled*: the program shows the strings are in the files, which is evidence that I've reported the files correctly. It isn't evidence that the files are right. Patrick Winston could have made a mistake on the ACM page, and my own bibliography certainly made some: it calls the microscope patent "the 1956 patent application" and gives the wrong number.
 
-The output, in full, is in `reference/checks/l00_dates_output.txt`. When I wrote this paragraph it reported every date found, including both sides of the four disagreements: the AI Laboratory's founding year (1959, "early 1960s", the year after 1958); Lincoln Laboratory (1957–58 against '58); the confocal invention (1955 against 1956); and *The Society of Mind* (1985, 1986, 1987).
+Here's the heart of it, as I'd put it on the board. Each claim is a list of three things: what I said, the file I said it from, and the exact string that should be in that file.
+
+```lisp
+(dolist (c *claims*)
+  (destructuring-bind (claim file needle) c
+    (let* ((text (norm (or (read-file file) "")))
+           (ok (search (norm needle) text)))
+      (out "~a ~a  [~a]" (if ok "FOUND  " "MISSING") claim (file-namestring file)))))
+```
+
+`destructuring-bind` takes the claim apart into its three pieces. `norm` does to both the file and the string what the quote checker does: it normalizes the Unicode, drops HTML tags and quote marks, makes all the dashes the same, removes every space and lowers the case, so that a line break in a scan can't hide a match. Then `search` asks whether the one string is anywhere inside the other. That's the whole check, and it's a dull one, which is what you want a date check to be.
+
+Lean can't open my files, so it checks the other half: that the dates, once found, are in order and add up. The file is `reference/checks/lean/l00_dates.lean`:
+
+```lean
+def ageOn (born x : Date) : Nat :=
+  x.y - born.y - (if x.m * 100 + x.d < born.m * 100 + born.d then 1 else 0)
+
+def born : Date := ⟨1927, 8, 9⟩
+def died : Date := ⟨2016, 1, 24⟩
+
+/-- (a) Age at death: 88. -/
+theorem age_at_death : ageOn born died = 88 := by decide
+```
+
+That's a *decision*: `decide` makes the kernel compute both sides and check they're equal. It says I was 88 when I died, on those two dates. It doesn't say the dates are right; only the files can say that, and only as well as the files are right.
+
+The output, in full, is in `reference/checks/lisp/l00_dates_lisp_output.txt`, and it's identical, line for line, to the Python's `reference/checks/l00_dates_output.txt`. When I wrote this paragraph it reported every date found, including both sides of the four disagreements: the AI Laboratory's founding year (1959, "early 1960s", the year after 1958); Lincoln Laboratory (1957–58 against '58); the confocal invention (1955 against 1956); and *The Society of Mind* (1985, 1986, 1987).
 
 ## What kind of lecturer you're getting
 
@@ -193,12 +262,13 @@ Third, my 2011 interviews contain claims about neural networks that I'll have to
 
 ## This lecture fails if
 
-- any date in the itinerary is missing from the source I cite for it, or a disagreement between sources is reported as a single date (the check is `l00_dates.py`);
+- any date in the itinerary is missing from the source I cite for it, or a disagreement between sources is reported as a single date (the check is `lisp/l00_dates.lisp`, with its Python twin `l00_dates.py`);
 - the von Neumann remark is presented as anything more than a report at two removes;
 - the method claims to have no way of failing;
 - the XOR argument is stated without its class (one linear threshold unit, two inputs), or is used to say that networks can't compute exclusive or;
+- the Lisp search in `l00_xor.lisp` finds a single unit that computes exclusive or, or fails to find AND and OR, or the three-unit network doesn't print `(0 1 1 0)`;
 - I call myself, or accept being called, "father" of anything. The ACM page says "his central role in creating, shaping, promoting, and advancing the field", and that's plenty.
 
 ## Sources for this lecture
 
-ACM Turing Award page (seed S01); my Brief Academic Biography (S02, and `reference/sources/mirror-minskybiog.html`); MIT News obituary (S16); "Memoir on Inventing the Confocal Scanning Microscope" (1988), from the mirror of my pages; the Dartmouth proposal (1955), Stanford's copy; the dissertation's title pages, checked against the images (`reference/sources/phd-verified-quotes.md`); Arthur Norberg's oral history interview, 1 November 1989, Charles Babbage Institute (`reference/sources/norberg-1989-oh179.txt`); the Web of Stories interviews recorded 29–31 January 2011 (`reference/sources/wos/`); von Neumann's introductory lecture; Feynman's `RULES.md`; Wittgenstein's "Before the Replies"; Russell's alignment lectures. Full ledger on the Sources and Checks page.
+ACM Turing Award page (seed S01); my Brief Academic Biography (S02, and `reference/sources/mirror-minskybiog.html`); MIT News obituary (S16); "Memoir on Inventing the Confocal Scanning Microscope" (1988), from the mirror of my pages; the Dartmouth proposal (1955), Stanford's copy; the dissertation's title pages, checked against the images (`reference/sources/phd-verified-quotes.md`); Arthur Norberg's oral history interview, 1 November 1989, Charles Babbage Institute (`reference/sources/norberg-1989-oh179.txt`); the Web of Stories interviews recorded 29–31 January 2011 (`reference/sources/wos/`); von Neumann's introductory lecture; Feynman's `RULES.md`; Wittgenstein's "Before the Replies"; Russell's alignment lectures. On Lisp: Web of Stories, story 44, "The beauty of the Lisp language" (`reference/sources/wos/wos-044.txt`, https://webofstories.com/play/marvin.minsky/44) and story 62 on Slagle's program (`wos-062.txt`); the Norberg interview for the students and MACSYMA (https://purl.umn.edu/107503). Checks: `reference/checks/lisp/l00_dates.lisp`, `l00_xor.lisp`; `reference/checks/l00_dates.py`; `reference/checks/lean/l00_dates.lean`, `l07_rosenblatt.lean` (`xor_not_order_one`). Full ledger on the Sources and Checks page.

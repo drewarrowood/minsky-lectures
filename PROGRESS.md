@@ -24,3 +24,12 @@ Drew (via parent, 21:37 ET): "Pull whatever sources you want." Save fetched sour
 - 00:13 README.md syllabus written.
 - 00:14 site built into docs/ (18 pages, 156 internal links, 0 broken).
 - 00:14 .gitignore (dissertation PDF, phd-ocr, third-party PDFs); git init; local commit c837209. NOT pushed. All steps done.
+- 01:58 Dec 7 (Lisp/Lean pass) L00-L12 lectures rewritten with Lisp blocks + Lean blocks; quotes 1324/0 missing; Lisp ports all in reference/checks/lisp/ (l06_euler SAME; l07 still running, PID 2872381, output file written on completion; placeholder @@L07D@@ in L07 to fill). Docs script: /workspace/minsky-lectures-work/edit_docs.py (README + sources-and-checks, needs @@ROSEN@@ filled in lisp_section.md). site/build.py has lisp/lean labels. .gitignore has numpy-src. Remaining: fill L07, run edit_docs.py, rebuild, commit as drewarrowood, git pull --rebase, push, verify.
+Mon Dec  7 02:49:03 EST 2026
+- 02:48 killed l07 PID 2872381 (95 min wall, 30 min CPU, stuck after part C with no D output). Profiling and speeding D (train-mlp 1500 epochs on 8000x16 with 64 hidden + least-squares).
+Mon Dec  7 02:53:53 EST 2026
+- 02:53 killed the quadratic to-dvec (ELT on lists) that stalled D; connected-p matches 11506; 20 MLP epochs 2.8s CPU / 9.8s wall (load ~35). Full l07 started via nohup, pid in minsky-lectures-work/l07.pid, log minsky-lectures-work/l07.log. Expected ~3.5 min CPU, ~12-20 min wall under load.
+Mon Dec  7 03:07:16 EST 2026
+- 03:04 l07 output IDENTICAL to Python (full size, 9m12s wall / 2m37s CPU). Filled @@L07D@@ and @@ROSEN@@. edit_docs.py run. check_quotes 1324/0. Words 107,613 -> 121,237. No @@ left. Site rebuild next (in this step).
+Mon Dec  7 03:26:32 EST 2026
+- 03:05 site rebuilt, 162 local links, 0 broken; lisp and lean fences labeled on lecture pages. Committing as drewarrowood, then git pull --rebase and push.

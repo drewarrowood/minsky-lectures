@@ -6,7 +6,7 @@
 
 **What this lecture establishes.** The 1965 paper makes three definite claims about machines that model themselves, and each can be checked.
 
-*Claim 1, a machine can contain a complete description of itself and still compute.* The paper says it's "possible to construct a Turing machine that can print out an entire description of itself and also execute an arbitrarily complicated computation". Class: programs. Predicate: *prints its own source exactly and also computes something else.* Measurement: a 279-character Python program prints its own source exactly, then prints fib(30) = 832040. (a) Compiled; that it's always possible is the recursion theorem, paraphrased.
+*Claim 1, a machine can contain a complete description of itself and still compute.* The paper says it's "possible to construct a Turing machine that can print out an entire description of itself and also execute an arbitrarily complicated computation". Class: programs. Predicate: *prints its own source exactly and also computes something else.* Measurement: a 296-character Lisp program prints its own source exactly, then prints fib(30) = 832040 (the Python version of the check does the same in 279 characters). (a) Compiled; that it's always possible is the recursion theorem, paraphrased.
 
 *Claim 2, a program can use itself as its own model.* Predicate: *the machine predicts its own answer to a hypothetical question by interpreting its own description, and the prediction matches what it actually does.* Measurement: right on all 25 hypothetical inputs; and it can examine a recorded run step by step. (a) Compiled, and nearly trivial, which is the paper's point.
 
@@ -63,8 +63,18 @@ Then the worry about paradox: "The notion of a machine containing a model of its
 **Check A.**
 
 ```text
-A. program of 279 characters prints its own source exactly: True; and also computes: # fib(30) = 832040
+A. program of 296 characters prints its own source exactly: True; and also computes: ;; fib(30) = 832040
 ```
+
+The checks are `reference/checks/lisp/l12_self_model.lisp`, ported from `reference/checks/l12_self_model.py`. Parts B and C print the same lines in both; A differs only in the length of the program and its comment character, because a Lisp program isn't a Python program; and D I'll come to, because it differs in an instructive way. Here's the program of Check A, the whole of it, as the check writes it out and runs it:
+
+```lisp
+(let ((s "(let ((s ~s))~%  (format t s s)~%  (format t \"~~&;; fib(30) = ~~d~~%\" ...)))~%"))
+  (format t s s)
+  (format t "~&;; fib(30) = ~d~%" (labels ((fib (n) (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2)))))) (fib 30))))
+```
+
+I've cut the middle of the string with three dots so it fits; the real string is the whole program. Read it slowly, because it's the trick of the whole lecture. `s` is a string that is the program, with a hole in it, the `~s`, where the string itself should go. `(format t s s)` prints `s`, using `s` as the pattern and filling the hole with `s` again, printed with its quotation marks and backslashes, so the copy can be read back in. What comes out is the program, exactly. Then the third line does something with no connection to the first two: it computes the thirtieth Fibonacci number, the slow way, by recursion. The check writes the program to a file, runs a fresh Lisp on it, and compares what comes out with the file, character by character.
 
 (a) Compiled. The program holds a template of itself as a string, prints the template filled in with itself, which reproduces the source exactly, and then computes something unrelated. That's the standard construction, and the recursion theorem says it's always possible: for any computation you like, there's a program that has its own complete description available and performs that computation. The paper's point is exactly right, and it's important. A machine can contain *all* of itself, not just a sketch, without an infinite regress, because the description is a finite string that the machine reads, not a miniature machine that has to contain another miniature.
 
@@ -78,6 +88,15 @@ A. program of 279 characters prints its own source exactly: True; and also compu
 B. machine predicts its own answer on 25 hypothetical inputs by interpreting its own description; prediction == actual run: True
 B. it can also examine a recorded run step by step: n=5 took 28 steps; first steps [(0, 'set'), (1, 'set'), (2, 'jz'), (3, 'add'), (4, 'swap')]
 ```
+
+The machine is seven instructions, and it's a list:
+
+```lisp
+(defparameter *prog*
+  '((set a 0) (set b 1) (jz n 7) (add a b) (swap a b) (dec n) (jmp 2)))
+```
+
+Set a to 0 and b to 1. If n is zero, jump to 7, which is past the end, so stop. Otherwise add b into a, swap them, take one from n, and go back to the test. When it stops, a holds fib(n). `run-machine` is the interpreter: it keeps a program counter `pc`, looks up `(nth pc prog)`, and does what the first word of the instruction says, with an `ecase` that has one branch for each of the six kinds of instruction. Because the program is a list, the machine can hold its own description as data and run it on any input it likes; that's Lisp's oldest trick, code and data are the same stuff, and it's why I wanted this lecture in Lisp. Asked a hypothetical question, *what would you answer if n were 17?*, the machine doesn't guess: it calls `run-machine` on its own `*prog*` with n set to 17.
 
 (a) Compiled, and I'll be blunt about how little it shows: a machine that answers hypothetical questions about itself by running its own program on the hypothetical input will get the right answer, because it's doing the same computation. That's the paper's claim, that "a program can use itself as its own model", and it's true and easy. The second line is the other half of the paper's sentence, that a machine can, "given enough memory", examine "all the details of its operation in some previously recorded state."
 
@@ -99,6 +118,34 @@ C. predictor 'simulate, depth 5': predicts its contrary outputs 1; the contrary 
 C. predictor 'simulate, depth 50': predicts its contrary outputs 0; the contrary actually outputs 1; right: False
 C. for every predictor P, contrary(P) does 1 - P(contrary(P)); no P is right about it (diagonal argument)
 ```
+
+Here's the contrary program, which in Lisp is three lines:
+
+```lisp
+(defun contrary (predictor)
+  (let (prog)
+    (setf prog (lambda () (- 1 (funcall predictor prog))))
+    prog))
+```
+
+`prog` is a function of no arguments, a program you can run. Running it asks the predictor *what will `prog` output?*, handing the predictor `prog` itself, and outputs 1 minus the answer. The `let` and `setf` are there so that the lambda can refer to itself: it's created first, and then the name is pointed at it. A predictor that tries to simulate `prog` has to run `prog`, which calls the predictor, which runs `prog` again; the simulating predictors in the check count how deep they've gone and guess 0 when they hit their limit, and whatever they guess at the bottom, the answer flips at every level back up, and comes out wrong at the top.
+
+Lean proves this for every predictor, not just the five I tried, in `reference/checks/lean/l12_self_model.lean`:
+
+```lean
+theorem contrary_wins {α : Type} (predict : α → α → Bool) (run : α → Bool) (c : α → α)
+    (hc : ∀ a, run (c a) = !predict a (c a)) (a : α) : predict a (c a) ≠ run (c a) := by
+  rw [hc a]; cases predict a (c a) <;> decide
+
+theorem no_universal_predictor {α : Type} (predict : α → α → Bool) :
+    ¬ ∀ g : α → Bool, ∃ a, predict a = g := by
+  intro h
+  obtain ⟨a, ha⟩ := h (fun a => !predict a a)
+  have := congrFun ha a
+  cases hp : predict a a <;> simp [hp] at this
+```
+
+Read `predict a b` as *what predictor a says program b will output*, and `run b` as what b actually does. The hypothesis `hc` says c a is a contrary for a: it does the opposite of what a predicts about it. The conclusion is that a is wrong about c a. **Proved**, for any type of programs whatever; the only case split is on the two possible predictions, and `decide` handles each. The second theorem is the same diagonal in its plainest form, Cantor's: no table of predictions lists every behaviour, because the behaviour *do the opposite of what row a says about a* isn't in any row. Also **proved**, no `sorry`. Parts A, B and D have no Lean version; they're about running programs and timing them.
 
 (a) Theorem, paraphrased, and compiled. Take any procedure P that predicts whether a program will output 0 or 1. Build the program that asks P what it, this very program, will output, and outputs the other. Whatever P says, it's wrong. A predictor that simulates the program runs into itself, and has to stop somewhere and guess; whatever it guesses, the contrary program does the opposite. That's the diagonal argument, the same one under the halting theorem and, in another dress, under Gödel's.
 
@@ -125,12 +172,22 @@ The paper's last technical question is the one I'd most like to have been able t
 **Check D.**
 
 ```text
+D. fib(3000) same answer: True; interpreted / executed time: 5.0x; interpreted with a full step trace: 7.1x; steps traced 15003
+```
+
+The Python check, on the same computation, printed this:
+
+```text
 D. fib(3000) same answer: True; interpreted / executed time: 108.9x; interpreted with a full step trace: 171.9x; steps traced 15003
 ```
 
-(a) Compiled. The same computation, run through a little interpreter that looks at each instruction before obeying it, is about a hundred times slower than running it directly, and nearly two hundred times slower if the interpreter also keeps a record of each step for later examination. The ratio depends on the machine and the language; the order of magnitude doesn't change much. That's Feynman rule 31, *Space, route or bill?*, applied to self-inspection: the bill for being able to look at what you're doing is paid in speed, and you pay it on every step.
+(a) Compiled. The same computation, run through the little interpreter of Check B, which looks at each instruction before obeying it, is slower than running it directly, and slower again if the interpreter also keeps a record of each step for later examination. In Lisp it's a few times slower. On this box, which is shared and busy, I ran it three times and got 2.2, 3.0 and 5.0 times for the interpreter, and 3.3, 5.2 and 7.1 with the trace; the file holds the last run. In Python it was about a hundred times slower, and nearly two hundred with the trace.
 
-(b) What it suggests, and I'd only say *suggests*: if a brain has anything like the distinction, it can't afford to run much of itself interpretively. Most of what it does would have to be compiled and invisible to it, with a thin slow layer that can be watched. That fits the 1982 claim, which I'll come to, that "people are only very slightly self-aware". It doesn't prove it. A brain isn't a Python interpreter, and the cost of inspection in neurons is unknown to me. What the check shows is that inspection is never free, so a self-aware machine is a machine that's chosen what to watch.
+I'd written, when the check was in Python, that the ratio depends on the machine and the language and the order of magnitude doesn't change much. The Lisp port refuted the second half of that sentence, and I've left the refutation in. My guess at the reason, and it's a guess, because I haven't timed the pieces separately: in Lisp, both the direct loop and the interpreter are compiled to machine instructions, so the interpreter's extra work is a few list lookups per step; in Python, the direct loop is a handful of the interpreter's own operations per step, and my interpreter, written in Python, costs many of those operations for each of its steps. So the ratio isn't a fact about interpretation. It's a fact about how much more an interpreted step costs than a direct one, *in whatever the interpreter is made of*.
+
+That's Feynman rule 31, *Space, route or bill?*, applied to self-inspection: the bill for being able to look at what you're doing is paid in speed, and you pay it on every step.
+
+(b) What it suggests, and I'd only say *suggests*: if a brain has anything like the distinction, it can't afford to run much of itself interpretively. Most of what it does would have to be compiled and invisible to it, with a thin slow layer that can be watched. That fits the 1982 claim, which I'll come to, that "people are only very slightly self-aware". It doesn't prove it. A brain isn't a Lisp or a Python interpreter, and the two languages just disagreed with each other about the size of the bill by a factor of twenty or more, so the cost of inspection in neurons is certainly unknown to me. What the check shows is that inspection is never free, so a self-aware machine is a machine that's chosen what to watch.
 
 ## Why people think computers can't
 
@@ -208,7 +265,7 @@ Leibniz's likeness insists the objection is "is about explanation, not about the
 
 There are two premises I might deny. One is that walking through the parts would show everything there is. The other is that a perception must be something over and above what the parts do. I deny the second. And I want to say exactly what I concede about the first, because that's where Leibniz is right.
 
-Take Check A. Enlarge the 279-character program, and its interpreter, and the computer it runs on, to the size of a mill, and walk through. You'll see transistors switching, charges moving, a clock. You won't see *prints its own source*. Nothing you could point to in any room of the mill is the self-printing. And yet the self-printing is entirely a matter of what the parts do: there's nothing over and above the switching, and if you change the switching, the self-printing goes. Where is it, then? It's in a description of the switching at the right level, one that groups the charges into characters, the characters into a template and its filling-in, and notices that the output equals the template's source. The walker can't see it because the walker is looking at the wrong level of description, not because there's a further thing.
+Take Check A. Enlarge the 296-character program, and its interpreter, and the computer it runs on, to the size of a mill, and walk through. You'll see transistors switching, charges moving, a clock. You won't see *prints its own source*. Nothing you could point to in any room of the mill is the self-printing. And yet the self-printing is entirely a matter of what the parts do: there's nothing over and above the switching, and if you change the switching, the self-printing goes. Where is it, then? It's in a description of the switching at the right level, one that groups the charges into characters, the characters into a template and its filling-in, and notices that the output equals the template's source. The walker can't see it because the walker is looking at the wrong level of description, not because there's a further thing.
 
 That's the three-place model relation of 1965 at work. Whether the mill contains an explanation depends on what questions the walker brings and what model he uses to answer them. A walker who brings the question *what is this charge doing?* gets an answer at every step and never gets the self-printing. A walker who brings the question *what does the output have to do with the program text?* gets it in one look at the description. Same mill, different B.
 
@@ -261,7 +318,7 @@ Twelve lectures, one theorem book, and a lot of my own sentences checked against
 
 ## This lecture fails if
 
-- Check A's program doesn't print its own source exactly, or Check C finds a predictor that's right about its own contrary program. (The output above says neither happened; rerun `reference/checks/l12_self_model.py`.)
+- Check A's program doesn't print its own source exactly, or Check C finds a predictor that's right about its own contrary program. (The output above says neither happened; rerun `reference/checks/lisp/l12_self_model.lisp`, or its Python original `reference/checks/l12_self_model.py`.)
 - The Gödel answer states the *any depth* claim as a theorem, or describes Chapter 5 or Chapter 13 as read.
 - The Rosenblatt answer makes him a straw man, implies he couldn't answer, or says anything about how he died.
 - The Leibniz answer says *the mill is enough* without naming the denied premise, quotes §17 beyond the verified phrase, or makes Leibniz a vitalist.
@@ -277,4 +334,4 @@ Twelve lectures, one theorem book, and a lot of my own sentences checked against
 - Wittgenstein, *The Blue and Brown Books*, scan page 61 (printed 47 per the site's metadata), Wikilivres archive copy, not proofread (bluebook-p61.txt); *Philosophische Untersuchungen* §§281, 359, 360, German (wittgenstein-writings/text/w-pi.txt). Translations mine.
 - Leibniz, *Monadologie* §17 (only the phrase verified in leibniz-mill.md), §§26, 28 (French, as quoted in Lecture IX); leibniz-mill.md for the condition.
 - Likenesses quoted exactly: Russell, "The logic inside the logic" and essays; Gödel lectures; Wittgenstein lectures; Feynman rules 23, 31.
-- Check: `reference/checks/l12_self_model.py`, output `reference/checks/l12_self_model_output.txt`.
+- Check: `reference/checks/lisp/l12_self_model.lisp`, output `reference/checks/lisp/l12_self_model_lisp_output.txt` (compiled; B and C identical to the Python original `reference/checks/l12_self_model.py`, output `reference/checks/l12_self_model_output.txt`; A differs in program length, 296 against 279 characters; D's ratios differ, Lisp 2.2–5.0x and 3.3–7.1x across three runs on a loaded box, Python 108.9x and 171.9x). Lean `reference/checks/lean/l12_self_model.lean` (`contrary_wins` and `no_universal_predictor`, proved).

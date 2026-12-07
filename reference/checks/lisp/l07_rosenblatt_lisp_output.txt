@@ -1,0 +1,10 @@
+A. parity on 6 points, fixed random A-units, only output weights free (feasible draws):
+   fan-in 2: N=8:0/20 N=16:0/20 N=32:0/20 N=64:0/20 N=128:0/20 N=256:0/20
+   fan-in 4: N=8:0/20 N=16:0/20 N=32:0/20 N=64:0/20 N=128:0/20 N=256:0/20
+   fan-in 6: N=8:0/20 N=16:0/20 N=32:0/20 N=64:13/20 N=128:20/20 N=256:20/20
+B. perceptron rule on XOR, raw inputs: cycle (weight vector repeats at end of epoch) after 3 epochs; with the order-2 mask x1*x2 added: converged after 8 epochs
+C. back-propagation, 2n tanh hidden units, parity, seeds reaching 100%: n=2:10/10 n=3:10/10 n=4:10/10 n=5:10/10 n=6:9/10 n=7:9/10 n=8:7/10
+D. connectedness, 4x4, 11506 of 65536 figures connected; test-set majority baseline 0.827
+   order-1 linear (least squares): train 0.849 test 0.853
+   order-2 features (least squares): train 0.902 test 0.905
+   back-propagation, 64 hidden units, 8,000 training figures: train 1.000 test 0.977

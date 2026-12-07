@@ -1,0 +1,12 @@
+confocal (both pinholes)         relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
+    1.0000 0.6000 0.2727 0.0857 0.0148 0.0037 0.0009 0.0001
+illumination pinhole only        relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
+    1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+detection pinhole only           relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
+    1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+no pinholes (widefield-like)     relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
+    1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+closed form a^2/(a^2+2w^2) vs numeric (confocal): max relative difference 1.00e-06
+100-um slab, confocal    : fraction of detected light from |z| <= 1 um: 0.718
+100-um slab, no pinholes : fraction of detected light from |z| <= 1 um: 0.025
+Airy pattern half-maximum at v = 1.6163; product of two Airy patterns: v = 1.1603; FWHM ratio 0.7178

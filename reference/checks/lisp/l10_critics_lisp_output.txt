@@ -1,0 +1,13 @@
+A. 2000 random finite-state A-brains (10..5000 states): loop caught in 2000/2000; detection step <= 2.92 x (loop start + loop length); B stores 2 states
+B. crossing the road (30 steps)     repetition critic fires at 12; progress critic fires at None
+B. same shelf, glasses not there    repetition critic fires at 12; progress critic fires at 6
+B. pacing back and forth            repetition critic fires at None; progress critic fires at 7
+B. maze detour: shortest path 20 moves, Manhattan distance to goal goes 2 -> max 11 -> 0; progress critic (k=6) fires at move 6; with true path distance it fires at None
+C. 3000 random 7-instruction 2-counter programs, input r0 = 0, B-brain budget 200 steps: halted 1042, exact repeat caught 859, flagged stuck 1099
+C.   of those flagged stuck: halted by step 20000 0 (latest at step -), repeat found later 0, still running 1099
+C. 3000 random 7-instruction 2-counter programs, input r0 random in 0..300, B-brain budget 200 steps: halted 1114, exact repeat caught 613, flagged stuck 1273
+C.   of those flagged stuck: halted by step 20000 79 (latest at step 860), repeat found later 159, still running 1035
+C. no budget is right for every input: the halting theorem (Lecture V) says no B-brain decides 'will A ever finish' for all A
+D. newton   : smooth 535/535 (11 evals); flat 39/482 (7 evals); kinked 0/483 (33 evals); all 574/1500, mean evals 17
+D. bisection: smooth 535/535 (32 evals); flat 482/482 (28 evals); kinked 483/483 (45 evals); all 1500/1500, mean evals 35
+D. selector : smooth 535/535 (14 evals); flat 482/482 (31 evals); kinked 483/483 (49 evals); all 1500/1500, mean evals 30

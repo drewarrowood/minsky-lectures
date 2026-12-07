@@ -1,6 +1,6 @@
 # Sources and Checks
 
-*The ledger for the thirteen Minsky lectures: how every quotation was checked, the runnable check behind each lecture and its saved output, the shelf with URLs and fetch dates, the date disagreements named in the lectures, what was paraphrased or left unread, and the items that need a browser or a library.*
+*The ledger for the thirteen Minsky lectures: how every quotation was checked, the runnable check behind each lecture in Lisp, Python and Lean and its saved output, the shelf with URLs and fetch dates, the date disagreements named in the lectures, what was paraphrased or left unread, and the items that need a browser or a library.*
 
 ## 1. The quotation check
 
@@ -11,7 +11,7 @@ Caveat: a quotation found only in the seed files (`/workspace/minsky-seed/`) is 
 **Result of the full run** (`python3 reference/check_quotes.py`, output in `reference/check_quotes_output.txt`):
 
 ```text
-2026-12-06-00-introductory-lecture.md: 107 quotations checked, 0 not found
+2026-12-06-00-introductory-lecture.md: 113 quotations checked, 0 not found
 2026-12-06-01-forty-neurons.md: 90 quotations checked, 0 not found
 2026-12-06-02-the-brain-model-problem.md: 89 quotations checked, 0 not found
 2026-12-06-03-steps.md: 115 quotations checked, 0 not found
@@ -20,34 +20,80 @@ Caveat: a quotation found only in the seed files (`/workspace/minsky-seed/`) is 
 2026-12-06-06-the-theorems.md: 70 quotations checked, 0 not found
 2026-12-06-07-interference.md: 97 quotations checked, 0 not found
 2026-12-06-08-frames.md: 113 quotations checked, 0 not found
-2026-12-06-09-k-lines.md: 109 quotations checked, 0 not found
+2026-12-06-09-k-lines.md: 110 quotations checked, 0 not found
 2026-12-06-10-the-emotion-machine.md: 111 quotations checked, 0 not found
 2026-12-06-11-logical-vs-analogical.md: 120 quotations checked, 0 not found
 2026-12-06-12-answering-the-room.md: 130 quotations checked, 0 not found
-TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)
+TOTAL: 1324 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)
 ```
 
 ## 2. The lectures, their checks and the saved outputs
 
 | Lecture | File | Words | Quotations / not found | Check |
 |---|---|---|---|---|
-| Introductory Lecture: A Builder's Itinerary | `2026-12-06-00-introductory-lecture.md` | 8,054 | 107 / 0 | `l00_dates.py` |
-| Lecture I. Forty Neurons and a Bicycle Chain | `2026-12-06-01-forty-neurons.md` | 8,109 | 90 / 0 | `l01_snarc.py` |
-| Lecture II. The Brain-Model Problem | `2026-12-06-02-the-brain-model-problem.md` | 8,170 | 89 / 0 | `l02_cycles.py`, `l02_partition.lean` |
-| Lecture III. Steps | `2026-12-06-03-steps.md` | 8,031 | 115 / 0 | `l03_steps.py` |
-| Lecture IV. One Point at a Time | `2026-12-06-04-one-point-at-a-time.md` | 8,051 | 87 / 0 | `l04_confocal.py` |
-| Lecture V. Finite Machines | `2026-12-06-05-finite-machines.md` | 8,842 | 79 / 0 | `l05_machines.py`, `l05_spheres.py` |
-| Lecture VI. The Theorems | `2026-12-06-06-the-theorems.md` | 8,223 | 70 / 0 | `l06_euler.py`, `l06_theorems.py` |
-| Lecture VII. Interference | `2026-12-06-07-interference.md` | 8,043 | 97 / 0 | `l07_rosenblatt.py` |
-| Lecture VIII. Frames | `2026-12-06-08-frames.md` | 8,145 | 113 / 0 | `l08_frames.py` |
-| Lecture IX. K-Lines | `2026-12-06-09-k-lines.md` | 8,071 | 109 / 0 | `l09_klines.py` |
-| Lecture X. The Emotion Machine | `2026-12-06-10-the-emotion-machine.md` | 8,108 | 111 / 0 | `l10_critics.py` |
-| Lecture XI. Logical vs. Analogical | `2026-12-06-11-logical-vs-analogical.md` | 8,450 | 120 / 0 | `l11_neat_scruffy.py` |
-| Lecture XII. Answering the Room | `2026-12-06-12-answering-the-room.md` | 9,316 | 130 / 0 | `l12_self_model.py` |
+| Introductory Lecture: A Builder's Itinerary | `2026-12-06-00-introductory-lecture.md` | 9,330 | 113 / 0 | `l00_dates.lisp`, `l00_xor.lisp` (Lisp); `l00_dates.py` (Python); Lean in `lean/` |
+| Lecture I. Forty Neurons and a Bicycle Chain | `2026-12-06-01-forty-neurons.md` | 8,785 | 90 / 0 | `l01_snarc.lisp` (Lisp); `l01_snarc.py` (Python); Lean in `lean/` |
+| Lecture II. The Brain-Model Problem | `2026-12-06-02-the-brain-model-problem.md` | 9,396 | 89 / 0 | `l02_cycles.lisp` (Lisp); `l02_cycles.py` (Python); Lean in `lean/` (including `l02_partition.lean`) |
+| Lecture III. Steps | `2026-12-06-03-steps.md` | 8,790 | 115 / 0 | `l03_steps.lisp` (Lisp); `l03_steps.py` (Python); Lean in `lean/` |
+| Lecture IV. One Point at a Time | `2026-12-06-04-one-point-at-a-time.md` | 8,880 | 87 / 0 | `l04_confocal.lisp` (Lisp); `l04_confocal.py` (Python); Lean in `lean/` |
+| Lecture V. Finite Machines | `2026-12-06-05-finite-machines.md` | 10,116 | 79 / 0 | `l05_machines.lisp`, `l05_spheres.lisp` (Lisp); `l05_machines.py`, `l05_spheres.py` (Python); Lean in `lean/` |
+| Lecture VI. The Theorems | `2026-12-06-06-the-theorems.md` | 10,159 | 70 / 0 | `l06_euler.lisp`, `l06_theorems.lisp` (Lisp); `l06_euler.py`, `l06_theorems.py` (Python); Lean in `lean/` |
+| Lecture VII. Interference | `2026-12-06-07-interference.md` | 8,914 | 97 / 0 | `l07_rosenblatt.lisp` (Lisp); `l07_rosenblatt.py` (Python); Lean in `lean/` |
+| Lecture VIII. Frames | `2026-12-06-08-frames.md` | 9,047 | 113 / 0 | `l08_frames.lisp`, `l08_party_frame.lisp` (Lisp); `l08_frames.py` (Python); Lean in `lean/` |
+| Lecture IX. K-Lines | `2026-12-06-09-k-lines.md` | 8,989 | 110 / 0 | `l09_klines.lisp`, `l09_red_paint.lisp` (Lisp); `l09_klines.py` (Python); Lean in `lean/` |
+| Lecture X. The Emotion Machine | `2026-12-06-10-the-emotion-machine.md` | 8,911 | 111 / 0 | `l10_critics.lisp` (Lisp); `l10_critics.py` (Python); Lean in `lean/` |
+| Lecture XI. Logical vs. Analogical | `2026-12-06-11-logical-vs-analogical.md` | 9,451 | 120 / 0 | `l11_neat_scruffy.lisp` (Lisp); `l11_neat_scruffy.py` (Python); Lean in `lean/` |
+| Lecture XII. Answering the Room | `2026-12-06-12-answering-the-room.md` | 10,469 | 130 / 0 | `l12_self_model.lisp` (Lisp); `l12_self_model.py` (Python); Lean in `lean/` |
 
-Total words in the lectures: 107,613. Python checks run with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`; the Lean file in Lecture II is checked with Lean 4 and its output saved.
+Total words in the lectures: 121,237. Python checks run with `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`; the Lean file in Lecture II is checked with Lean 4 and its output saved.
 
 **Lean versions.** Every check also has a Lean 4 file with the same name in `reference/checks/lean/` (Lean v4.34.1, Mathlib v4.34.1; `lake build` succeeds, 0 `sorry`). Proved for all sizes, each (a) theorem: parity on `n` points has order exactly `n` (`parity_order_ge`, `parity_order_le`); the Gamba-style two-level net computes parity for every `n` (`gamba_parity`); for every `m`, predicates spanning fewer than `m` columns cannot compute connectedness on the four Theorem 0.8 figures (`theorem_0_8`); the sharp threshold in the p. 5-18 arithmetic is `s² − s` (`rep_of_ge`, `not_rep`). Checked on a finite case, each (a) theorem: "connected OR hole" is not of order 2 on the 3 × 3 retina (`connected_or_hole_not_order_two`, uses `native_decide`); N = 10, /F/ = {2, 3} has exactly three gap cycles and the two examples typed on p. 5-17 are the same one (`cycles_ten`, `typed_examples_same`, by `decide`). The side-by-side table of every Python check and its Lean file, and what is proved for all sizes versus checked on a finite case, is in [`reference/checks/lean/README.md`](https://github.com/drewarrowood/minsky-lectures/blob/main/reference/checks/lean/README.md); the axioms each theorem uses are in `reference/checks/lean/axioms_output.txt`.
+
+### 2.1 The Lisp versions and how they compare with Python
+
+The lectures show their checks in Common Lisp. Every Python check `reference/checks/lNN_name.py` has a port `reference/checks/lisp/lNN_name.lisp`, run with `sbcl --script` (SBCL 2.5.2), whose output is saved as `reference/checks/lisp/lNN_name_lisp_output.txt`. The Python files are unchanged. Each Lisp output was compared with the Python output by `diff`:
+
+| Lisp file | Same output as Python? |
+|---|---|
+| `l00_dates.lisp` | identical |
+| `l01_snarc.lisp` | identical (same MT19937 stream as Python's `random`) |
+| `l02_cycles.lisp` | identical (eigenvalues by Hessenberg QR, printed to the same digits) |
+| `l03_steps.lisp` | identical |
+| `l04_confocal.lisp` | identical (Bessel J1 and Airy computed in Lisp) |
+| `l05_machines.lisp` | identical |
+| `l05_spheres.lisp` | E1, E3 and the 8/8 count identical; E2's two residuals differ in rounding noise (Lisp 5.61e-31 and 8.84e-30, Python 6.71e-31 and 6.20e-30), both far below any tolerance |
+| `l06_euler.lisp` | identical (22 min 38 s wall clock, 4 min 49 s CPU, on a loaded box) |
+| `l06_theorems.lisp` | identical (part B computed in exact rationals) |
+| `l07_rosenblatt.lisp` | identical (the first port stalled in part D on a quadratic list-to-array conversion; after filling the design matrices directly into double-float arrays, the whole check ran in 9 min 12 s wall, 2 min 37 s CPU, on a loaded box, same sizes as the Python) |
+| `l08_frames.lisp` | identical |
+| `l09_klines.lisp` | identical |
+| `l10_critics.lisp` | identical |
+| `l11_neat_scruffy.lisp` | identical (435 trials of part B have a score tie at the cut; the printed rates are unaffected) |
+| `l12_self_model.lisp` | B and C identical. A: the self-printing program is 296 characters in Lisp, 279 in Python, and its comment starts `;;` instead of `#`. D: same answer and same 15,003 steps; the interpreter-to-direct time ratio is 2.2x, 3.0x and 5.0x over three runs on a loaded box (3.3x, 5.2x, 7.1x with the trace; the file keeps the last run), against Python's 108.9x and 171.9x. Lecture XII discusses the difference. |
+
+Three Lisp examples have no Python twin and were written for the lectures: `l00_xor.lisp` (Introductory Lecture), `l08_party_frame.lisp` (Lecture VIII) and `l09_red_paint.lisp` (Lecture IX). Their outputs are saved beside them.
+
+The random checks match because `random-streams.lisp` reproduces Python's Mersenne Twister and NumPy's PCG64 with SeedSequence (and its normal and bounded-integer draws) bit for bit. The NumPy C and Cython source read for that port is kept locally in `reference/sources/numpy-src/` and not committed (see `.gitignore`); it is NumPy's own BSD-licensed code. The linear programs (the perceptron-order checks in Lectures VI, VII and XI) are solved by `linear-programs.lisp`, a phase-1 simplex on the Farkas system with Dantzig pricing, Bland's rule after long degenerate runs, a Harris ratio test and a small right-hand-side perturbation; it gives the same yes/no answers as SciPy's HiGHS on every case printed.
+
+### 2.2 Lean next to the Lisp
+
+Each Lisp example in a lecture that has a Lean counterpart has the Lean statement quoted beside it, copied from `reference/checks/lean/`, with how Lean checks it:
+
+- **Introductory Lecture:** `xor_not_order_one` (proved); `ageOn`, `age_at_death` (`decide`; checks the arithmetic of the ages, not the sources).
+- **I:** `reward_up`, `reward_le_one` (proved); the reward table is computed with `#eval` on Lean's own generator.
+- **II:** `minsky_5_18` excerpt, `rep_of_ge`, `not_rep` (proved for every s); `cycles_ten` (proved by a general lemma plus `decide`); `typed_examples_same` (`decide`).
+- **III:** `mesa_flat`, `islands_factor`, `worst_cases` (`decide`).
+- **IV:** `rel`, `table`, `rel_antitone` (proved); `slabFraction` (`#eval` only).
+- **V:** `borsuk_ulam_circle` (proved); `tagStep`, `wiki_example` (`decide`); `de_mol_collatz` (`native_decide`).
+- **VI:** `theorem_0_8` (proved for every m); `parity_order_ge`, `parity_order_le` (proved for every n); `gamba_parity` (proved for every n); `connected_or_hole_not_order_two` (3 × 3 retina only, `native_decide`).
+- **VII:** `epoch`, `rule_on_xor` (`decide`); `xor_not_order_one` (proved).
+- **VIII:** `most`, `all'`, `most_fails` (`decide`); `all_holds` (proved).
+- **IX:** `accumulate_box_chair_table` (`decide`); `accumulate_antitone` (proved).
+- **X:** `must_repeat` (proved for every finite type); `brent` (`#eval` only).
+- **XI:** `differences` (`decide`).
+- **XII:** `contrary_wins`, `no_universal_predictor` (proved).
+
+Lisp examples with **no Lean counterpart**, because they are numerical, random or timed, or have not been formalised: the eigenvalues, Laplacian map and spread of Lecture II (parts A–C); the hill-climber runs of Lecture III (A); the Airy and Bessel computations of Lecture IV; the Nelder–Mead sphere runs E1–E3 (only the circle case of Borsuk–Ulam is proved), the Post tag runs (C) and the two-counter machines (D, F) of Lecture V; the polynomial of Lecture VI part B, the 3 × 4 retina results of `l06_euler`, and the fact that order 3 is enough (an LP only); Lecture VII parts A, C and D; Lecture VIII parts A, C and D and the party frame; Lecture IX parts A, C and D and the red-paint K-line; Lecture X parts B, C and D; Lecture XI parts B, C and D; Lecture XII parts A, B and D. Lecture I's Lisp table and the Introductory Lecture's date check have Lean files that check only their arithmetic, not the same run.
 
 ### `l00_dates_output.txt` (from `l00_dates.py`)
 

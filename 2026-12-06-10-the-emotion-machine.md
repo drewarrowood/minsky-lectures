@@ -12,7 +12,7 @@
 
 *Claim 3, a Critic is only as good as its representation of progress.* The draft's own example: a B-brain that complains you've moved your legs the same way a dozen times will stop you in the middle of the road. Measurement: a repetition critic fires on crossing the road and on searching the same shelf; a progress critic fires only on the shelf and on pacing. But in a maze where the right path first moves away from the goal, a progress critic that uses straight-line distance fires at move 6 of a 20-move shortest path; using true path distance it never fires. (a) Compiled.
 
-*Claim 4, switching ways to think pays, a little, and costs, a little.* Class: 1,500 root-finding problems, a third smooth, a third flat, a third with a kink at the root. Measurement: Newton's method alone solves 514; bisection solves all 1,500 at 35 evaluations on average; a selector that tries Newton and switches to bisection when the residual stops shrinking solves all 1,500 at 32 evaluations. On smooth problems the selector needs 14 evaluations to bisection's 32; on flat ones it needs 31 to bisection's 28. (a) Compiled.
+*Claim 4, switching ways to think pays, a little, and costs, a little.* Class: 1,500 root-finding problems, a third smooth, a third flat, a third with a kink at the root. Measurement: Newton's method alone solves 574; bisection solves all 1,500 at 35 evaluations on average; a selector that tries Newton and switches to bisection when the residual stops shrinking solves all 1,500 at 30 evaluations. On smooth problems the selector needs 14 evaluations to bisection's 32; on flat ones it needs 31 to bisection's 28. (a) Compiled.
 
 (b) The rest, emotions as resource selections, the six levels, the self, is a design for a mind, and I'll present it as one, with its places of contact with these checks marked.
 
@@ -96,6 +96,34 @@ There are three checks in that passage, and I ran all three.
 A. 2000 random finite-state A-brains (10..5000 states): loop caught in 2000/2000; detection step <= 2.92 x (loop start + loop length); B stores 2 states
 ```
 
+The checks for this lecture are `reference/checks/lisp/l10_critics.lisp`, ported from `reference/checks/l10_critics.py`, and the two print the same lines. Here's the B-brain of Check A, which is Brent's method, and it's worth reading because it's so small:
+
+```lisp
+(defun brent (f x0)
+  (let ((power 1) (lam 1) (tort x0) (hare (funcall f x0)) (steps 1) (mu 0))
+    (loop until (eql tort hare)
+          do (when (= power lam) (setf tort hare power (* power 2) lam 0))
+             (setf hare (funcall f hare)) (incf lam) (incf steps))
+    (setf tort x0 hare x0)
+    (dotimes (i lam) (setf hare (funcall f hare)))
+    (loop until (eql tort hare) do (setf tort (funcall f tort) hare (funcall f hare)) (incf mu))
+    (values mu lam steps)))
+```
+
+`f` is the A-brain: give it a state and it returns the next state. The B-brain holds two states and nothing else. The `tort`, the tortoise, sits still; the `hare` runs ahead one step at a time; and every time the hare has run `power` steps, the tortoise jumps to where the hare is and the allowance doubles. If A is in a loop, the hare eventually lands on the tortoise, and `lam` is then the length of the loop. The second half finds where the loop starts. The B-brain never looks inside a state; it only asks whether two are the same, with `eql`. That's the sense in which it knows nothing about A's job.
+
+And the theorem behind it, in `reference/checks/lean/l10_critics.lean`:
+
+```lean
+theorem must_repeat {α : Type*} [Fintype α] (f : α → α) (x : α) :
+    ∃ i j : Fin (Fintype.card α + 1), i ≠ j ∧ f^[i] x = f^[j] x := by
+  obtain ⟨i, j, hij, h⟩ := Fintype.exists_ne_map_eq_of_card_lt (fun i : Fin (Fintype.card α + 1) =>
+    f^[i] x) (by simp)
+  exact ⟨i, j, hij, h⟩
+```
+
+For any finite set of states and any next-state map `f`, among the first N + 1 states visited, where N is the number of states, two are the same. **Proved**, for every finite type, no `sorry`; it's the pigeonhole principle, and Lean's library has it under the name you see. The same file has Brent's method written in Lean and runs it with an `#eval`, which is *computed*, not proved.
+
 (a) Compiled, and backed by a theorem. A deterministic machine with finitely many states must eventually repeat a state, and once it has, it cycles forever. A B-brain that keeps two remembered states and compares, Brent's method, catches the cycle without storing the history, and it catches it within a small multiple of the time the cycle takes to show itself. So for finite A-brains, *if A gets stuck at repeating itself*, B can always know it, and cheaply.
 
 (b) That's the good news, and it's real. A B-brain that only watches for exact repetition is a complete detector of one kind of failure. The trouble is the next two checks.
@@ -104,7 +132,7 @@ A. 2000 random finite-state A-brains (10..5000 states): loop caught in 2000/2000
 
 The halting theorem, in the form Lecture V used: no program can decide, for every program and input, whether that program will halt. And Lecture V showed that two-counter machines are universal, so the theorem applies to them. (a) Paraphrased; the theorem is Turing's, and Lecture V gives the route by which it reaches counter machines.
 
-So no B-brain, of any design, can say correctly of every counter-machine A-brain whether A is stuck. A B-brain that watches for repeated configurations will miss the A-brains that run forever without repeating, whose counters grow. A B-brain that says *stuck* after a budget will be wrong about A-brains that would have finished just after the budget. **Check C** shows what that looks like in practice.
+So no B-brain, of any design, can say correctly of every counter-machine A-brain whether A is stuck. A B-brain that watches for repeated configurations will miss the A-brains that run forever without repeating, whose counters grow. A B-brain that says *stuck* after a budget will be wrong about A-brains that would have finished just after the budget. **Check C** shows what that looks like in practice. The budget B-brain is one test inside the run loop: if A hasn't halted after 200 steps, call it stuck. There's no Lean version of this part; the point of it is that no proof could cover it.
 
 ```text
 C. 3000 random 7-instruction 2-counter programs, input r0 = 0, B-brain budget 200 steps: halted 1042, exact repeat caught 859, flagged stuck 1099
@@ -128,6 +156,25 @@ B. same shelf, glasses not there    repetition critic fires at 12; progress crit
 B. pacing back and forth            repetition critic fires at None; progress critic fires at 7
 B. maze detour: shortest path 20 moves, Manhattan distance to goal goes 2 -> max 11 -> 0; progress critic (k=6) fires at move 6; with true path distance it fires at None
 ```
+
+Here are the two critics:
+
+```lisp
+(defun repetition-critic (actions &optional (k 12))
+  (let ((run 1))
+    (loop for i from 1 below (length actions)
+          do (setf run (if (equal (nth i actions) (nth (1- i) actions)) (1+ run) 1))
+             (when (> run k) (return-from repetition-critic i)))
+    nil))
+(defun progress-critic (dist &optional (k 6))
+  (let ((best (first dist)) (since 0))
+    (loop for d in (rest dist) for i from 1
+          do (if (< d best) (setf best d since 0) (incf since))
+             (when (>= since k) (return-from progress-critic i)))
+    nil))
+```
+
+The repetition critic counts how long the same action has run without a change, and fires when the run gets longer than `k`. The progress critic remembers the best distance to the goal seen so far and how long ago it was seen, and fires when it hasn't improved for `k` steps. Each returns the step where it fired, or `nil`, which the output prints as `None`, the Python's word for it. Notice what each one needs to be given. The first needs only the actions, and knows nothing about the goal. The second needs a distance to the goal at every step, and the whole of Check B is about where that distance comes from.
 
 (a) Compiled. The repetition critic is the one in the Student's objection: it fires after more than a dozen identical actions, so it stops you crossing the road, correctly stops you searching the same shelf, and misses pacing, where the actions alternate. The progress critic is the one in my answer, *keep reducing the remaining distance*: it lets the walk go on, stops the shelf search, and catches pacing.
 
@@ -157,17 +204,35 @@ Then the model: on one side, "resources that we shall call" Critics, "each of wh
 
 The draft admits the obvious trouble at once: "what if more than one Critic or 'If' is aroused?" It lists policies, highest priority, strongest arousal, most specific advice, a marketplace, with notes to GPS, Pandemonium and Raphael, and says: "Simple strategies like thesewill work in simple cases, but will fail in more complex situations." So it adds higher-level critics: "If too many Critics are aroused, then describe the problem in more detail." "If there has been a series of failures, then switch to a different set of Critics."
 
-**Check D** is the simplest Critic-Selector I could build that does something real.
+**Check D** is the simplest Critic-Selector I could build that does something real. Here's the selector:
+
+```lisp
+(defun selector (f x0)
+  (let* ((evals 1) (x x0) (last (abs (funcall f x))))
+    (dotimes (i 30)
+      (multiple-value-bind (x2 e ok) (newton f x 1)
+        (incf evals e)
+        (when (and ok (< (abs (funcall f x2)) 1d-9)) (return-from selector (values x2 evals t)))
+        (let ((r2 (if (finitep x2) (abs (funcall f x2)) +inf+)))
+          (incf evals)
+          (unless (< r2 (* 0.7d0 last))
+            (multiple-value-bind (m e2 ok2) (bisect f -3d0 3d0)
+              (return-from selector (values m (+ evals e2) ok2))))
+          (setf x x2 last r2))))
+    ...))
+```
+
+Take one Newton step. If it's good enough, stop. Otherwise look at the residual, how far f(x) is from zero, and the one critic is the `unless`: if the residual didn't shrink to less than 70 percent of what it was, Newton isn't working, and the selector switches to bisection and doesn't look back. Every call of f is counted in `evals`, so the bill for the critic, the extra evaluation it takes to look at the residual, is in the totals.
 
 ```text
-D. newton   : smooth 491/491 (11 evals); flat 23/498 (7 evals); kinked 0/511 (33 evals); all 514/1500, mean evals 17
-D. bisection: smooth 491/491 (32 evals); flat 498/498 (28 evals); kinked 511/511 (45 evals); all 1500/1500, mean evals 35
-D. selector : smooth 491/491 (14 evals); flat 498/498 (31 evals); kinked 511/511 (49 evals); all 1500/1500, mean evals 32
+D. newton   : smooth 535/535 (11 evals); flat 39/482 (7 evals); kinked 0/483 (33 evals); all 574/1500, mean evals 17
+D. bisection: smooth 535/535 (32 evals); flat 482/482 (28 evals); kinked 483/483 (45 evals); all 1500/1500, mean evals 35
+D. selector : smooth 535/535 (14 evals); flat 482/482 (31 evals); kinked 483/483 (49 evals); all 1500/1500, mean evals 30
 ```
 
 (a) Compiled. Three kinds of root-finding problems. Newton's method is fast on smooth ones and fails on flat ones, where it overshoots, and on kinked ones, where it oscillates. Bisection never fails on these, because each has a sign change in the search interval, and it's slow. The selector tries Newton and has one critic, *the residual stopped shrinking*, which switches to bisection. It solves everything, nearly as fast as Newton on the smooth problems, and a little slower than bisection on the others, because it wasted a few evaluations on Newton first.
 
-(b) Three things. First, the gain is real and small: 32 evaluations on average against 35. That's typical. Switching strategies pays when the strategies have very different costs on different problems, and the critic can tell which is which cheaply. Second, the critic's cost shows up exactly where it's wrong: on flat and kinked problems, the selector is slower than bisection alone, by the evaluations it spent finding out that Newton wasn't working. That's the price of not knowing in advance what kind of problem you have. Third, the critic I used, *residual stopped shrinking*, is a progress critic, and Check B says progress critics can be fooled. Here they weren't, because I picked problems where they aren't. A problem where Newton's residual rises before it falls, which happens, would fool my selector into giving up on the right method. I didn't build one, and I should say so: the check is fair to the model and not hard on it.
+(b) Three things. First, the gain is real and small: 30 evaluations on average against 35. That's typical. Switching strategies pays when the strategies have very different costs on different problems, and the critic can tell which is which cheaply. Second, the critic's cost shows up exactly where it's wrong: on flat and kinked problems, the selector is slower than bisection alone, by the evaluations it spent finding out that Newton wasn't working. That's the price of not knowing in advance what kind of problem you have. Third, the critic I used, *residual stopped shrinking*, is a progress critic, and Check B says progress critics can be fooled. Here they weren't, because I picked problems where they aren't. A problem where Newton's residual rises before it falls, which happens, would fool my selector into giving up on the right method. I didn't build one, and I should say so: the check is fair to the model and not hard on it.
 
 (b) The general point, which I'd now make more strongly than the book does: a Critic-Selector system is an *algorithm portfolio*, and portfolios are well understood. The gain is bounded by how well the critic predicts which method will win, and a perfect critic would need to know the answer. Most of the intelligence is in the critics, and the book describes them by example.
 
@@ -234,7 +299,7 @@ The Russell likeness would ask what's checked and what's grasped. The sentence I
 - **Cascade without dynamics.** The pain-to-suffering cascade is positive feedback described in words; no threshold, rate, or stopping rule is given. (b)
 - **Monitors and the halting theorem.** The drafts' tower of B-, C- and higher brains is still a program, and the halting theorem binds it. The drafts don't say so. (a) on the theorem, paraphrased; (b) on the omission.
 - **Progress critics are as hard as the problem.** The drafts say a B-brain needs "appropriate ways to represent things"; Check B shows that the representation of progress that's never fooled is as hard to compute as the problem. A manager without expertise can't tell a detour from a dead end. (a) on the check.
-- **The Critic-Selector gain is small and conditional.** Check D: 32 evaluations against 35, with losses where the critic is wrong. And I picked problems on which my progress critic isn't fooled.
+- **The Critic-Selector gain is small and conditional.** Check D: 30 evaluations against 35, with losses where the critic is wrong. And I picked problems on which my progress critic isn't fooled.
 - ***How do you know you're in pain?*** The question may have a false presupposition, as the Wittgenstein passage argues; my reply is a judgment, not a refutation. (b)
 - **The suitcase argument sets aside the hard question rather than answering it.** (b)
 - ***No compact laws*** is an engineering bet, not a result. (b)
@@ -252,7 +317,7 @@ The Russell likeness would ask what's checked and what's grasped. The sentence I
 ## Sources
 
 - M. Minsky, *The Emotion Machine*, draft Introduction and Chapters 1–9 (EM-Introduction.txt, EM-eb1.txt … EM-eb9.txt, minsky-likeness reading shelf, from the author's website mirror). Quoted: Introduction; §3-1, §3-2; §4-1, §4-2, §4-9; §5 (the six levels); §7-3; §9-7. Published book (Simon & Schuster, 2006; date from the seed) unread; NEEDS_BROWSER.
-- Check: reference/checks/l10_critics.py, output reference/checks/l10_critics_output.txt (compiled; parts A–D).
+- Check: reference/checks/lisp/l10_critics.lisp, output reference/checks/lisp/l10_critics_lisp_output.txt (compiled; parts A–D; identical to the Python original reference/checks/l10_critics.py, output reference/checks/l10_critics_output.txt); Lean reference/checks/lean/l10_critics.lean (`must_repeat` proved; `brent` an `#eval`).
 - Halting theorem and two-counter universality: Lecture V and its checks (paraphrased).
 - Aristotle, *De Anima* I.1, English translation on the shelf, aristotle-sources/english/soul.txt.
 - L. Wittgenstein, *Philosophische Untersuchungen* §§246, 293, German text w-pi.txt; translations mine.

@@ -48,9 +48,31 @@ The price is that you see one point at a time. "This is why a confocal microscop
 
 ## The check: why both pinholes
 
-`reference/checks/l04_confocal.py`, output `l04_confocal_output.txt`. **Trust level: compiled.**
+`reference/checks/lisp/l04_confocal.lisp`, output `l04_confocal_lisp_output.txt`, ported from `reference/checks/l04_confocal.py` (output `l04_confocal_output.txt`); every line of the two outputs is the same. **Trust level: compiled.**
 
-The model is the simplest one that has the right geometry: paraxial optics with Gaussian beams. A point at defocus z is imaged as a spot of radius w(z) = √(w₀² + (z·NA)²), with w₀ = 0.25 micrometre and NA = 0.5. The pinhole radius, referred back to the specimen, is a = 0.25 micrometre. The specimen is a uniform, thin, scattering layer at defocus z. I ask how much light from that layer reaches the detector, for four instruments: both pinholes, the illumination pinhole only, the detection pinhole only, and neither. Here's the output, normalized to the in-focus layer:
+The model is the simplest one that has the right geometry: paraxial optics with Gaussian beams. A point at defocus z is imaged as a spot of radius w(z) = √(w₀² + (z·NA)²), with w₀ = 0.25 micrometre and NA = 0.5. The pinhole radius, referred back to the specimen, is a = 0.25 micrometre. The specimen is a uniform, thin, scattering layer at defocus z. I ask how much light from that layer reaches the detector, for four instruments: both pinholes, the illumination pinhole only, the detection pinhole only, and neither. Here's the whole instrument in Lisp. It's one function, and the two pinholes are its two keyword choices:
+
+```lisp
+(defun w (z) (sqrt (+ (expt *w0* 2) (expt (* z *na*) 2))))
+
+(defun layer-signal (z illum detect)
+  (let* ((big-w (w z)) (ww (* big-w big-w)) (aa (* *ap* *ap*))
+         (step (/ 200d0 400000)) (sum 0d0))
+    (dotimes (i 400001)
+      (let* ((r (* i step))
+             (illum-value (if (eq illum :pinhole)
+                              (/ (exp (- (/ (* r r) ww))) (* pi ww))
+                              (/ 1d0 (* pi aa))))      ; field: same mean intensity over the pinhole
+             (collect (if (eq detect :pinhole)
+                          (* (/ aa (+ aa ww)) (exp (- (/ (* r r) (+ aa ww)))))
+                          1d0)))                       ; large detector: everything
+        (incf sum (* illum-value collect 2 pi r))))
+    (* sum step)))
+```
+
+Let me talk it through, because each line is a piece of optics. `w` is the spot radius at defocus z: it starts at w₀ and grows linearly with z once you're well out of focus, which is the cone of light. The loop cuts the layer into 400,001 thin rings, from the axis out to 200 micrometres, and for each ring at radius `r` asks two questions. How much light falls here? With an illumination pinhole, a Gaussian spot of radius `w`; without one, the whole field is lit evenly. And how much of the light scattered from here gets through to the detector? With a detection pinhole, the blurred image of this point overlaps the pinhole by a Gaussian factor; without one, a big detector takes everything, and the answer is 1. Multiply the two, multiply by the ring's area, 2πr times its width, and add. That's all an instrument is, to a uniform layer: a product of two functions, integrated.
+
+Now you can see the result before it comes out. If either factor is the constant one, the integral of the other over the whole plane doesn't depend on z, because spreading a fixed amount of light over a bigger disk doesn't change the total. Only the product of two spreading Gaussians shrinks. Here's the output, normalized to the in-focus layer:
 
 ```
 confocal (both pinholes)         relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
@@ -62,6 +84,26 @@ detection pinhole only           relative signal from a uniform layer at z = 0, 
 no pinholes (widefield-like)     relative signal from a uniform layer at z = 0, 0.5, 1, 2, 5, 10, 20, 50 um:
     1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
 ```
+
+The confocal row has a closed form, a²/(a² + 2w²) as a fraction of the in-focus value, and with these numbers it's a rational function of z. Lean evaluates it exactly, in rationals, and proves it falls with defocus; this is from `reference/checks/lean/l04_confocal.lean`:
+
+```lean
+/-- Relative confocal signal (exact rational). -/
+def rel (z : ℚ) : ℚ := (3 / 16) / (3 / 16 + z ^ 2 / 2)
+
+theorem table :
+    [0, 1/2, 1, 2, 5, 10, 20, 50].map rel =
+      [1, 3/5, 3/11, 3/35, 3/203, 3/803, 3/3203, 3/20003] := by
+  simp only [List.map, rel]; norm_num
+
+/-- (a) Farther from focus, less signal. -/
+theorem rel_antitone (z₁ z₂ : ℝ) (h0 : 0 ≤ z₁) (h : z₁ ≤ z₂) :
+    (3 / 16) / (3 / 16 + z₂ ^ 2 / 2) ≤ (3 / 16 : ℝ) / (3 / 16 + z₁ ^ 2 / 2) := by
+  apply div_le_div_of_nonneg_left (by norm_num) (by positivity)
+  nlinarith
+```
+
+Both are **proved**, by the kernel, no `sorry`: the first is exact arithmetic on eight values, and the second holds for every pair of real depths. Look at the numbers: 3/5 is the 0.6000 in the table, 3/11 is 0.2727, 3/35 is 0.0857. The numerical integral and the fractions agree, which is a check on my integration code that I didn't have to do by hand. What Lean doesn't say is that the model is right; it's the same Gaussian model, made exact.
 
 (a) With both pinholes, a layer 5 micrometres out of focus contributes 1.5 percent as much as the in-focus layer, and a layer 50 micrometres away contributes a hundredth of a percent. With *one* pinhole, either one, a uniform layer contributes the same at every depth. That's not what I expected before I ran it, and I'm going to tell you why it's right, because it's the most important thing in the lecture.
 
@@ -82,9 +124,20 @@ And the thick-specimen summary, which is what the brain needed:
 100-um slab, no pinholes : fraction of detected light from |z| <= 1 um: 0.025
 ```
 
+(The same two fractions are in the Lean file as an `#eval`, `slabFraction`, which prints 0.718 and 0.025 again. That's *computed*, in Lean's floating point, and not proved; I mention it only so you don't mistake it for a theorem.)
+
 (a) In a hundred micrometres of uniformly stained tissue, the confocal instrument gets almost three quarters of its light from the two micrometres around focus. Without pinholes it gets one fortieth, which is just the proportion of the slab that's in focus. That's the difference between a picture of one plane and "a meaningless blur".
 
-**The resolution claim.**
+**The resolution claim.** For this you need the Bessel function J₁, and Lisp has no library for it, which I count as a virtue tonight, because it means I have to show you where the number comes from. J₁ is a power series, and for the small arguments we need it converges in a few terms:
+
+```lisp
+(defun bessel-j1 (v)
+  (loop for k from 0 below 40
+        sum (/ (* (expt -1 k) (expt (/ v 2) (1+ (* 2 k)))) (* (gamma-int (1+ k)) (gamma-int (+ k 2))))))
+(defun airy (v) (let ((v (if (zerop v) 1d-12 v))) (expt (/ (* 2 (bessel-j1 v)) v) 2)))
+```
+
+`airy` is the brightness of the Airy pattern at distance v from the centre, normalized to 1 at the centre. Then bisection, two hundred halvings, finds where it drops to one half, and where its square, the confocal product of two Airy patterns, drops to one half. There's no Lean version of this part; it's analysis, and it stays compiled.
 
 ```
 Airy pattern half-maximum at v = 1.6163; product of two Airy patterns: v = 1.1603; FWHM ratio 0.7178
@@ -243,7 +296,7 @@ The Feynman likeness would want me to make that last sentence refusable. Here's 
 
 ## This lecture fails if
 
-- `l04_confocal.py` doesn't reproduce its output, or the single-pinhole rows show any depth dependence for the uniform layer;
+- `lisp/l04_confocal.lisp` (or its Python twin `l04_confocal.py`) doesn't reproduce its output, or the single-pinhole rows show any depth dependence for the uniform layer;
 - the numeric and closed-form confocal signals differ by more than the stated tolerance;
 - I've claimed that the check measures my prototype, or that the model includes multiple scattering;
 - any quotation isn't in the memoir, the patent OCR, the Web of Stories transcripts, my web page, the Norberg interview, or *On the Soul*, after normalisation;
@@ -257,5 +310,5 @@ The Feynman likeness would want me to make that last sentence refusable. Here's 
 - My web page biography, `reference/sources/mirror-minskybiog.html`.
 - Norberg interview, 1989, `reference/sources/norberg-1989-oh179.txt` (the "discarding" sentence).
 - Aristotle, *On the Soul* II.1, `/workspace/aristotle-sources/english/soul.txt`.
-- Check: `reference/checks/l04_confocal.py`, output `l04_confocal_output.txt`.
+- Check: `reference/checks/lisp/l04_confocal.lisp`, output `l04_confocal_lisp_output.txt`; Python original `reference/checks/l04_confocal.py`, output `l04_confocal_output.txt`; Lean `reference/checks/lean/l04_confocal.lean` (`table`, `rel_antitone` proved; `slabFraction` an `#eval`).
 - **Not read, wanted:** the November 18, 1955 letter to Morton Amster; the later confocal papers Boyde names.

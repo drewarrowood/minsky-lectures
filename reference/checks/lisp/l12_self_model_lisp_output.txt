@@ -1,0 +1,10 @@
+A. program of 296 characters prints its own source exactly: True; and also computes: ;; fib(30) = 832040
+B. machine predicts its own answer on 25 hypothetical inputs by interpreting its own description; prediction == actual run: True
+B. it can also examine a recorded run step by step: n=5 took 28 steps; first steps [(0, 'set'), (1, 'set'), (2, 'jz'), (3, 'add'), (4, 'swap')]
+C. predictor 'always 0': predicts its contrary outputs 0; the contrary actually outputs 1; right: False
+C. predictor 'always 1': predicts its contrary outputs 1; the contrary actually outputs 0; right: False
+C. predictor 'simulate, depth 1': predicts its contrary outputs 1; the contrary actually outputs 0; right: False
+C. predictor 'simulate, depth 5': predicts its contrary outputs 1; the contrary actually outputs 0; right: False
+C. predictor 'simulate, depth 50': predicts its contrary outputs 0; the contrary actually outputs 1; right: False
+C. for every predictor P, contrary(P) does 1 - P(contrary(P)); no P is right about it (diagonal argument)
+D. fib(3000) same answer: True; interpreted / executed time: 5.0x; interpreted with a full step trace: 7.1x; steps traced 15003

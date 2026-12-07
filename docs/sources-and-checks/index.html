@@ -32,12 +32,12 @@
   <main id="main" class="lecture-wrap">
     <article class="lecture reference">
       <h1>Sources and Checks</h1>
-<p><em>The ledger for the thirteen Minsky lectures: how every quotation was checked, the runnable check behind each lecture and its saved output, the shelf with URLs and fetch dates, the date disagreements named in the lectures, what was paraphrased or left unread, and the items that need a browser or a library.</em></p>
+<p><em>The ledger for the thirteen Minsky lectures: how every quotation was checked, the runnable check behind each lecture in Lisp, Python and Lean and its saved output, the shelf with URLs and fetch dates, the date disagreements named in the lectures, what was paraphrased or left unread, and the items that need a browser or a library.</em></p>
 <h2>1. The quotation check</h2>
 <p>Every span in double quotation marks in the lectures is checked by <code>reference/check_quotes.py</code> against the local corpus: the text files fetched for these lectures (<code>reference/sources/</code>), the Minsky likeness reading shelf (<code>/workspace/minsky-likeness/reading/</code>), the seed shelf (<code>/workspace/minsky-seed/</code>), the saved check outputs, and the published texts of the other likenesses (von Neumann, Russell, Wittgenstein and the German <em>Philosophische Untersuchungen</em>, Gödel, Feynman, Leibniz, Aristotle and the English <em>De Anima</em>). Normalisation: Unicode NFKC, HTML entities unescaped, quote marks stripped, hyphenated line breaks joined, dashes unified, all whitespace removed, lower case. A quotation split by an ellipsis is checked part by part, and only parts of three or more words are checked. Titles and scare quotes are listed in <code>reference/quote-allowlist.txt</code>. My own phrases are set in italics, not quotation marks, so they are never presented as quotations.</p>
 <p>Caveat: a quotation found only in the seed files (<code>/workspace/minsky-seed/</code>) is verified against the seed&rsquo;s transcription of its source, not against the source itself. That applies to the Olazaran abstract (S14), the Rosenblatt 1961 extracts (S11, OCR), the 1971 Progress Report extracts (S12), and the secondary Wikipedia and Yuxi Liu extracts (S15), including what Block&rsquo;s 1970 review is reported to say.</p>
 <p><strong>Result of the full run</strong> (<code>python3 reference/check_quotes.py</code>, output in <code>reference/check_quotes_output.txt</code>):</p>
-<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>2026-12-06-00-introductory-lecture.md: 107 quotations checked, 0 not found
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>2026-12-06-00-introductory-lecture.md: 113 quotations checked, 0 not found
 2026-12-06-01-forty-neurons.md: 90 quotations checked, 0 not found
 2026-12-06-02-the-brain-model-problem.md: 89 quotations checked, 0 not found
 2026-12-06-03-steps.md: 115 quotations checked, 0 not found
@@ -46,11 +46,11 @@
 2026-12-06-06-the-theorems.md: 70 quotations checked, 0 not found
 2026-12-06-07-interference.md: 97 quotations checked, 0 not found
 2026-12-06-08-frames.md: 113 quotations checked, 0 not found
-2026-12-06-09-k-lines.md: 109 quotations checked, 0 not found
+2026-12-06-09-k-lines.md: 110 quotations checked, 0 not found
 2026-12-06-10-the-emotion-machine.md: 111 quotations checked, 0 not found
 2026-12-06-11-logical-vs-analogical.md: 120 quotations checked, 0 not found
 2026-12-06-12-answering-the-room.md: 130 quotations checked, 0 not found
-TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)
+TOTAL: 1324 quotations checked, 0 not found, 14 allow-listed (titles/scare quotes)
 </code></pre></div>
 </div>
 
@@ -69,98 +69,190 @@ TOTAL: 1317 quotations checked, 0 not found, 14 allow-listed (titles/scare quote
 <tr>
 <td>Introductory Lecture: A Builder&rsquo;s Itinerary</td>
 <td><code>2026-12-06-00-introductory-lecture.md</code></td>
-<td>8,054</td>
-<td>107 / 0</td>
-<td><code>l00_dates.py</code></td>
+<td>9,330</td>
+<td>113 / 0</td>
+<td><code>l00_dates.lisp</code>, <code>l00_xor.lisp</code> (Lisp); <code>l00_dates.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture I. Forty Neurons and a Bicycle Chain</td>
 <td><code>2026-12-06-01-forty-neurons.md</code></td>
-<td>8,109</td>
+<td>8,785</td>
 <td>90 / 0</td>
-<td><code>l01_snarc.py</code></td>
+<td><code>l01_snarc.lisp</code> (Lisp); <code>l01_snarc.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture II. The Brain-Model Problem</td>
 <td><code>2026-12-06-02-the-brain-model-problem.md</code></td>
-<td>8,170</td>
+<td>9,396</td>
 <td>89 / 0</td>
-<td><code>l02_cycles.py</code>, <code>l02_partition.lean</code></td>
+<td><code>l02_cycles.lisp</code> (Lisp); <code>l02_cycles.py</code> (Python); Lean in <code>lean/</code> (including <code>l02_partition.lean</code>)</td>
 </tr>
 <tr>
 <td>Lecture III. Steps</td>
 <td><code>2026-12-06-03-steps.md</code></td>
-<td>8,031</td>
+<td>8,790</td>
 <td>115 / 0</td>
-<td><code>l03_steps.py</code></td>
+<td><code>l03_steps.lisp</code> (Lisp); <code>l03_steps.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture IV. One Point at a Time</td>
 <td><code>2026-12-06-04-one-point-at-a-time.md</code></td>
-<td>8,051</td>
+<td>8,880</td>
 <td>87 / 0</td>
-<td><code>l04_confocal.py</code></td>
+<td><code>l04_confocal.lisp</code> (Lisp); <code>l04_confocal.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture V. Finite Machines</td>
 <td><code>2026-12-06-05-finite-machines.md</code></td>
-<td>8,842</td>
+<td>10,116</td>
 <td>79 / 0</td>
-<td><code>l05_machines.py</code>, <code>l05_spheres.py</code></td>
+<td><code>l05_machines.lisp</code>, <code>l05_spheres.lisp</code> (Lisp); <code>l05_machines.py</code>, <code>l05_spheres.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture VI. The Theorems</td>
 <td><code>2026-12-06-06-the-theorems.md</code></td>
-<td>8,223</td>
+<td>10,159</td>
 <td>70 / 0</td>
-<td><code>l06_euler.py</code>, <code>l06_theorems.py</code></td>
+<td><code>l06_euler.lisp</code>, <code>l06_theorems.lisp</code> (Lisp); <code>l06_euler.py</code>, <code>l06_theorems.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture VII. Interference</td>
 <td><code>2026-12-06-07-interference.md</code></td>
-<td>8,043</td>
+<td>8,914</td>
 <td>97 / 0</td>
-<td><code>l07_rosenblatt.py</code></td>
+<td><code>l07_rosenblatt.lisp</code> (Lisp); <code>l07_rosenblatt.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture VIII. Frames</td>
 <td><code>2026-12-06-08-frames.md</code></td>
-<td>8,145</td>
+<td>9,047</td>
 <td>113 / 0</td>
-<td><code>l08_frames.py</code></td>
+<td><code>l08_frames.lisp</code>, <code>l08_party_frame.lisp</code> (Lisp); <code>l08_frames.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture IX. K-Lines</td>
 <td><code>2026-12-06-09-k-lines.md</code></td>
-<td>8,071</td>
-<td>109 / 0</td>
-<td><code>l09_klines.py</code></td>
+<td>8,989</td>
+<td>110 / 0</td>
+<td><code>l09_klines.lisp</code>, <code>l09_red_paint.lisp</code> (Lisp); <code>l09_klines.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture X. The Emotion Machine</td>
 <td><code>2026-12-06-10-the-emotion-machine.md</code></td>
-<td>8,108</td>
+<td>8,911</td>
 <td>111 / 0</td>
-<td><code>l10_critics.py</code></td>
+<td><code>l10_critics.lisp</code> (Lisp); <code>l10_critics.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture XI. Logical vs. Analogical</td>
 <td><code>2026-12-06-11-logical-vs-analogical.md</code></td>
-<td>8,450</td>
+<td>9,451</td>
 <td>120 / 0</td>
-<td><code>l11_neat_scruffy.py</code></td>
+<td><code>l11_neat_scruffy.lisp</code> (Lisp); <code>l11_neat_scruffy.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 <tr>
 <td>Lecture XII. Answering the Room</td>
 <td><code>2026-12-06-12-answering-the-room.md</code></td>
-<td>9,316</td>
+<td>10,469</td>
 <td>130 / 0</td>
-<td><code>l12_self_model.py</code></td>
+<td><code>l12_self_model.lisp</code> (Lisp); <code>l12_self_model.py</code> (Python); Lean in <code>lean/</code></td>
 </tr>
 </tbody>
 </table>
-<p>Total words in the lectures: 107,613. Python checks run with <code>OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1</code>; the Lean file in Lecture II is checked with Lean 4 and its output saved.</p>
+<p>Total words in the lectures: 121,237. Python checks run with <code>OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1</code>; the Lean file in Lecture II is checked with Lean 4 and its output saved.</p>
 <p><strong>Lean versions.</strong> Every check also has a Lean 4 file with the same name in <code>reference/checks/lean/</code> (Lean v4.34.1, Mathlib v4.34.1; <code>lake build</code> succeeds, 0 <code>sorry</code>). Proved for all sizes, each (a) theorem: parity on <code>n</code> points has order exactly <code>n</code> (<code>parity_order_ge</code>, <code>parity_order_le</code>); the Gamba-style two-level net computes parity for every <code>n</code> (<code>gamba_parity</code>); for every <code>m</code>, predicates spanning fewer than <code>m</code> columns cannot compute connectedness on the four Theorem 0.8 figures (<code>theorem_0_8</code>); the sharp threshold in the p. 5-18 arithmetic is <code>s² − s</code> (<code>rep_of_ge</code>, <code>not_rep</code>). Checked on a finite case, each (a) theorem: &ldquo;connected OR hole&rdquo; is not of order 2 on the 3 × 3 retina (<code>connected_or_hole_not_order_two</code>, uses <code>native_decide</code>); N = 10, /F/ = {2, 3} has exactly three gap cycles and the two examples typed on p. 5-17 are the same one (<code>cycles_ten</code>, <code>typed_examples_same</code>, by <code>decide</code>). The side-by-side table of every Python check and its Lean file, and what is proved for all sizes versus checked on a finite case, is in <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/checks/lean/README.md"><code>reference/checks/lean/README.md</code></a>; the axioms each theorem uses are in <code>reference/checks/lean/axioms_output.txt</code>.</p>
+<h3>2.1 The Lisp versions and how they compare with Python</h3>
+<p>The lectures show their checks in Common Lisp. Every Python check <code>reference/checks/lNN_name.py</code> has a port <code>reference/checks/lisp/lNN_name.lisp</code>, run with <code>sbcl --script</code> (SBCL 2.5.2), whose output is saved as <code>reference/checks/lisp/lNN_name_lisp_output.txt</code>. The Python files are unchanged. Each Lisp output was compared with the Python output by <code>diff</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Lisp file</th>
+<th>Same output as Python?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>l00_dates.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l01_snarc.lisp</code></td>
+<td>identical (same MT19937 stream as Python&rsquo;s <code>random</code>)</td>
+</tr>
+<tr>
+<td><code>l02_cycles.lisp</code></td>
+<td>identical (eigenvalues by Hessenberg QR, printed to the same digits)</td>
+</tr>
+<tr>
+<td><code>l03_steps.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l04_confocal.lisp</code></td>
+<td>identical (Bessel J1 and Airy computed in Lisp)</td>
+</tr>
+<tr>
+<td><code>l05_machines.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l05_spheres.lisp</code></td>
+<td>E1, E3 and the 8/8 count identical; E2&rsquo;s two residuals differ in rounding noise (Lisp 5.61e-31 and 8.84e-30, Python 6.71e-31 and 6.20e-30), both far below any tolerance</td>
+</tr>
+<tr>
+<td><code>l06_euler.lisp</code></td>
+<td>identical (22 min 38 s wall clock, 4 min 49 s CPU, on a loaded box)</td>
+</tr>
+<tr>
+<td><code>l06_theorems.lisp</code></td>
+<td>identical (part B computed in exact rationals)</td>
+</tr>
+<tr>
+<td><code>l07_rosenblatt.lisp</code></td>
+<td>identical (the first port stalled in part D on a quadratic list-to-array conversion; after filling the design matrices directly into double-float arrays, the whole check ran in 9 min 12 s wall, 2 min 37 s CPU, on a loaded box, same sizes as the Python)</td>
+</tr>
+<tr>
+<td><code>l08_frames.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l09_klines.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l10_critics.lisp</code></td>
+<td>identical</td>
+</tr>
+<tr>
+<td><code>l11_neat_scruffy.lisp</code></td>
+<td>identical (435 trials of part B have a score tie at the cut; the printed rates are unaffected)</td>
+</tr>
+<tr>
+<td><code>l12_self_model.lisp</code></td>
+<td>B and C identical. A: the self-printing program is 296 characters in Lisp, 279 in Python, and its comment starts <code>;;</code> instead of <code>#</code>. D: same answer and same 15,003 steps; the interpreter-to-direct time ratio is 2.2x, 3.0x and 5.0x over three runs on a loaded box (3.3x, 5.2x, 7.1x with the trace; the file keeps the last run), against Python&rsquo;s 108.9x and 171.9x. Lecture XII discusses the difference.</td>
+</tr>
+</tbody>
+</table>
+<p>Three Lisp examples have no Python twin and were written for the lectures: <code>l00_xor.lisp</code> (Introductory Lecture), <code>l08_party_frame.lisp</code> (Lecture VIII) and <code>l09_red_paint.lisp</code> (Lecture IX). Their outputs are saved beside them.</p>
+<p>The random checks match because <code>random-streams.lisp</code> reproduces Python&rsquo;s Mersenne Twister and NumPy&rsquo;s PCG64 with SeedSequence (and its normal and bounded-integer draws) bit for bit. The NumPy C and Cython source read for that port is kept locally in <code>reference/sources/numpy-src/</code> and not committed (see <code>.gitignore</code>); it is NumPy&rsquo;s own BSD-licensed code. The linear programs (the perceptron-order checks in Lectures VI, VII and XI) are solved by <code>linear-programs.lisp</code>, a phase-1 simplex on the Farkas system with Dantzig pricing, Bland&rsquo;s rule after long degenerate runs, a Harris ratio test and a small right-hand-side perturbation; it gives the same yes/no answers as SciPy&rsquo;s HiGHS on every case printed.</p>
+<h3>2.2 Lean next to the Lisp</h3>
+<p>Each Lisp example in a lecture that has a Lean counterpart has the Lean statement quoted beside it, copied from <code>reference/checks/lean/</code>, with how Lean checks it:</p>
+<ul>
+<li><strong>Introductory Lecture:</strong> <code>xor_not_order_one</code> (proved); <code>ageOn</code>, <code>age_at_death</code> (<code>decide</code>; checks the arithmetic of the ages, not the sources).</li>
+<li><strong>I:</strong> <code>reward_up</code>, <code>reward_le_one</code> (proved); the reward table is computed with <code>#eval</code> on Lean&rsquo;s own generator.</li>
+<li><strong>II:</strong> <code>minsky_5_18</code> excerpt, <code>rep_of_ge</code>, <code>not_rep</code> (proved for every s); <code>cycles_ten</code> (proved by a general lemma plus <code>decide</code>); <code>typed_examples_same</code> (<code>decide</code>).</li>
+<li><strong>III:</strong> <code>mesa_flat</code>, <code>islands_factor</code>, <code>worst_cases</code> (<code>decide</code>).</li>
+<li><strong>IV:</strong> <code>rel</code>, <code>table</code>, <code>rel_antitone</code> (proved); <code>slabFraction</code> (<code>#eval</code> only).</li>
+<li><strong>V:</strong> <code>borsuk_ulam_circle</code> (proved); <code>tagStep</code>, <code>wiki_example</code> (<code>decide</code>); <code>de_mol_collatz</code> (<code>native_decide</code>).</li>
+<li><strong>VI:</strong> <code>theorem_0_8</code> (proved for every m); <code>parity_order_ge</code>, <code>parity_order_le</code> (proved for every n); <code>gamba_parity</code> (proved for every n); <code>connected_or_hole_not_order_two</code> (3 × 3 retina only, <code>native_decide</code>).</li>
+<li><strong>VII:</strong> <code>epoch</code>, <code>rule_on_xor</code> (<code>decide</code>); <code>xor_not_order_one</code> (proved).</li>
+<li><strong>VIII:</strong> <code>most</code>, <code>all'</code>, <code>most_fails</code> (<code>decide</code>); <code>all_holds</code> (proved).</li>
+<li><strong>IX:</strong> <code>accumulate_box_chair_table</code> (<code>decide</code>); <code>accumulate_antitone</code> (proved).</li>
+<li><strong>X:</strong> <code>must_repeat</code> (proved for every finite type); <code>brent</code> (<code>#eval</code> only).</li>
+<li><strong>XI:</strong> <code>differences</code> (<code>decide</code>).</li>
+<li><strong>XII:</strong> <code>contrary_wins</code>, <code>no_universal_predictor</code> (proved).</li>
+</ul>
+<p>Lisp examples with <strong>no Lean counterpart</strong>, because they are numerical, random or timed, or have not been formalised: the eigenvalues, Laplacian map and spread of Lecture II (parts A–C); the hill-climber runs of Lecture III (A); the Airy and Bessel computations of Lecture IV; the Nelder–Mead sphere runs E1–E3 (only the circle case of Borsuk–Ulam is proved), the Post tag runs (C) and the two-counter machines (D, F) of Lecture V; the polynomial of Lecture VI part B, the 3 × 4 retina results of <code>l06_euler</code>, and the fact that order 3 is enough (an LP only); Lecture VII parts A, C and D; Lecture VIII parts A, C and D and the party frame; Lecture IX parts A, C and D and the red-paint K-line; Lecture X parts B, C and D; Lecture XI parts B, C and D; Lecture XII parts A, B and D. Lecture I&rsquo;s Lisp table and the Introductory Lecture&rsquo;s date check have Lean files that check only their arithmetic, not the same run.</p>
 <h3><code>l00_dates_output.txt</code> (from <code>l00_dates.py</code>)</h3>
 <div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>FOUND   born NYC Aug 9 1927  [S01-acm-turing-award-minsky.md]
 FOUND   died Boston Jan 24 2016  [S01-acm-turing-award-minsky.md]
@@ -1070,7 +1162,7 @@ D. fib(3000) same answer: True; interpreted / executed time: 108.9x; interpreted
     <a class="home" href="../">Contents</a>
     <span class="next disabled"></span>
   </nav>
-  <p class="lecture-foot">Reference · 5,674 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/sources-and-checks.md">reference/sources-and-checks.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/checks/lean">Lean check files</a></p>
+  <p class="lecture-foot">Reference · 6,580 words · <a href="https://github.com/drewarrowood/minsky-lectures/blob/main/reference/sources-and-checks.md">reference/sources-and-checks.md</a> · <a href="https://github.com/drewarrowood/minsky-lectures/tree/main/reference/checks/lean">Lean check files</a></p>
   <footer class="site-footer">
     <p>Marvin Minsky (a working likeness) · 6–7 December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/minsky-lectures">Source on GitHub</a></p>
   </footer>

@@ -1,0 +1,9 @@
+present: a kite (told)
+games: hide and seek (default)
+meal: cake and ice-cream (default)
+expect: present a kite is bought
+expect: present a kite is gift-wrapped
+expect: present a kite is must-please-host
+expect: meal cake and ice-cream is fills-lunch
+so: she will need money -> the piggy bank
+the child's frame: lunch still to come -> he asks when he will get lunch

@@ -10,3 +10,6 @@ __pycache__/
 site/__pycache__/
 # Lean build output (rebuild with `lake exe cache get && lake build`)
 reference/checks/lean/.lake/
+
+# NumPy source files read to port PCG64/SeedSequence/ziggurat to Lisp (random-streams.lisp); study copies, not redistributed
+reference/sources/numpy-src/

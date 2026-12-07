@@ -19,7 +19,7 @@ And one thing the book says works, which I'll keep in view all night because the
 
 What tonight *isn't* about is what happened afterwards. "*Perceptrons* killed neural nets" is a claim about reception, and it's DISPUTED: Olazaran (1996) argues one way about how a controversy was closed, Bottou's 2017 foreword reads the book another way, and Papert's 1988 reply, which I know only as Bottou quotes it, a third. That's Lecture VII. Tonight I'm trying to say only what's proved, and to whom it applies.
 
-Tonight's checks are `l06_theorems.py` and `l06_euler.py`. They do five things: (A) find by linear programming the least order of masks with which a perceptron can compute parity on n points, for n up to 7; (B) show the polynomial step of the parity proof on a worked case; (C) build four figures for Theorem 0.8, verify the proof's key identity in every window, and then break the proof on purpose; (D) check that a two-layer threshold machine of the Gamba shape computes parity; and (E) test, on small retinas, a claim in the 1967 transcription that I think is wrong.
+Tonight's checks are `reference/checks/lisp/l06_theorems.lisp` and `lisp/l06_euler.lisp`, Lisp ports of `l06_theorems.py` and `l06_euler.py`, with the same output line for line; and, new since I first gave this lecture, the theorems themselves are proved in Lean, in `reference/checks/lean/MinskyPerceptrons/`, and I'll show you the statements as we go. They do five things: (A) find by linear programming the least order of masks with which a perceptron can compute parity on n points, for n up to 7; (B) show the polynomial step of the parity proof on a worked case; (C) build four figures for Theorem 0.8, verify the proof's key identity in every window, and then break the proof on purpose; (D) check that a two-layer threshold machine of the Gamba shape computes parity; and (E) test, on small retinas, a claim in the 1967 transcription that I think is wrong.
 
 ## Mythological computers
 
@@ -88,9 +88,37 @@ C. components: X00=2, X01=1, X10=1, X11=2 (1 = connected)
    break it on purpose, windows 40 wide (see both ends): identity fails in 1 of 1; LP: FEASIBLE
 ```
 
+The figures are drawn by a little Lisp function on a bit array, four horizontal strands and two ends, each end joined in one of two ways; that's the whole construction of the proof, in about fifteen lines. The key test is this one, for one window size `d`:
+
+```lisp
+(dolist (win (windows d))
+  (destructuring-bind (i j dd) win
+    (let ((a (list (patch (fig '(0 0)) i j dd) (patch (fig '(1 1)) i j dd)))
+          (b (list (patch (fig '(0 1)) i j dd) (patch (fig '(1 0)) i j dd))))
+      (unless (or (and (equal (first a) (first b)) (equal (second a) (second b)))
+                  (and (equal (first a) (second b)) (equal (second a) (first b))))
+        (incf bad)))))
+```
+
+`patch` is what a window sees: the bits inside it, as a list of lists. For each window, `a` is the pair of views of the two disconnected figures and `b` the pair of views of the two connected ones. If `a` and `b` are the same pair, in either order, the window can't tell the connected pair from the disconnected pair, and `bad` stays where it was. `equal` on lists of bits is exactly *looks the same*.
+
 (a) Compiled. First, a flood fill confirms the labels: X₀₀ and X₁₁ have two components each, X₀₁ and X₁₀ one. Second, the key identity. For every window of the given size, I compared what the four figures look like through that window, and checked that the two disconnected figures' views are the same pair as the two connected figures' views: through any window, {X₀₀, X₁₁} looks like {X₀₁, X₁₀}. That holds in every window. It follows that for *any* predicate supported in such a window, φ(X₀₀) + φ(X₁₁) = φ(X₀₁) + φ(X₁₀), and so for any weighted sum of them. A threshold can't put the left side below and the right side above. Third, to make sure I wasn't fooling myself with the identity, I gave a linear-programming solver *every* function supported in a window, one indicator for each window and each pattern that appears in it, and asked it for weights that separate. Infeasible, for windows of 9 and of 20 squares.
 
-Then I broke it on purpose, which is the Feynman likeness's rule 20, by allowing windows 40 wide, so that one test can see both ends at once. The identity fails, and the solver immediately finds a perceptron that classifies all four figures correctly. So the theorem depends on exactly what it says it depends on: the diameter has to be smaller than the distance between the ends. (b) That's also the honest limit of the theorem. Give a single test a view of the whole figure and you can compute anything. The theorem isn't about what a weighted vote can do; it's about what a weighted vote *of local evidence* can do.
+Then I broke it on purpose, which is the Feynman likeness's rule 20, by allowing windows 40 wide, so that one test can see both ends at once. The identity fails, and the solver immediately finds a perceptron that classifies all four figures correctly. So the theorem depends on exactly what it says it depends on: the diameter has to be smaller than the distance between the ends.
+
+And here's the theorem itself, for every size, in Lean. It's in `reference/checks/lean/MinskyPerceptrons/DiameterLimited.lean`:
+
+```lean
+/-- **Theorem 0.8, every `m`.** No perceptron whose predicates each look at cells fewer than
+`m` columns apart computes 4-connectedness, already on the four figures `fig m a b`. -/
+theorem theorem_0_8 (m : ℕ) {ι : Type} [Fintype ι] (φ : ι → Set Cell → Bool)
+    (T : ι → Set Cell) (hdep : ∀ i, DependsOn (φ i) (T i))
+    (hlim : ∀ i, ∀ p ∈ T i, ∀ q ∈ T i, p.2 < q.2 + m) (w : ι → ℝ) (θ : ℝ) :
+    ¬ ∀ a b, (Connected (fig m a b) ↔ θ < vote φ w (fig m a b)) := by
+  ...
+```
+
+Read the hypotheses as a list of what the theorem assumes, because that's Gödel's rule in this house, quote a theorem sharply. Any finite family of predicates `φ`, each depending only on its own set of cells `T i` (that's `hdep`); every such set spanning fewer than `m` columns (that's `hlim`, the diameter limit, in columns); any real weights `w` and threshold `θ`. Conclusion: it is not the case that, for all four figures, *connected* holds exactly when the vote beats the threshold. It's **proved**, for every `m`, with no `sorry` and no `native_decide`; the axioms it rests on are Lean's three standard ones, and the build prints them. That's the four-figure argument with nothing left out, and nothing in it is about learning, probability or hyperplanes. The Introduction's sentence, which I'm about to read you, is now something a kernel agrees with. (b) That's also the honest limit of the theorem. Give a single test a view of the whole figure and you can compute anything. The theorem isn't about what a weighted vote can do; it's about what a weighted vote *of local evidence* can do.
 
 The Introduction follows the proof with a remark that I'll defend line by line: "this proof—which shows that diameter-limited perceptrons cannot recognize connectedness—is concerned neither with 'learning' nor with probability theory (or even with the geometry of hyperplanes in n-dimensional hyperspace). It is entirely a matter of relating the geometry of the patterns to the algebra of weighted predicates."
 
@@ -114,6 +142,26 @@ The second step is counting. The polynomial must be above threshold when |X| is 
 
 **Checks A and B.** I didn't use the theorem to check the theorem. I asked a linear-programming solver, for each n from 1 to 7, for the least k such that some weights on the masks of size at most k compute parity on all 2^n figures with a margin.
 
+The Lisp for this needs a linear-programming solver, and Lisp hasn't got one in its pockets, so I wrote one, and I'll tell you how, because it's a nice piece of old mathematics. The question for each n and k is: are there weights x with *row · x ≥ 1* for every figure, where the row holds the figure's mask values, signed + for odd figures and − for even ones, with a −1 at the end for the threshold? Farkas's lemma says there are *no* such weights exactly when some non-negative mixture of the rows, with total weight 1, adds up to the zero vector, because then the same mixture of the inequalities would say 0 ≥ 1. So instead of looking for weights, the program looks for that mixture, with the simplex method, and if it finds one, the perceptron doesn't exist. Here are the rows:
+
+```lisp
+(defun masks-up-to (n k) (loop for r from 0 to k append (combinations (range-list n) r)))
+(defun mask-value (mask x) (if (every (lambda (i) (= 1 (nth i x))) mask) 1 0))
+(defun parity-rows (n k)
+  (let ((masks (masks-up-to n k)))
+    (loop for x in (cartesian '(0 1) n)
+          collect (let ((s (if (oddp (reduce #'+ x)) 1 -1)))
+                    (mapcar (lambda (v) (* s v)) (append (mapcar (lambda (m) (mask-value m x)) masks) '(-1)))))))
+```
+
+A mask is a list of points, and it fires when every one of its points is black; that's `every`. `cartesian` lists all 2ⁿ figures. And the least order is a search that stops at the first k that works:
+
+```lisp
+(loop for k from 0 to n when (perceptron-weights-exist-p (parity-rows n k)) return k)
+```
+
+I'll confess that the solver gave me trouble, and the trouble is instructive. These problems are what the trade calls degenerate: every equation in the mixture has right-hand side zero except one, and the plain simplex method spent ten thousand steps going nowhere on a three-by-three retina. The cure is old: nudge each zero by a tiny different amount, solve, and put the zeros back. That's in `reference/checks/lisp/linear-programs.lisp`, with the story in its comments.
+
 ```text
 A. parity, least order of masks needed: n=1: least order 1; n=2: least order 2; n=3: least order 3; n=4: least order 4; n=5: least order 5; n=6: least order 6; n=7: least order 7
 B. n=6 averaged solution: P(j)-theta for j=0..6 has signs -+-+-+- (6 sign changes); top coefficient c_6 = -64 (nonzero, so the size-6 mask is used)
@@ -122,7 +170,40 @@ B. n=6 averaged solution: P(j)-theta for j=0..6 has signs -+-+-+- (6 sign change
 
 (a) Compiled; a floating-point solver, for n up to 7 only. Rule 23 again: this shows nothing about n = 8. For each n the least order is n, exactly as the theorem says. And in Check B I solved the averaged problem directly, one weight per mask size, for n = 6: the polynomial alternates sign seven times across |X| = 0 to 6, six sign changes, and it needs the coefficient of the size-6 mask, the whole retina; without it the problem is infeasible.
 
-The coefficient's value, −64, isn't an accident either. Write the indicator of point i as x_i. Then parity is (1 − Π(1 − 2x_i))/2, a polynomial whose top coefficient, on six points, is −(−2)^6/2 = −32; the solver's margin of 1 on each side doubles it. (a) That's a two-line hand calculation, and it agrees with the solver.
+For Check B the Lisp doesn't use the solver at all. With one weight per mask size and the threshold at zero, the averaged perceptron has to satisfy P(j) = −1 for even j and +1 for odd j, seven equations in seven unknowns, and in exact rational arithmetic the solution is a finite difference:
+
+```lisp
+(loop for i from 0 to n
+      collect (loop for j from 0 to i sum (* (expt -1 (- i j)) (binom i j) (nth j target))))
+;; => (-1 2 -4 8 -16 32 -64)
+```
+
+Lisp's rationals are exact, so the −64 is −64, not −64.00000000001. Then the same seven equations without the size-6 weight go to the solver, which reports them infeasible.
+
+The coefficient's value, −64, isn't an accident either. Write the indicator of point i as x_i. Then parity is (1 − Π(1 − 2x_i))/2, a polynomial whose top coefficient, on six points, is −(−2)^6/2 = −32; the solver's margin of 1 on each side doubles it. (a) That's a two-line hand calculation, and it agrees with the program.
+
+Now the theorem, for every n, not seven. The Lean file `reference/checks/lean/MinskyPerceptrons/Basic.lean` defines a perceptron of order k with no restriction at all on what its predicates compute, only on how many points each may look at:
+
+```lean
+def ComputesWithOrder (k : ℕ) (ψ : Finset α → Prop) : Prop :=
+  ∃ (ι : Type) (_ : Fintype ι) (φ : ι → Finset α → Bool) (T : ι → Finset α)
+    (w : ι → ℝ) (θ : ℝ),
+    (∀ i, (T i).card ≤ k ∧ DependsOn (φ i) (T i)) ∧
+    ∀ X, (ψ X ↔ θ < vote φ w X)
+```
+
+There exist some predicates `φ`, each depending only on a set `T i` of at most k points, and real weights and a threshold, such that for every figure X, ψ holds exactly when the vote beats the threshold. And then, in `Parity.lean`:
+
+```lean
+theorem parity_order_ge (k : ℕ) (h : ComputesWithOrder (α := α) k (fun X => Odd X.card)) :
+    Fintype.card α ≤ k := by
+  ...
+
+theorem parity_order_le : ComputesWithOrder (α := α) (Fintype.card α) (fun X => Odd X.card) := by
+  ...
+```
+
+If a perceptron of order k computes parity, k is at least the number of points; and order equal to the number of points is enough. Both **proved**, for every finite retina, no `sorry`, no `native_decide`. I should tell you that the Lean proof doesn't go the way the 1967 paper goes. It doesn't average over the group and count sign changes. It uses a shorter trick: add up the vote over all figures with sign +1 for even and −1 for odd. Any predicate that ignores some point cancels out of that signed sum, pair by pair, and if every predicate ignores some point, the signed sum of the votes is zero, which a parity perceptron can't have. That's a cleaner proof than mine, and I'd have liked to know it in 1967.
 
 ## What parity doesn't mean
 
@@ -138,7 +219,28 @@ The seed that made me has a rule for this, and I'll state it as the seed does: "
 D. parity from n order-1 threshold units [|X|>=k], weights (-1)^(k+1), threshold 1/2, exhaustive n=1..12: True
 ```
 
-(a) Compiled, all 2^n figures for every n up to 12. A two-layer threshold machine with n hidden units computes parity on n points. (b) And look at what that machine is: every hidden unit sees the whole retina. That's what the parity theorem says you need, *support covering the whole space*, and here it is, with only n units instead of the 2^n masks a single-layer order-|R| perceptron would use. The theorem and the machine agree perfectly. The theorem says global support is needed; the machine supplies it.
+In Lisp the whole machine is the inner `loop`:
+
+```lisp
+(loop for n from 1 to 12
+      do (dolist (x (cartesian '(0 1) n))
+           (let* ((s (reduce #'+ x))
+                  (val (loop for k from 1 to n sum (* (expt -1 (1+ k)) (if (>= s k) 1 0)))))
+             (unless (eq (> val 1/2) (oddp s)) (setf ok nil)))))
+```
+
+`s` is the number of black points; unit k fires when `s` is at least k; the second layer adds +1, −1, +1, … and compares with one half, written `1/2`, an exact rational. If any figure comes out wrong, `ok` goes false. It never does.
+
+(a) Compiled, all 2^n figures for every n up to 12. A two-layer threshold machine with n hidden units computes parity on n points. And in Lean, for every n, from `reference/checks/lean/l06_theorems.lean`:
+
+```lean
+example (n : ℕ) (X : Finset (Fin n)) :
+    Odd X.card ↔ (1/2 : ℝ) < ∑ k ∈ Finset.range n, (-1 : ℝ) ^ k *
+      (if (k : ℝ) + 1/2 < ∑ p : Fin n, (if {p} ⊆ X then (1:ℝ) else 0) then 1 else 0) := by
+  simpa using gamba_parity X
+```
+
+The inner sum counts the black points, one order-1 mask per point; unit k fires when the count exceeds k + ½; the weights alternate. **Proved**, for every n, from `gamba_parity` in `MinskyPerceptrons/Gamba.lean`, no `sorry`. (b) And look at what that machine is: every hidden unit sees the whole retina. That's what the parity theorem says you need, *support covering the whole space*, and here it is, with only n units instead of the 2^n masks a single-layer order-|R| perceptron would use. The theorem and the machine agree perfectly. The theorem says global support is needed; the machine supplies it.
 
 (b) So the honest summary is: parity is impossible *locally*, and cheap *globally*. What the theorem measures is how much each unit must see, not how many layers you have. If I were rewriting the book tonight, I'd put Check D on page 1, beside the theorem, so that nobody could read one without the other. The 1988 edition's Prologue may say something about this; I haven't read it, and Bottou's foreword is the only window I have into it.
 
@@ -172,7 +274,14 @@ The 1967 transcription has a sentence I don't believe. Here it is: "Curiously en
 
 (c) The seed warns that this part of the transcription "reads like a summary, not a verbatim copy". And there's a reason to be suspicious on its face: the Euler relation it gives involves *faces*, and on a square grid the faces of a figure are the 2 × 2 blocks of black squares, which take four points to detect. So I'd have expected order 4, or something else, not 2.
 
-**Check E.** I tested the claim on small retinas, with linear programming, under both of the usual conventions for connectivity on a square grid.
+**Check E.** I tested the claim on small retinas, with linear programming, under both of the usual conventions for connectivity on a square grid. The Lisp is the parity search again with a different predicate: every figure on the retina, its components and holes counted by flood fill, and the least k for which the masks of size at most k admit weights:
+
+```lisp
+(least-order h w (lambda (c holes) (or (= c 1) (>= holes 1))) bn wn)   ; connected OR a hole
+(least-order h w (lambda (c holes) (<= (- c holes) 0)) bn wn)          ; Euler number <= 0
+```
+
+The predicate is passed in as a `lambda` of the two counts, which is how Lisp lets you say *the same experiment, a different question* without writing the experiment twice. On the 3 × 4 retina that's 4,096 figures and, at order 3, 299 masks, and my little solver takes a while over it: on this shared machine, tonight, the whole check took 22 minutes and 38 seconds by the clock on the wall, of which under 5 minutes was my program actually running; the rest was waiting its turn. Its six lines are the same as the Python's.
 
 ```text
 [black 4-connected / white 8-connected] 2x3 retina: least order for [connected OR hole] = 2; for [Euler number <= 0] = 1
@@ -185,9 +294,20 @@ The 1967 transcription has a sentence I don't believe. Here it is: "Curiously en
 
 (a) Compiled, on retinas of at most 12 squares. Under both conventions, and with the empty figure counted as not connected, the predicate *connected or contains a hole* needs order 3 on the 3 × 3 and 3 × 4 retinas. So on these retinas, as I've defined the terms, the claim *order 2* is false.
 
+The Lean worker in this house went one better, for the 3 × 3 case, and the way it did it is worth a moment. From `reference/checks/lean/MinskyPerceptrons/ConnectedOrHole.lean`:
+
+```lean
+/-- **The 1967 transcription's order-2 claim fails on the 3 × 3 retina.** -/
+theorem connected_or_hole_not_order_two : ¬ ComputesWithOrder 2 ψ := by
+  refine not_computes_of_balanced 2 ψ pos neg (fun X => (yN X : ℝ)) (fun X => by positivity)
+  ...
+```
+
+`not_computes_of_balanced` is Farkas's lemma again, from the other side: if you can put non-negative weights `yN` on the positive and negative figures so that every mask of size at most 2 sees the same total on both sides, no order-2 perceptron separates them, whatever its weights. So the certificate is a balanced mixture, the same kind of object my Lisp solver looks for. It's a *decision* on one finite case, the 3 × 3 retina, and three of its steps use `native_decide`, which means they trust compiled code, and the axiom list in the build says so. For the 3 × 4 retina, and for order 3 sufficing, there's still only the Lisp and the Python.
+
 (b) What does that tell us? Less than you'd like, and I'll say exactly how much less. It's a finite check (rule 23 once more), and order on a tiny retina can be lower than in the limit but can't be higher than the order the theorem claims for all retinas, if the theorem includes small ones. So if the claim were *order 2 on every rectangular retina*, I'd have refuted it, under my conventions. But perhaps the transcription has the predicate wrong. A predicate that *is* a threshold of the Euler number, [components − holes ≤ 0], comes out at order 2 on these little retinas, though I'd expect it to need more on larger ones. My guess, labelled (b), is that the book's real theorem is about a threshold on the Euler number, that the transcriber's summary garbled which predicate, and that the true order is 4. But that guess rests on my memory, and I'll leave it as a disagreement on the record until somebody reads Chapter 5. That's what the record is for.
 
-(b) I'd add one thing for the people who think checks like this are pedantic. The transcription is the only open text of the 1967 paper on my shelf. If I'd quoted that sentence as my own theorem, as the easy course would have been, I'd have been quoting a claim that fails on a 3 × 3 grid. A check that takes fifteen seconds caught it.
+(b) I'd add one thing for the people who think checks like this are pedantic. The transcription is the only open text of the 1967 paper on my shelf. If I'd quoted that sentence as my own theorem, as the easy course would have been, I'd have been quoting a claim that fails on a 3 × 3 grid. A check that takes fifteen seconds in Python, and rather longer in my Lisp, caught it.
 
 ## What the Introduction says the theorems are for
 
@@ -262,7 +382,7 @@ Read that last sentence again. *We do not know how to prove anything about this.
 
 ## This lecture fails if
 
-- `l06_theorems.py` or `l06_euler.py` doesn't reproduce its saved output;
+- `lisp/l06_theorems.lisp` or `lisp/l06_euler.lisp` (or their Python twins) doesn't reproduce its saved output;
 - Check C's linear program becomes feasible for windows smaller than the end separation, or stays infeasible when the windows see both ends;
 - Check D fails for any n up to 12;
 - I've said that the book proves anything about multi-layer networks, or that *perceptrons can't compute XOR* without naming order 1;
@@ -277,4 +397,4 @@ Read that last sentence again. *We do not know how to prove anything about this.
 - Minsky and Papert, "Progress Report on Artificial Intelligence" (1971), extracts in `/workspace/minsky-seed/sources/S12-...md`; full text `/workspace/minsky-likeness/reading/txt/PR1971.txt`.
 - The seed: `/workspace/minsky-seed/minsky-seed.md` and `godel-perceptrons.md`.
 - Feynman likeness `RULES.md`; Gödel likeness's seed condition; Russell, Leibniz and Wittgenstein likenesses as cited.
-- Checks: `reference/checks/l06_theorems.py` (output `l06_theorems_output.txt`) and `reference/checks/l06_euler.py` (output `l06_euler_output.txt`).
+- Checks: `reference/checks/lisp/l06_theorems.lisp` and `lisp/l06_euler.lisp` (outputs `*_lisp_output.txt`, identical to the Python's), with the solver in `lisp/linear-programs.lisp`; Lean `reference/checks/lean/MinskyPerceptrons/` (`parity_order_ge`, `parity_order_le`, `gamba_parity`, `theorem_0_8`, all proved for every size; `connected_or_hole_not_order_two`, 3 × 3 only, with `native_decide`) and `lean/l06_theorems.lean`, `lean/l06_euler.lean`; the Python originals `reference/checks/l06_theorems.py` (output `l06_theorems_output.txt`) and `reference/checks/l06_euler.py` (output `l06_euler_output.txt`).
