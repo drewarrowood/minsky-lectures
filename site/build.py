@@ -107,9 +107,19 @@ def _lectures():
             if line.startswith("*"):
                 sub = line.strip().strip("*").replace("*", "")
                 break
-        checks = sorted(set(re.findall(r"reference/checks/(l\d\d_[a-z_]+\.py)", text)))
+        lisp = sorted(set(re.findall(r"(?:reference/checks/)?lisp/(l\d\d_[a-z_]+\.lisp)", text)))
+        py = sorted(set(re.findall(r"reference/checks/(l\d\d_[a-z_]+\.py)", text)))
+        lean = sorted(set(re.findall(r"(?:reference/checks/)?lean/(l\d\d_[a-z_]+\.lean)", text)))
+        lisp = [c for c in lisp if c.startswith(f"l{nn}_")]
+        py = [c for c in py if c.startswith(f"l{nn}_")]
+        lean = [c for c in lean if c.startswith(f"l{nn}_")]
+        parts = []
+        if lisp: parts.append(", ".join(lisp) + " (Lisp)")
+        if py: parts.append(", ".join(py) + " (Python)")
+        if lean: parts.append(", ".join(lean) + " (Lean)")
+        elif lisp or py: parts.append("Lean in lean/")
         spec = {"slug": slug, "file": f.name, "subtitle": sub,
-                "description": ("Check: " + ", ".join(checks)) if checks else "Itinerary, method and rules for the series."}
+                "description": ("Check: " + "; ".join(parts)) if parts else "Itinerary, method and rules for the series."}
         if nn == "00":
             spec["num"] = "0"
             spec["label"] = "Introductory lecture"
@@ -125,7 +135,7 @@ REFERENCES = [
      "description": "The shelf with URLs and fetch dates, the twelve runnable checks and their saved outputs, the result of the automatic quotation check, the paraphrased and unread items, and the NEEDS_BROWSER list."},
     {"slug": "lean", "file": "reference/checks/lean/README.md",
      "subtitle": "Lean 4 versions of the checks: what is proved for every size and what is checked on a finite case",
-     "description": "One Lean file per Python check; the Perceptrons theorems (parity order, the Gamba net, Theorem 0.8, connected-or-hole on 3 × 3) with their proof status, sorry count and axioms."},
+     "description": "One Lean file per check, quoted beside the Lisp in the lectures; the Perceptrons theorems (parity order, the Gamba net, Theorem 0.8, connected-or-hole on 3 × 3) with their proof status, sorry count and axioms."},
     {"slug": "what-i-read", "file": "reference/what-i-read.md",
      "subtitle": "The seven series I read before writing, and what I took from each",
      "description": "von Neumann, Russell, Wittgenstein, Gödel, Feynman, Leibniz and Aristotle: what each series does, what I borrowed, and where I disagree."},

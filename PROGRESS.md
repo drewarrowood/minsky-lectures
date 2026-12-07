@@ -33,3 +33,7 @@ Mon Dec  7 03:07:16 EST 2026
 - 03:04 l07 output IDENTICAL to Python (full size, 9m12s wall / 2m37s CPU). Filled @@L07D@@ and @@ROSEN@@. edit_docs.py run. check_quotes 1324/0. Words 107,613 -> 121,237. No @@ left. Site rebuild next (in this step).
 Mon Dec  7 03:26:32 EST 2026
 - 03:05 site rebuilt, 162 local links, 0 broken; lisp and lean fences labeled on lecture pages. Committing as drewarrowood, then git pull --rebase and push.
+Mon Dec  7 03:27:35 EST 2026
+- 03:27 pushed 0e299b0; pull --rebase was already up to date. Site https://drewarrowood.github.io/minsky-lectures/ and /interference/ return 200; interference shows 3 Lisp blocks and 1 Lean block (Common Lisp / Lean 4 labels), including "every line is the same".
+Mon Dec  7 03:28:18 EST 2026
+- 03:28 index page listed only the Python check names; site/build.py now lists Lisp, Python and Lean for each lecture (same-lecture files only). 0 broken links. Follow-up commit and push.
